@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Веб-мастерская ВТК</title>
+  <rect width="64" height="64" rx="12" fill="#2563EB"/>
+  <g transform="translate(4 -1) scale(0.175)">
+  <defs>
+    <mask id="screen-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="380">
+      <rect width="320" height="380" fill="white"/>
+      <path transform="translate(240 40) rotate(40)" d="M -27 22 H 27 V 170 L 0 220 L -27 170 Z" fill="black"/>
+    </mask>
+  </defs>
+  <g fill="#FFFFFF">
+    <!-- Screen outline, lower bezel and transparent status indicator. -->
+    <path mask="url(#screen-cut)" fill-rule="evenodd" d="M 49 103 H 271 Q 287 103 287 119 V 304 Q 287 320 271 320 H 49 Q 33 320 33 304 V 119 Q 33 103 49 103 Z M 48 118 V 282 H 272 V 118 Z M 150 294 A 5 5 0 0 0 150 304 H 170 A 5 5 0 0 0 170 294 Z"/>
+    <!-- Two separate blocks inside the monitor. -->
+    <rect x="186" y="175" width="46" height="35" rx="4"/>
+    <rect x="94" y="217" width="138" height="30" rx="4"/>
+    <!-- Detached pedestal, matching the sign. -->
+    <path d="M 132 330 H 188 Q 192 330 192 334 V 343 Q 192 347 198 347 H 218 Q 223 347 223 352 V 362 Q 223 367 218 367 H 102 Q 97 367 97 362 V 352 Q 97 347 102 347 H 122 Q 128 347 128 343 V 334 Q 128 330 132 330 Z"/>
+  </g>
+  <g transform="translate(240 40) rotate(40)" fill="#FFFFFF">
+    <!-- Rounded eraser cap, separated from the pencil barrel. -->
+    <path d="M -22 17 V -9 Q -22 -21 -10 -21 H 10 Q 22 -21 22 -9 V 17 Z"/>
+    <!-- Barrel outline and sharpened tip; the interior is transparent. -->
+    <path fill-rule="evenodd" d="M -22 29 H -14 V 166 L 0 195 L 14 166 V 29 H 22 V 168 L 0 211 L -22 168 Z"/>
+    <path d="M -8 195 L 0 211 L 8 195 Z"/>
+    <rect x="-3" y="29" width="6" height="133" rx="1"/>
+  </g>
+  </g>
+</svg>

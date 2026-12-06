@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-мастерская ВТК</title>
+    <link rel="icon" type="image/svg+xml" href="images/icon/favicon.svg">
+    <link rel="stylesheet" href="style/variables.css">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/responsive.css">
+    <script src="js/main.js" type="module"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-brand">
+            <img src="images/icon/workshop-logo.svg" alt="" height="56" width="47">
+            <h1>Веб-мастерская ВТК</h1>
+        </div>
+
+        <div class="header-actions">
+            <!-- <button type="button" id="save-project">Сохранить проект</button> -->
+            <button type="button" id="buttonHide">Предпросмотр</button>
+            <button type="button" id="undo-project" class="history-button" aria-label="Отменить действие"
+                title="Отменить действие">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m9 4-5 5 5 5"/>
+                    <path d="M4 9h9a6 6 0 0 1 6 6v3"/>
+                </svg>
+            </button>
+            <button type="button" id="redo-project" class="history-button" aria-label="Повторить действие"
+                title="Повторить действие">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m15 4 5 5-5 5"/>
+                    <path d="M20 9h-9a6 6 0 0 0-6 6v3"/>
+                </svg>
+            </button>
+            <details class="header-menu">
+                    <summary aria-label="Дополнительные действия" title="Дополнительные действия">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+                            <circle cx="5" cy="12" r="2"/>
+                            <circle cx="12" cy="12" r="2"/>
+                            <circle cx="19" cy="12" r="2"/>
+                        </svg>
+                    </summary>
+                    <div class="header-menu-content">
+                        <button type="button" id="clear-canvas">Очистить страницу</button>
+                    </div>
+            </details>
+        </div>
+        <p id="project-status" role="status" data-state="idle">Готово к работе</p>
+
+    </header>
+    <main class="editor">
+
+        <aside class="blocks-panel" id="blocks-panel">
+
+            <h2>Блоки</h2>
+            <button type="button" id="add-heading">Заголовки</button>
+            <button type="button" id="add-text">Текст</button>
+            <button type="button" id="add-image">Изображения</button>
+            <button type="button" id="add-button">Кнопка</button>
+        </aside>
+
+        <section class="canvas-panel">
+            <h2>Моя страница</h2>
+            <div id="canvas"></div>
+        </section>
+
+        <aside class="settings-panel" id="settings-panel">
+            <h2>Настройки</h2>
+            <p id="settings-hint">Выберите блок на странице, чтобы изменить его</p>
+
+            <div class="text-settings">
+                <h3>Текст</h3>
+                <label for="block-text">Текст блока</label>
+                <textarea id="block-text" placeholder="Сначала выберите блок" cols="20"></textarea>
+
+                <label for="block-color">Цвет текста</label>
+                <input type="color" id="block-color">
+
+                <label for="block-size">Размер текста</label>
+                <input type="number" id="block-size" min="12" max="96" step="1">
+                <label for="block-align">Выравнивание</label>
+                <select id="block-align">
+                    <option value="left">Слева</option>
+                    <option value="center">По центру</option>
+                    <option value="right">Справа</option>
+                </select>
+            </div>
+
+            <div class="image-settings">
+                <h3>Изображение</h3>
+                <label for="image-alt">Описание изображения</label>
+                <input type="text" id="image-alt">
+
+                <label for="image-width">Ширина изображения, px</label>
+                <input type="number" id="image-width" min="20" step="1">
+
+                <label for="image-source">Изображения</label>
+                <select id="image-source">
+                    <option value="" disabled>Выберите</option>
+                    <option value="images/apple.png">Яблоко</option>
+                    <option value="images/banana.png">Банан</option>
+                    <option value="images/flower.png">Цветок</option>
+                </select>
+            </div>
+
+            <div class="block-actions">
+                <button type="button" id="delete-block">Удалить</button>
+                <button type="button" id="move-up">Выше</button>
+                <button type="button" id="move-down">Ниже</button>
+                <button type="button" id="duplicate-block">Копировать</button>
+            </div>
+        </aside>
+
+    </main>
+    <footer>
+        <p class="footer-info">ГАПОУ ВО «ВТК» | Мастерская «Веб-дизайн и разработка»</p>
+        <p class="footer-author">Разработчик: Московкин Р.А.</p>
+    </footer>
+</body>
+
+</html>

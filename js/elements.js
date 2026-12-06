@@ -1,0 +1,30 @@
+export const buttonHide = document.getElementById("buttonHide");
+export const editor = document.querySelector(".editor")
+export const buttonAddHeading = document.getElementById("add-heading");
+export const canvas = document.getElementById("canvas");
+export const buttonAddText = document.getElementById("add-text");
+export const blockText = document.getElementById("block-text")
+export const buttonDeleteBlock = document.getElementById("delete-block")
+export const blockColor = document.getElementById("block-color")
+export const blockSize = document.getElementById("block-size")
+export const buttonMoveUp = document.getElementById("move-up")
+export const buttonMoveDown = document.getElementById("move-down")
+export const buttonDuplicateBlock = document.getElementById("duplicate-block")
+export const blockAlign = document.getElementById("block-align")
+export const buttonAddButton = document.getElementById("add-button")
+export const buttonAddImage = document.getElementById("add-image")
+export const imageAlt = document.getElementById("image-alt")
+export const imageWidth = document.getElementById("image-width")
+export const imageSource = document.getElementById("image-source")
+// export const buttonSaveProject = document.getElementById("save-project")
+export const settingsHint = document.getElementById("settings-hint")
+export const buttonClearCanvas = document.getElementById("clear-canvas")
+export const buttonUndo = document.getElementById("undo-project")
+export const buttonRedo = document.getElementById("redo-project")
+export const projectStatus = document.getElementById("project-status")
+
+
+export const textSettings = document.querySelector(".text-settings")
+export const imageSettings = document.querySelector(".image-settings")
+export const blockActions = document.querySelector(".block-actions")
+export const headerMenu = document.querySelector(".header-menu")
