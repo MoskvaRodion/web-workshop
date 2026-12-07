@@ -414,6 +414,10 @@ header h1 {
 .preview-mode .canvas-panel > h2 {
     display: none;
 }
+.preview-mode #canvas .columns-block > .column{
+    border-color: transparent
+}
+
 
 /* Подвал */
 
