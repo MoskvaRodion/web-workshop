@@ -3,10 +3,10 @@ export function createColumnsBlock(){
     newDiv.classList.add("columns-block")
     const divRight = document.createElement("div")
     divRight.classList.add("column")
-    divRight.textContent = "Правая колонка"
+    divRight.dataset.placeholder = "Правая колонка"
     const divLeft = document.createElement("div")
     divLeft.classList.add("column")
-    divLeft.textContent = "Левая колонка"
+    divLeft.dataset.placeholder = "Левая колонка"
     newDiv.append(divLeft, divRight)
     return newDiv
 }

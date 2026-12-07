@@ -3,14 +3,14 @@ import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
-
+import { state } from "./state.js"
 
 
 export function saveProject() {
     try {
         const projectData = getProjectData()
         const projectJson = JSON.stringify(projectData)
-        localStorage.setItem("web-workshop-project", projectJson)
+        localStorage.setItem(state.projectStorageKey, projectJson)
         projectStatus.textContent = "Изменения сохранены";
         projectStatus.dataset.state = "success"
     }
@@ -22,8 +22,8 @@ export function saveProject() {
 }
 export function loadProject(onChange) {
     try {
-        const projectJson = localStorage.getItem("web-workshop-project")
-        if (projectJson) {
+        const projectJson = localStorage.getItem(state.projectStorageKey)
+        if (projectJson !== null) {
             const projectData = JSON.parse(projectJson)
             if (!Array.isArray(projectData)) {
                 throw new Error("Некорректный формат проекта")
@@ -43,12 +43,15 @@ export function loadProject(onChange) {
             restoreProject(projectData, onChange)
             projectStatus.textContent = "Проект восстановлен"
             projectStatus.dataset.state = "success"
+            return "loaded"
         }
+        return "missing"
     }
     catch (error) {
         projectStatus.textContent = "Не удалось загрузить сохранённый проект"
         projectStatus.dataset.state = "error"
         console.error(error)
+        return "error"
     };
 
 }

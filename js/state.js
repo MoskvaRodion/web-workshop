@@ -3,4 +3,5 @@ export const state = {
     draggedBlock: null,
     history: [],
     historyIndex: -1,
+    projectStorageKey: "web-workshop-project",
 }

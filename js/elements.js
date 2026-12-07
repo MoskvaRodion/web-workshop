@@ -25,7 +25,8 @@ export const projectStatus = document.getElementById("project-status")
 export const imageUpload = document.getElementById("image-upload")
 export const imageAlign = document.getElementById("image-align")
 export const buttonAddColumns = document.getElementById("add-columns")
-
+export const buttonDownloadHtml = document.getElementById("download-html")
+export const canvasTitle = document.getElementById("canvas-title")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")
