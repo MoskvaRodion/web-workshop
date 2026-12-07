@@ -1,7 +1,8 @@
 import { canvas, projectStatus } from "./elements.js"
-import { selectBlock, clearSelection } from "./selection.js"
+import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable } from "./editable.js"
+import { createColumnsBlock } from "./columns.js"
 
 
 
@@ -24,18 +25,18 @@ export function loadProject(onChange) {
         const projectJson = localStorage.getItem("web-workshop-project")
         if (projectJson) {
             const projectData = JSON.parse(projectJson)
-            if (!Array.isArray(projectData)){
+            if (!Array.isArray(projectData)) {
                 throw new Error("Некорректный формат проекта")
             }
-            const allowedTags = ["H2", "P", "IMG", "BUTTON"]
-            projectData.forEach((blockData)=>{
-                if (!blockData || typeof(blockData) !== "object" || !allowedTags.includes(blockData.tag)){
+            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV"]
+            projectData.forEach((blockData) => {
+                if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")
                 }
-                if(typeof blockData.text !== "string" || typeof blockData.style !== "string"){
+                if (typeof blockData.text !== "string" || typeof blockData.style !== "string") {
                     throw new Error("Некорректные данные блока")
                 }
-                if(blockData.tag === "IMG" && (typeof(blockData.alt) !== "string" || typeof(blockData.src) !== "string")){
+                if (blockData.tag === "IMG" && (typeof (blockData.alt) !== "string" || typeof (blockData.src) !== "string")) {
                     throw new Error("Некорректные данные изображения")
                 }
             })
@@ -51,42 +52,70 @@ export function loadProject(onChange) {
     };
 
 }
+export function getBlockData(element) {
+    const obj = {
+        tag: element.tagName,
+        text: element.textContent,
+        style: element.style.cssText,
+        src: element.getAttribute("src"),
+        alt: element.getAttribute("alt")
+    }
+    if (element.classList.contains("columns-block")) {
+        obj.columns = []
+        for (const column of element.children) {
+            const blocks = Array.from(column.children).map(getBlockData)
+            obj.columns.push(blocks)
+        }
+    }
+    return obj
+}
 export function getProjectData() {
     const blocks = Array.from(canvas.children)
     const projectData = []
     blocks.forEach((element) => {
-        const obj = {
-            tag: element.tagName,
-            text: element.textContent,
-            style: element.style.cssText,
-            src: element.getAttribute("src"),
-            alt: element.getAttribute("alt")
-        }
-        projectData.push(obj)
+        projectData.push(getBlockData(element))
     })
     return projectData
+}
+export function createBlockFromData(blockData, onChange) {
+    let element
+    if (blockData.tag === "DIV") {
+        element = createColumnsBlock()
+        if (Array.isArray(blockData.columns)) {
+            Array.from(element.children).forEach((column, index) => {
+                const savedBlocks = blockData.columns[index]
+                if (!Array.isArray(savedBlocks) || savedBlocks.length === 0) return
+                column.replaceChildren()
+                savedBlocks.forEach((childData)=> {
+                    const restoredBlock = createBlockFromData(childData, onChange)
+                    column.append(restoredBlock)
+            })
+            })
+        }
+    } else {
+        element = document.createElement(blockData.tag)
+        element.textContent = blockData.text
+    }
+    element.style.cssText = blockData.style
+    if (blockData.tag === "IMG") {
+        element.src = blockData.src
+        element.alt = blockData.alt
+    }
+    if (blockData.tag === "BUTTON") {
+        element.type = "button"
+    }
+    setupBlockSelection(element)
+    makeDraggable(element)
+    if (blockData.tag === "H2" || blockData.tag === "P") {
+        makeEditable(element, onChange)
+    }
+    return element
 }
 export function restoreProject(projectData, onChange) {
     clearSelection()
     canvas.replaceChildren()
     projectData.forEach((blockData) => {
-        const element = document.createElement(blockData.tag)
-        element.textContent = blockData.text
-        element.style.cssText = blockData.style
-        if (blockData.tag === "IMG") {
-            element.src = blockData.src
-            element.alt = blockData.alt
-        }
-        if (blockData.tag === "BUTTON") {
-            element.type = "button"
-        }
+        const element = createBlockFromData(blockData, onChange)
         canvas.append(element)
-        element.addEventListener("click", () => {
-            selectBlock(element)
-        })
-        makeDraggable(element)
-        if (blockData.tag === "H2" || blockData.tag === "P") {
-            makeEditable(element, onChange)
-        }
     })
 }

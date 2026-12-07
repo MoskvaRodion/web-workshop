@@ -1,18 +1,18 @@
-import { selectBlock } from "./selection.js"
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor,buttonAddColumns } from "./elements.js"
 import { state } from "./state.js"
-import { clearSelection } from "./selection.js"
+import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable } from "./editable.js"
+import { createColumnsBlock } from "./columns.js"
+import { getBlockData, createBlockFromData } from "./storage.js"
+
 
 export function setupBlockButtons(onChange) {
     buttonAddHeading.addEventListener("click", () => {
         const newHead = document.createElement("h2")
         newHead.textContent = "Мой заголовок"
         canvas.append(newHead)
-        newHead.addEventListener("click", () => {
-            selectBlock(newHead)
-        })
+        setupBlockSelection(newHead)
         makeDraggable(newHead)
         makeEditable(newHead, onChange)
         onChange()
@@ -22,9 +22,7 @@ export function setupBlockButtons(onChange) {
         const newText = document.createElement("p")
         newText.textContent = "Здесь будет мой текст"
         canvas.append(newText)
-        newText.addEventListener("click", () => {
-            selectBlock(newText)
-        })
+        setupBlockSelection(newText)
         makeDraggable(newText)
         makeEditable(newText, onChange)
         onChange()
@@ -35,9 +33,7 @@ export function setupBlockButtons(onChange) {
         newImage.src = "images/placeholder.jpg"
         newImage.alt = "Изображение не выбрано"
         canvas.append(newImage)
-        newImage.addEventListener("click", () => {
-            selectBlock(newImage)
-        })
+        setupBlockSelection(newImage)
         makeDraggable(newImage)
         onChange()
     })
@@ -47,26 +43,23 @@ export function setupBlockButtons(onChange) {
         newButton.type = "button"
         newButton.textContent = "Нажми меня"
         canvas.append(newButton)
-        newButton.addEventListener("click", () => {
-            selectBlock(newButton)
-        })
+        setupBlockSelection(newButton)
         makeDraggable(newButton)
+        onChange()
+    })
+    buttonAddColumns.addEventListener("click", ()=>{
+        const newColumns = createColumnsBlock()
+        canvas.append(newColumns)
+        setupBlockSelection(newColumns)
+        makeDraggable(newColumns)
         onChange()
     })
 }
 export function setupBlockActions(onChange) {
     buttonDuplicateBlock.addEventListener('click', () => {
         if (state.selectedBlock) {
-            const copy = state.selectedBlock.cloneNode(true)
-            copy.classList.remove("selected")
-            canvas.append(copy)
-            copy.addEventListener("click", () => {
-                selectBlock(copy)
-            })
-            makeDraggable(copy)
-            if (copy.tagName === "H2" || copy.tagName === "P") {
-                makeEditable(copy, onChange)
-            }
+            const copy = createBlockFromData(getBlockData(state.selectedBlock), onChange)
+            state.selectedBlock.parentElement.append(copy)
         }
         onChange()
     })
@@ -81,7 +74,7 @@ export function setupBlockActions(onChange) {
         if (state.selectedBlock) {
             const previousBlock = state.selectedBlock.previousElementSibling
             if (previousBlock) {
-                canvas.insertBefore(state.selectedBlock, previousBlock)
+                state.selectedBlock.parentElement.insertBefore(state.selectedBlock, previousBlock)
             }
         }
         onChange()
@@ -90,7 +83,7 @@ export function setupBlockActions(onChange) {
         if (state.selectedBlock) {
             const nextBlock = state.selectedBlock.nextElementSibling
             if (nextBlock) {
-                canvas.insertBefore(nextBlock, state.selectedBlock)
+                state.selectedBlock.parentElement.insertBefore(nextBlock, state.selectedBlock)
             }
         }
         onChange()

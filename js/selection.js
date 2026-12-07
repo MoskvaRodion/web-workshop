@@ -7,6 +7,15 @@ import {
     imageAlign,
 } from "./elements.js"
 
+export function setupBlockSelection(element) {
+    element.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : event.target.parentElement
+        if (target?.closest("#canvas > *, .column > *") === element) {
+            selectBlock(element)
+        }
+    })
+}
+
 export function selectBlock(element) {
     if (editor.classList.contains("preview-mode")) return
     if (state.selectedBlock) {
@@ -38,7 +47,7 @@ export function selectBlock(element) {
     imageWidth.disabled = !isImage
     imageSource.disabled = !isImage
 
-    textSettings.hidden = isImage
+    textSettings.hidden = isImage || element.tagName === "DIV"
     imageSettings.hidden = !isImage
     settingsHint.hidden = true
     blockActions.hidden = false
