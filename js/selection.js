@@ -3,7 +3,8 @@ import {
     editor, blockText, blockSize, blockColor, blockAlign,
     imageAlt, imageWidth, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
-    buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown
+    buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
+    imageAlign,
 } from "./elements.js"
 
 export function selectBlock(element) {
@@ -50,6 +51,17 @@ export function selectBlock(element) {
     if (isImage) {
         imageAlt.value = state.selectedBlock.alt
         imageWidth.value = parseFloat(currentStyle.width)
+        const leftMargin = state.selectedBlock.style.marginLeft
+        const rightMargin = state.selectedBlock.style.marginRight
+        if (leftMargin === "auto" && rightMargin === "auto"){
+            imageAlign.value = "center"
+        }
+        else if (leftMargin === "auto"){
+            imageAlign.value = "right"
+        }
+        else{
+            imageAlign.value = "left"
+        }
         if (state.selectedBlock.getAttribute("src") === "images/placeholder.jpg") {
             imageSource.value = ""
         }

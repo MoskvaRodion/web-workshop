@@ -1,5 +1,5 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign } from "./elements.js"
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -90,5 +90,24 @@ export function setupSettings(onChange, onInput) {
             onChange()
         })
         reader.readAsDataURL(file)
+    })
+    imageAlign.addEventListener("change", ()=>{
+        if (state.selectedBlock && state.selectedBlock.tagName === "IMG"){
+            switch (imageAlign.value){
+                case "left":
+                state.selectedBlock.style.marginLeft = 0
+                state.selectedBlock.style.marginRight = "auto"
+                break;
+                case "center":
+                state.selectedBlock.style.marginLeft = "auto"
+                state.selectedBlock.style.marginRight = "auto"
+                break;
+                case "right":
+                state.selectedBlock.style.marginLeft = "auto"
+                state.selectedBlock.style.marginRight = 0
+                break;
+            }
+            onChange();
+        }
     })
 }
