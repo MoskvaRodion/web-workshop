@@ -1,0 +1,41 @@
+/* Общие стили содержимого в редакторе и скачанной странице */
+
+.page-content {
+    padding: 20px;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+}
+
+.page-content p {
+    white-space: pre-wrap;
+}
+
+.page-content button {
+    padding: 12px 20px;
+    background-color: rgb(15, 132, 210);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    display: block;
+    margin: 5px;
+}
+
+.page-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.page-content .columns-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page-content .columns-block > .column {
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid transparent;
+}
