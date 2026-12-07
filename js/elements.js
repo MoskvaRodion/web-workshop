@@ -22,6 +22,7 @@ export const buttonClearCanvas = document.getElementById("clear-canvas")
 export const buttonUndo = document.getElementById("undo-project")
 export const buttonRedo = document.getElementById("redo-project")
 export const projectStatus = document.getElementById("project-status")
+export const imageUpload = document.getElementById("image-upload")
 
 
 export const textSettings = document.querySelector(".text-settings")

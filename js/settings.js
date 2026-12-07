@@ -1,5 +1,5 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload } from "./elements.js"
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -62,5 +62,33 @@ export function setupSettings(onChange, onInput) {
             imageAlt.value = state.selectedBlock.alt
         }
         onChange()
+    })
+    imageUpload.addEventListener("change", ()=>{
+        if (!state.selectedBlock || state.selectedBlock.tagName !== "IMG"){
+            return
+        }
+        const file = imageUpload.files[0]
+        if (!file) return
+        imageUpload.value = ""
+        if (!file.type.startsWith("image/")){
+            alert("Выберите файл изображения")
+            return
+        }
+        if (file.size > 500*1024){
+            alert("Выберите изображение размером до 500 КБ")
+            return
+        }
+        const targetBlock = state.selectedBlock
+        const reader = new FileReader()
+        reader.addEventListener("load",()=>{
+            targetBlock.src = reader.result
+            targetBlock.alt = ""
+            if (state.selectedBlock === targetBlock) {
+                imageAlt.value = ""
+                imageSource.value = ""
+            }
+            onChange()
+        })
+        reader.readAsDataURL(file)
     })
 }

@@ -55,6 +55,9 @@ export function selectBlock(element) {
         }
         else {
             imageSource.value = state.selectedBlock.getAttribute("src")
+            if (imageSource.selectedIndex === -1) {
+                imageSource.value = ""
+            }
         }
     }
     else {
