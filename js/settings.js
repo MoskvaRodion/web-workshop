@@ -43,7 +43,7 @@ export function setupSettings(onChange, onInput) {
         }
         onInput()
     })
-        imageAlt.addEventListener("change", () => {
+    imageAlt.addEventListener("change", () => {
         onChange()
     })
     imageWidth.addEventListener("input", () => {
@@ -63,24 +63,24 @@ export function setupSettings(onChange, onInput) {
         }
         onChange()
     })
-    imageUpload.addEventListener("change", ()=>{
-        if (!state.selectedBlock || state.selectedBlock.tagName !== "IMG"){
+    imageUpload.addEventListener("change", () => {
+        if (!state.selectedBlock || state.selectedBlock.tagName !== "IMG") {
             return
         }
         const file = imageUpload.files[0]
         if (!file) return
         imageUpload.value = ""
-        if (!file.type.startsWith("image/")){
+        if (!file.type.startsWith("image/")) {
             alert("Выберите файл изображения")
             return
         }
-        if (file.size > 500*1024){
+        if (file.size > 500 * 1024) {
             alert("Выберите изображение размером до 500 КБ")
             return
         }
         const targetBlock = state.selectedBlock
         const reader = new FileReader()
-        reader.addEventListener("load",()=>{
+        reader.addEventListener("load", () => {
             targetBlock.src = reader.result
             targetBlock.alt = ""
             if (state.selectedBlock === targetBlock) {
@@ -91,21 +91,21 @@ export function setupSettings(onChange, onInput) {
         })
         reader.readAsDataURL(file)
     })
-    imageAlign.addEventListener("change", ()=>{
-        if (state.selectedBlock && state.selectedBlock.tagName === "IMG"){
-            switch (imageAlign.value){
+    imageAlign.addEventListener("change", () => {
+        if (state.selectedBlock && state.selectedBlock.tagName === "IMG") {
+            switch (imageAlign.value) {
                 case "left":
-                state.selectedBlock.style.marginLeft = 0
-                state.selectedBlock.style.marginRight = "auto"
-                break;
+                    state.selectedBlock.style.marginLeft = 0
+                    state.selectedBlock.style.marginRight = "auto"
+                    break;
                 case "center":
-                state.selectedBlock.style.marginLeft = "auto"
-                state.selectedBlock.style.marginRight = "auto"
-                break;
+                    state.selectedBlock.style.marginLeft = "auto"
+                    state.selectedBlock.style.marginRight = "auto"
+                    break;
                 case "right":
-                state.selectedBlock.style.marginLeft = "auto"
-                state.selectedBlock.style.marginRight = 0
-                break;
+                    state.selectedBlock.style.marginLeft = "auto"
+                    state.selectedBlock.style.marginRight = 0
+                    break;
             }
             onChange();
         }

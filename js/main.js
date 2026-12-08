@@ -4,11 +4,11 @@ import { setupDropZone } from "./drag.js"
 import { saveProject, loadProject, restoreProject } from "./storage.js";
 import { setupBlockButtons, setupBlockActions } from "./blocks.js"
 import { setupSettings } from "./settings.js"
-import { buttonHide, editor, canvas,buttonUndo, canvasTitle } from "./elements.js";
-import { recordHistory, setupHistoryControls, undo } from "./history.js";
+import { buttonHide, editor, canvas, canvasTitle } from "./elements.js";
+import { recordHistory, setupHistoryControls } from "./history.js";
 import { setupHeaderMenu } from "./header-menu.js";
 import { setupExport } from "./export.js"
-import {state} from "./state.js"
+import { state } from "./state.js"
 import { workshopTemplates } from "./templates.js";
 
 
