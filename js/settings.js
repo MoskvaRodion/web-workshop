@@ -1,5 +1,5 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground } from "./elements.js"
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -125,4 +125,8 @@ export function setupSettings(onChange, onInput) {
             onChange();
         }
     })
+    pageBackground.addEventListener("input", () => {
+        canvas.style.backgroundColor = pageBackground.value
+    })
+    pageBackground.addEventListener("change", onChange)
 }

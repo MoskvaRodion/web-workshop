@@ -29,6 +29,7 @@ export const buttonDownloadHtml = document.getElementById("download-html")
 export const canvasTitle = document.getElementById("canvas-title")
 export const workshopHint = document.getElementById("workshop-hint")
 export const blockAlignLabel = document.getElementById("block-align-label")
+export const pageBackground = document.getElementById("page-background")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

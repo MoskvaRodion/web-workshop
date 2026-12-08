@@ -12,6 +12,7 @@ export function setupExport() {
     buttonDownloadHtml.addEventListener("click", async () => {
         try {
             const exportCanvas = canvas.cloneNode(true)
+            const backgroundColor = exportCanvas.style.backgroundColor || "#ffffff"
             for (const element of exportCanvas.querySelectorAll("*")) {
                 element.classList.remove("selected")
                 element.classList.remove("dragging")
@@ -50,7 +51,7 @@ export function setupExport() {
                 main {
                     max-width: 960px;
                     margin: 24px auto;
-                    background-color: white;
+                    background-color: ${backgroundColor};
                 }
 ${pageStyles}
             </style>

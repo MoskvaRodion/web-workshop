@@ -1,4 +1,4 @@
-import { canvas, projectStatus } from "./elements.js"
+import { canvas, pageBackground, projectStatus } from "./elements.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable } from "./editable.js"
@@ -24,12 +24,9 @@ export function loadProject(onChange) {
     try {
         const projectJson = localStorage.getItem(state.projectStorageKey)
         if (projectJson !== null) {
-            const projectData = JSON.parse(projectJson)
-            if (!Array.isArray(projectData)) {
-                throw new Error("Некорректный формат проекта")
-            }
+            const project = normalizeProjectData(JSON.parse(projectJson))
             const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV"]
-            projectData.forEach((blockData) => {
+            project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")
                 }
@@ -40,7 +37,8 @@ export function loadProject(onChange) {
                     throw new Error("Некорректные данные изображения")
                 }
             })
-            restoreProject(projectData, onChange)
+
+            restoreProject(project, onChange)
             projectStatus.textContent = "Проект восстановлен"
             projectStatus.dataset.state = "success"
             return "loaded"
@@ -78,7 +76,7 @@ export function getProjectData() {
     blocks.forEach((element) => {
         projectData.push(getBlockData(element))
     })
-    return projectData
+    return { blocks: projectData, backgroundColor: pageBackground.value }
 }
 export function createBlockFromData(blockData, onChange) {
     let element
@@ -114,10 +112,25 @@ export function createBlockFromData(blockData, onChange) {
     }
     return element
 }
+export function normalizeProjectData(projectData){
+    if (Array.isArray(projectData)){
+        return { blocks: projectData, backgroundColor: "#ffffff" }
+    }
+    if (projectData && Array.isArray(projectData.blocks)){
+        return projectData
+    }
+    else{
+        throw new Error("Некорректный формат проекта")
+    }
+}
 export function restoreProject(projectData, onChange) {
+    const project = normalizeProjectData(projectData)
+    pageBackground.value = project.backgroundColor ?? "#ffffff"
+    canvas.style.backgroundColor = pageBackground.value
+
     clearSelection()
     canvas.replaceChildren()
-    projectData.forEach((blockData) => {
+    project.blocks.forEach((blockData) => {
         const element = createBlockFromData(blockData, onChange)
         canvas.append(element)
     })
