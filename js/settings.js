@@ -32,7 +32,22 @@ export function setupSettings(onChange, onInput) {
         onChange()
     })
     blockAlign.addEventListener("change", () => {
-        if (state.selectedBlock) {
+        if (state.selectedBlock && state.selectedBlock.tagName === "BUTTON") {
+            switch (blockAlign.value) {
+                case "left":
+                    state.selectedBlock.style.marginLeft = 0
+                    state.selectedBlock.style.marginRight = "auto"
+                    break;
+                case "center":
+                    state.selectedBlock.style.marginLeft = "auto"
+                    state.selectedBlock.style.marginRight = "auto"
+                    break;
+                case "right":
+                    state.selectedBlock.style.marginLeft = "auto"
+                    state.selectedBlock.style.marginRight = 0
+                    break;
+            }
+        } else if (state.selectedBlock) {
             state.selectedBlock.style.textAlign = blockAlign.value
         }
         onChange()

@@ -5,7 +5,9 @@ import {
     textSettings, imageSettings, settingsHint, blockActions,
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
     imageAlign,
+    blockAlignLabel,
 } from "./elements.js"
+
 
 export function setupBlockSelection(element) {
     element.addEventListener("click", (event) => {
@@ -14,6 +16,18 @@ export function setupBlockSelection(element) {
             selectBlock(element)
         }
     })
+}
+
+function getBlockPosition(element) {
+    const leftMargin = element.style.marginLeft
+    const rightMargin = element.style.marginRight
+    if (leftMargin === "auto" && rightMargin === "auto") {
+        return "center"
+    }
+    if (leftMargin === "auto") {
+        return "right"
+    }
+    return "left"
 }
 
 export function selectBlock(element) {
@@ -29,7 +43,12 @@ export function selectBlock(element) {
     blockSize.value = parseFloat(currentStyle.fontSize)
     const colorParts = currentStyle.color.match(/\d+/g)
 
-    blockAlign.value = currentStyle.textAlign === "start" ? "left" : currentStyle.textAlign
+    if (element.tagName === "BUTTON"){
+        blockAlign.value = getBlockPosition(element)
+    }
+    else {
+        blockAlign.value = currentStyle.textAlign === "start" ? "left" : currentStyle.textAlign
+    }
 
     const redHex = Number(colorParts[0]).toString(16).padStart(2, "0")
     const greenHex = Number(colorParts[1]).toString(16).padStart(2, "0")
@@ -38,6 +57,7 @@ export function selectBlock(element) {
     blockColor.value = hexColor
 
     const isImage = state.selectedBlock.tagName === "IMG"
+    blockAlignLabel.textContent = (element.tagName === "BUTTON") ? "Положение кнопки" : "Выравнивание текста"
     blockText.disabled = isImage
     blockColor.disabled = isImage
     blockSize.disabled = isImage
@@ -59,18 +79,8 @@ export function selectBlock(element) {
 
     if (isImage) {
         imageAlt.value = state.selectedBlock.alt
+        imageAlign.value = getBlockPosition(element)
         imageWidth.value = parseFloat(currentStyle.width)
-        const leftMargin = state.selectedBlock.style.marginLeft
-        const rightMargin = state.selectedBlock.style.marginRight
-        if (leftMargin === "auto" && rightMargin === "auto"){
-            imageAlign.value = "center"
-        }
-        else if (leftMargin === "auto"){
-            imageAlign.value = "right"
-        }
-        else{
-            imageAlign.value = "left"
-        }
         if (state.selectedBlock.getAttribute("src") === "images/placeholder.jpg") {
             imageSource.value = ""
         }
