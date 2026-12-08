@@ -27,6 +27,7 @@ export const imageAlign = document.getElementById("image-align")
 export const buttonAddColumns = document.getElementById("add-columns")
 export const buttonDownloadHtml = document.getElementById("download-html")
 export const canvasTitle = document.getElementById("canvas-title")
+export const workshopHint = document.getElementById("workshop-hint")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

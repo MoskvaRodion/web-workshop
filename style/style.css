@@ -351,6 +351,14 @@ header h1 {
 
 /* Рабочая область и содержимое */
 
+#workshop-hint {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    background-color: var(--brand-accent-soft);
+    border-radius: 8px;
+    line-height: 1.45;
+}
+
 #canvas {
     min-height: 400px;
     border: 2px dashed var(--border-color);
@@ -412,7 +420,8 @@ header h1 {
     outline: none;
 }
 
-.preview-mode .canvas-panel > h2 {
+.preview-mode .canvas-panel > h2,
+.preview-mode #workshop-hint {
     display: none;
 }
 .preview-mode #canvas .columns-block > .column{

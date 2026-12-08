@@ -4,7 +4,7 @@ import { setupDropZone } from "./drag.js"
 import { saveProject, loadProject, restoreProject } from "./storage.js";
 import { setupBlockButtons, setupBlockActions } from "./blocks.js"
 import { setupSettings } from "./settings.js"
-import { buttonHide, editor, canvas, canvasTitle } from "./elements.js";
+import { buttonHide, editor, canvas, canvasTitle, workshopHint } from "./elements.js";
 import { recordHistory, setupHistoryControls } from "./history.js";
 import { setupHeaderMenu } from "./header-menu.js";
 import { setupExport } from "./export.js"
@@ -52,5 +52,9 @@ const template = workshopTemplates[workshop]
 const loadResult = loadProject(handleProjectChange)
 if (loadResult === "missing" && Array.isArray(template)) {
     restoreProject(template, handleProjectChange)
+}
+if (workshop === "redesign") {
+    workshopHint.textContent = "Перетащи кнопку под описание, выровняй текст и подбери цвета. Когда закончишь, открой меню «⋯» и нажми «Скачать HTML»."
+    workshopHint.hidden = false
 }
 recordHistory()
