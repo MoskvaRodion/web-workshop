@@ -1,7 +1,7 @@
 import { canvas, pageBackground, projectStatus, siteTitle } from "./elements.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
-import { makeEditable } from "./editable.js"
+import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { state } from "./state.js"
 
@@ -125,6 +125,9 @@ export function createBlockFromData(blockData, onChange) {
     }
     setupBlockSelection(element)
     makeDraggable(element)
+    if (blockData.tag === "UL") {
+        makeListEditable(element, onChange)
+    }
     if (blockData.tag === "H2" || blockData.tag === "P" || blockData.tag === "BLOCKQUOTE") {
         makeEditable(element, onChange)
     }

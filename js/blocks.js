@@ -2,7 +2,7 @@ import { makeDraggable } from "./drag.js"
 import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
-import { makeEditable } from "./editable.js"
+import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { getBlockData, createBlockFromData } from "./storage.js"
 
@@ -38,6 +38,7 @@ export function setupBlockButtons(onChange) {
         canvas.append(newList)
         setupBlockSelection(newList)
         makeDraggable(newList)
+        makeListEditable(newList, onChange)
         onChange()
     })
 

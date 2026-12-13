@@ -35,3 +35,34 @@ export function makeEditable(element, onChange) {
         }
     })
 }
+
+export function makeListEditable(list, onChange) {
+    list.addEventListener("dblclick", (event) => {
+        if (editor.classList.contains("preview-mode")) {
+            return
+        }
+        const item = event.target.closest("li")
+        if (!item || item.parentElement !== list) return
+        item.contentEditable = "true"
+        list.draggable = false
+        item.focus()
+    })
+    list.addEventListener("focusout", (event) => {
+        const item = event.target.closest("li")
+        if (!item || item.parentElement !== list || !item.isContentEditable) return
+        item.textContent = item.innerText.replace(/[\r\n]+/g, " ")
+        item.contentEditable = "false"
+        list.draggable = true
+        if (state.selectedBlock === list) {
+            blockText.value = Array.from(list.children, item => item.textContent).join("\n")
+        }
+        onChange()
+    })
+    list.addEventListener("keydown", (event) => {
+        const item = event.target.closest("li")
+        if (event.key === "Enter" && item && item.parentElement === list && item.isContentEditable) {
+            event.preventDefault()
+            item.blur()
+        }
+    })
+}
