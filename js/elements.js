@@ -33,7 +33,7 @@ export const pageBackground = document.getElementById("page-background")
 export const buttonLink = document.getElementById("button-link")
 export const buttonLinkSettings = document.getElementById("button-link-settings")
 export const siteTitle = document.getElementById("site-title")
-
+export const buttonAddDivider = document.getElementById("add-divider")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

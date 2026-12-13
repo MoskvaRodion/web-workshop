@@ -71,7 +71,7 @@ export function selectBlock(element) {
     imageWidth.disabled = !isImage
     imageSource.disabled = !isImage
 
-    textSettings.hidden = isImage || element.tagName === "DIV"
+    textSettings.hidden = isImage || element.tagName === "DIV" || element.tagName === "HR"
     imageSettings.hidden = !isImage
     settingsHint.hidden = true
     blockActions.hidden = false

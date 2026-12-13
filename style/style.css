@@ -294,7 +294,7 @@ header h1 {
     gap: 8px;
 }
 
-.site-title-settings{
+.page-setting {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -385,6 +385,12 @@ header h1 {
 }
 .editor:not(.preview-mode) #canvas .column:empty::before{
     content: attr(data-placeholder);
+}
+
+.editor:not(.preview-mode) #canvas hr {
+    padding: 8px 0;
+    margin: 8px 0;
+    background-clip: content-box;
 }
 
 .selected {

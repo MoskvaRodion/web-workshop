@@ -25,7 +25,7 @@ export function loadProject(onChange) {
         const projectJson = localStorage.getItem(state.projectStorageKey)
         if (projectJson !== null) {
             const project = normalizeProjectData(JSON.parse(projectJson))
-            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV"]
+            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV", "HR"]
             project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")

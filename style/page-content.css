@@ -27,6 +27,13 @@
     text-decoration: none;
 }
 
+.page-content hr {
+    height: 2px;
+    border: 0;
+    background-color: #cdd8e1;
+    margin: 16px 0;
+}
+
 .page-content img {
     max-width: 100%;
     height: auto;
