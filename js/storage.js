@@ -59,7 +59,10 @@ export function getBlockData(element) {
         text: element.textContent,
         style: element.style.cssText,
         src: element.getAttribute("src"),
-        alt: element.getAttribute("alt")
+        alt: element.getAttribute("alt"),
+    }
+    if (element.tagName === "BUTTON"){
+            obj.link = element.dataset.link ?? ""
     }
     if (element.classList.contains("columns-block")) {
         obj.columns = []
@@ -104,6 +107,7 @@ export function createBlockFromData(blockData, onChange) {
     }
     if (blockData.tag === "BUTTON") {
         element.type = "button"
+        element.dataset.link = blockData.link ?? ""
     }
     setupBlockSelection(element)
     makeDraggable(element)

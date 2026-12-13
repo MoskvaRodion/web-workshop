@@ -6,6 +6,8 @@ import {
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
     imageAlign,
     blockAlignLabel,
+    buttonLinkSettings,
+    buttonLink,
 } from "./elements.js"
 
 
@@ -43,8 +45,9 @@ export function selectBlock(element) {
     blockSize.value = parseFloat(currentStyle.fontSize)
     const colorParts = currentStyle.color.match(/\d+/g)
 
-    if (element.tagName === "BUTTON"){
+    if (element.tagName === "BUTTON") {
         blockAlign.value = getBlockPosition(element)
+        buttonLink.value = element.dataset.link ?? ""
     }
     else {
         blockAlign.value = currentStyle.textAlign === "start" ? "left" : currentStyle.textAlign
@@ -58,6 +61,7 @@ export function selectBlock(element) {
 
     const isImage = state.selectedBlock.tagName === "IMG"
     blockAlignLabel.textContent = (element.tagName === "BUTTON") ? "Положение кнопки" : "Выравнивание текста"
+    buttonLinkSettings.hidden = element.tagName !== "BUTTON"
     blockText.disabled = isImage
     blockColor.disabled = isImage
     blockSize.disabled = isImage
@@ -122,4 +126,5 @@ export function clearSelection() {
     imageSettings.hidden = true
     settingsHint.hidden = false
     blockActions.hidden = true
+    buttonLinkSettings.hidden = true
 }

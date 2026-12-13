@@ -9,7 +9,7 @@
 .page-content p {
     white-space: pre-wrap;
 }
-
+.page-content a.page-button,
 .page-content button {
     padding: 12px 20px;
     background-color: rgb(15, 132, 210);
@@ -20,6 +20,11 @@
     cursor: pointer;
     display: block;
     margin: 5px;
+}
+
+.page-content a.page-button {
+    width: fit-content;
+    text-decoration: none;
 }
 
 .page-content img {

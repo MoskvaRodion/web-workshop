@@ -43,7 +43,7 @@ function handleProjectChange(){
 }
 // buttonSaveProject.addEventListener("click", saveProject)
 
-setupPreview(editor, buttonHide)
+setupPreview(editor, buttonHide, canvas)
 setupDropZone(handleProjectChange)
 clearSelection()
 

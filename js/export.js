@@ -1,4 +1,8 @@
 import { buttonDownloadHtml, canvas } from "./elements.js";
+import { getHttpUrl } from "./links.js";
+
+
+
 
 function readImageAsDataUrl(blob) {
     return new Promise((resolve, reject) => {
@@ -19,6 +23,20 @@ export function setupExport() {
                 element.removeAttribute("draggable")
                 element.removeAttribute("contenteditable")
                 element.removeAttribute("data-placeholder")
+            }
+            for (const element of exportCanvas.querySelectorAll("button[data-link]")) {
+                const address = getHttpUrl(element.dataset.link)
+                if (address === null) {
+                    continue
+                }
+                const link = document.createElement("a")
+                link.href = address
+                link.textContent = element.textContent
+                link.style.cssText = element.style.cssText
+                link.classList.add("page-button")
+                link.target = "_blank"
+                link.rel = "noopener"
+                element.replaceWith(link)
             }
             const images = exportCanvas.querySelectorAll("img")
             for (const image of images) {

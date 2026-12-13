@@ -1,5 +1,6 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink } from "./elements.js"
+import { getHttpUrl } from "./links.js"
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -51,6 +52,19 @@ export function setupSettings(onChange, onInput) {
             state.selectedBlock.style.textAlign = blockAlign.value
         }
         onChange()
+    })
+    buttonLink.addEventListener("change", ()=>{
+        if (state.selectedBlock && state.selectedBlock.tagName === "BUTTON") {
+            const address = buttonLink.value.trim()
+            const link = address === "" ? "" : getHttpUrl(address)
+            if (link === null) {
+                buttonLink.value = state.selectedBlock.dataset.link ?? ""
+                alert("Введите адрес сайта, например https://example.com")
+                return
+            }
+            state.selectedBlock.dataset.link = link
+            onChange()
+        }
     })
     imageAlt.addEventListener("input", () => {
         if (state.selectedBlock && state.selectedBlock.tagName === "IMG") {

@@ -288,6 +288,12 @@ header h1 {
     border-bottom: 1px solid var(--border-color);
 }
 
+#button-link-settings:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .settings-panel input,
 .settings-panel textarea,
 .settings-panel select {
