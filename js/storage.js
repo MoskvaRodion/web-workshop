@@ -25,7 +25,7 @@ export function loadProject(onChange) {
         const projectJson = localStorage.getItem(state.projectStorageKey)
         if (projectJson !== null) {
             const project = normalizeProjectData(JSON.parse(projectJson))
-            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV", "HR"]
+            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV", "HR", "UL"]
             project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")
@@ -61,6 +61,9 @@ export function getBlockData(element) {
         src: element.getAttribute("src"),
         alt: element.getAttribute("alt"),
     }
+    if (element.tagName === "UL") {
+        obj.items = Array.from(element.children, item => item.textContent)
+    }
     if (element.tagName === "BUTTON"){
             obj.link = element.dataset.link ?? ""
     }
@@ -95,6 +98,17 @@ export function createBlockFromData(blockData, onChange) {
                     column.append(restoredBlock)
             })
             })
+        }
+    } else if (blockData.tag === "UL") {
+        element = document.createElement("ul")
+        const items = Array.isArray(blockData.items) && blockData.items.length > 0
+            ? blockData.items
+            : (blockData.text ?? "").split("\n").filter(Boolean)
+
+        for (const elem of items) {
+            const newLi = document.createElement("li")
+            newLi.textContent = elem
+            element.append(newLi)
         }
     } else {
         element = document.createElement(blockData.tag)

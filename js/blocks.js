@@ -1,5 +1,5 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable } from "./editable.js"
@@ -25,6 +25,19 @@ export function setupBlockButtons(onChange) {
         setupBlockSelection(newText)
         makeDraggable(newText)
         makeEditable(newText, onChange)
+        onChange()
+    })
+    buttonAddList.addEventListener("click", ()=>{
+        const newList = document.createElement("ul")
+        const subElements = ["Первый пункт", "Второй пункт", "Третий пункт"]
+        for (const elem of subElements) {
+            const newLi = document.createElement("li")
+            newLi.textContent = elem
+            newList.append(newLi)
+        }
+        canvas.append(newList)
+        setupBlockSelection(newList)
+        makeDraggable(newList)
         onChange()
     })
 

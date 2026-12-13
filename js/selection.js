@@ -39,7 +39,12 @@ export function selectBlock(element) {
     }
     state.selectedBlock = element
     state.selectedBlock.classList.add("selected")
-    blockText.value = state.selectedBlock.textContent
+    if (state.selectedBlock.tagName === "UL"){
+        blockText.value = Array.from(element.children, item => item.textContent).join("\n")
+    }
+    else {
+        blockText.value = state.selectedBlock.textContent
+    }
     const currentStyle = getComputedStyle(state.selectedBlock)
 
     blockSize.value = parseFloat(currentStyle.fontSize)

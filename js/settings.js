@@ -4,8 +4,19 @@ import { getHttpUrl } from "./links.js"
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
-        if (state.selectedBlock) {
-            state.selectedBlock.textContent = blockText.value
+        const block = state.selectedBlock
+        if (!block) return
+
+        if (block.tagName === "UL") {
+            const items = blockText.value.split("\n")
+            block.replaceChildren()
+            for (const elem of items) {
+                const li = document.createElement("li")
+                li.textContent = elem
+                block.append(li)
+            }
+        } else {
+            block.textContent = blockText.value
         }
         onInput()
     })
