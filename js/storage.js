@@ -1,4 +1,4 @@
-import { canvas, pageBackground, projectStatus } from "./elements.js"
+import { canvas, pageBackground, projectStatus, siteTitle } from "./elements.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable } from "./editable.js"
@@ -79,7 +79,7 @@ export function getProjectData() {
     blocks.forEach((element) => {
         projectData.push(getBlockData(element))
     })
-    return { blocks: projectData, backgroundColor: pageBackground.value }
+    return { blocks: projectData, backgroundColor: pageBackground.value, title: siteTitle.value }
 }
 export function createBlockFromData(blockData, onChange) {
     let element
@@ -130,6 +130,7 @@ export function normalizeProjectData(projectData){
 export function restoreProject(projectData, onChange) {
     const project = normalizeProjectData(projectData)
     pageBackground.value = project.backgroundColor ?? "#ffffff"
+    siteTitle.value = project.title ?? ""
     canvas.style.backgroundColor = pageBackground.value
 
     clearSelection()

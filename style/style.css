@@ -294,6 +294,14 @@ header h1 {
     gap: 8px;
 }
 
+.site-title-settings{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+
 .settings-panel input,
 .settings-panel textarea,
 .settings-panel select {

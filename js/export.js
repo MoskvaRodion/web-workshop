@@ -1,4 +1,4 @@
-import { buttonDownloadHtml, canvas } from "./elements.js";
+import { buttonDownloadHtml, canvas, siteTitle } from "./elements.js";
 import { getHttpUrl } from "./links.js";
 
 
@@ -55,11 +55,15 @@ export function setupExport() {
                 throw new Error("Не удалось загрузить стили страницы")
             }
             const pageStyles = await styleResponse.text()
+            const enteredTitle = siteTitle.value.trim()
+            const title = enteredTitle || "Моя страница"
+            const titleElement = document.createElement("title")
+            titleElement.textContent = title
             const html = `<!doctype html>
         <html lang="ru">
         <head>
             <meta charset="utf-8">
-            <title>Моя страница</title>
+            ${titleElement.outerHTML}
             <style>
                 body {
                     margin: 0;
@@ -82,7 +86,8 @@ ${pageStyles}
             const newA = document.createElement("A")
             const fileUrl = URL.createObjectURL(blob)
             newA.href = fileUrl
-            newA.download = "index.html"
+            const fileName = enteredTitle.replace(/[<>:"/\\|?*]+/g, " ").trim()
+            newA.download = `${fileName || "index"}.html`
             newA.click()
             setTimeout(() => URL.revokeObjectURL(fileUrl), 1000)
         }

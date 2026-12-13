@@ -1,5 +1,5 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink, siteTitle } from "./elements.js"
 import { getHttpUrl } from "./links.js"
 
 export function setupSettings(onChange, onInput) {
@@ -143,4 +143,7 @@ export function setupSettings(onChange, onInput) {
         canvas.style.backgroundColor = pageBackground.value
     })
     pageBackground.addEventListener("change", onChange)
+
+    siteTitle.addEventListener("input", onInput)
+    siteTitle.addEventListener("change", onChange)
 }
