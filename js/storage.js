@@ -25,7 +25,7 @@ export function loadProject(onChange) {
         const projectJson = localStorage.getItem(state.projectStorageKey)
         if (projectJson !== null) {
             const project = normalizeProjectData(JSON.parse(projectJson))
-            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV", "HR", "UL"]
+            const allowedTags = ["H2", "P", "IMG", "BUTTON", "DIV", "HR", "UL", "BLOCKQUOTE"]
             project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")
@@ -125,7 +125,7 @@ export function createBlockFromData(blockData, onChange) {
     }
     setupBlockSelection(element)
     makeDraggable(element)
-    if (blockData.tag === "H2" || blockData.tag === "P") {
+    if (blockData.tag === "H2" || blockData.tag === "P" || blockData.tag === "BLOCKQUOTE") {
         makeEditable(element, onChange)
     }
     return element

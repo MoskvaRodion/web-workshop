@@ -1,5 +1,5 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable } from "./editable.js"
@@ -65,6 +65,15 @@ export function setupBlockButtons(onChange) {
         canvas.append(newHr)
         setupBlockSelection(newHr)
         makeDraggable(newHr)
+        onChange()
+    })
+    buttonAddQuote.addEventListener("click", () => {
+        const newQuote = document.createElement("blockquote")
+        newQuote.textContent = "Здесь будет моя цитата"
+        canvas.append(newQuote)
+        setupBlockSelection(newQuote)
+        makeDraggable(newQuote)
+        makeEditable(newQuote, onChange)
         onChange()
     })
     buttonAddColumns.addEventListener("click", () => {

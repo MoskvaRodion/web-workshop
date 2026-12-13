@@ -35,6 +35,7 @@ export const buttonLinkSettings = document.getElementById("button-link-settings"
 export const siteTitle = document.getElementById("site-title")
 export const buttonAddDivider = document.getElementById("add-divider")
 export const buttonAddList = document.getElementById("add-list")
+export const buttonAddQuote = document.getElementById("add-quote")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")
