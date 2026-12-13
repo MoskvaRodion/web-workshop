@@ -1,5 +1,5 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
@@ -9,7 +9,7 @@ import { getBlockData, createBlockFromData } from "./storage.js"
 
 export function setupBlockButtons(onChange) {
     buttonAddHeading.addEventListener("click", () => {
-        const newHead = document.createElement("h2")
+        const newHead = document.createElement(headingLevel.value)
         newHead.textContent = "Мой заголовок"
         canvas.append(newHead)
         setupBlockSelection(newHead)

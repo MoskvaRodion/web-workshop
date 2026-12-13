@@ -10,7 +10,9 @@ export function makeEditable(element, onChange) {
         element.draggable = false
         element.focus()
     })
-    element.addEventListener("blur", () => {
+    element.addEventListener("focusout", (event) => {
+        if (event.target !== element || !element.isContentEditable) return
+
         const plainText = element.innerText
         element.textContent = plainText
         if (state.selectedBlock === element){
@@ -29,7 +31,7 @@ export function makeEditable(element, onChange) {
         if(event.key === "Escape" && element.isContentEditable){
             element.blur()
         }
-        if (event.key === "Enter" && element.tagName === "H2" && element.isContentEditable){
+        if (event.key === "Enter" && (element.tagName === "H2" || element.tagName === "H3") && element.isContentEditable){
             event.preventDefault()
             element.blur()
         }
