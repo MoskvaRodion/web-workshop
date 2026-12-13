@@ -5,6 +5,7 @@ import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { getBlockData, createBlockFromData } from "./storage.js"
+import { createImageBlock } from "./image-block.js"
 
 
 export function setupBlockButtons(onChange) {
@@ -46,9 +47,10 @@ export function setupBlockButtons(onChange) {
         const newImage = document.createElement("img")
         newImage.src = "images/placeholder.jpg"
         newImage.alt = "Изображение не выбрано"
-        canvas.append(newImage)
-        setupBlockSelection(newImage)
-        makeDraggable(newImage)
+        const imageBlock = createImageBlock(newImage)
+        canvas.append(imageBlock)
+        setupBlockSelection(imageBlock)
+        makeDraggable(imageBlock)
         onChange()
     })
 

@@ -1,6 +1,8 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink, siteTitle } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink, siteTitle, imageCaption } from "./elements.js"
 import { getHttpUrl } from "./links.js"
+import { getBlockImage } from "./image-block.js"
+
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -77,17 +79,29 @@ export function setupSettings(onChange, onInput) {
             onChange()
         }
     })
+    imageCaption.addEventListener("input", () => {
+        const image = getBlockImage(state.selectedBlock)
+        if (image) {
+            image.dataset.caption = imageCaption.value
+            const caption = state.selectedBlock.querySelector("figcaption")
+            if (caption) {
+                caption.textContent = imageCaption.value
+                caption.hidden = caption.textContent.trim() === ""
+            }
+            onInput()
+        }
+    })
+    imageCaption.addEventListener("change", onChange)
     imageAlt.addEventListener("input", () => {
-        if (state.selectedBlock && state.selectedBlock.tagName === "IMG") {
-            state.selectedBlock.alt = imageAlt.value
+        const image = getBlockImage(state.selectedBlock)
+        if (image) {
+            image.alt = imageAlt.value
         }
         onInput()
     })
-    imageAlt.addEventListener("change", () => {
-        onChange()
-    })
+    imageAlt.addEventListener("change", onChange)
     imageWidth.addEventListener("input", () => {
-        if (state.selectedBlock && state.selectedBlock.tagName === "IMG" && imageWidth.value !== "" && imageWidth.checkValidity()) {
+        if (getBlockImage(state.selectedBlock) && imageWidth.value !== "" && imageWidth.checkValidity()) {
             state.selectedBlock.style.width = imageWidth.value + "px"
         }
         onInput()
@@ -96,15 +110,18 @@ export function setupSettings(onChange, onInput) {
         onChange()
     })
     imageSource.addEventListener("change", () => {
-        if (state.selectedBlock && state.selectedBlock.tagName === "IMG") {
-            state.selectedBlock.src = imageSource.value
-            state.selectedBlock.alt = imageSource.selectedOptions[0].textContent
-            imageAlt.value = state.selectedBlock.alt
+        const image = getBlockImage(state.selectedBlock)
+        if (image) {
+            image.src = imageSource.value
+            image.alt = imageSource.selectedOptions[0].textContent
+            imageAlt.value = image.alt
         }
         onChange()
     })
     imageUpload.addEventListener("change", () => {
-        if (!state.selectedBlock || state.selectedBlock.tagName !== "IMG") {
+        const targetBlock = state.selectedBlock
+        const targetImage = getBlockImage(targetBlock)
+        if (!targetImage){
             return
         }
         const file = imageUpload.files[0]
@@ -118,11 +135,10 @@ export function setupSettings(onChange, onInput) {
             alert("Выберите изображение размером до 500 КБ")
             return
         }
-        const targetBlock = state.selectedBlock
         const reader = new FileReader()
         reader.addEventListener("load", () => {
-            targetBlock.src = reader.result
-            targetBlock.alt = ""
+            targetImage.src = reader.result
+            targetImage.alt = ""
             if (state.selectedBlock === targetBlock) {
                 imageAlt.value = ""
                 imageSource.value = ""
@@ -132,7 +148,7 @@ export function setupSettings(onChange, onInput) {
         reader.readAsDataURL(file)
     })
     imageAlign.addEventListener("change", () => {
-        if (state.selectedBlock && state.selectedBlock.tagName === "IMG") {
+        if (getBlockImage(state.selectedBlock)) {
             switch (imageAlign.value) {
                 case "left":
                     state.selectedBlock.style.marginLeft = 0

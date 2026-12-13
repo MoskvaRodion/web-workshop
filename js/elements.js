@@ -37,6 +37,7 @@ export const buttonAddDivider = document.getElementById("add-divider")
 export const buttonAddList = document.getElementById("add-list")
 export const buttonAddQuote = document.getElementById("add-quote")
 export const headingLevel = document.getElementById("heading-level")
+export const imageCaption = document.getElementById("image-caption")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

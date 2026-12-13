@@ -4,6 +4,7 @@ import { makeDraggable } from "./drag.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { state } from "./state.js"
+import { createImageBlock, getBlockImage } from "./image-block.js"
 
 
 export function saveProject() {
@@ -54,6 +55,7 @@ export function loadProject(onChange) {
 
 }
 export function getBlockData(element) {
+    const image = getBlockImage(element)
     const obj = {
         tag: element.tagName,
         text: element.textContent,
@@ -66,6 +68,12 @@ export function getBlockData(element) {
     }
     if (element.tagName === "BUTTON"){
             obj.link = element.dataset.link ?? ""
+    }
+    if (image) {
+        obj.tag = "IMG"
+        obj.src = image.getAttribute("src")
+        obj.alt = image.getAttribute("alt")
+        obj.caption = image.dataset.caption ?? ""
     }
     if (element.classList.contains("columns-block")) {
         obj.columns = []
@@ -114,11 +122,13 @@ export function createBlockFromData(blockData, onChange) {
         element = document.createElement(blockData.tag)
         element.textContent = blockData.text
     }
-    element.style.cssText = blockData.style
     if (blockData.tag === "IMG") {
         element.src = blockData.src
         element.alt = blockData.alt
+        element.dataset.caption = blockData.caption ?? ""
+        element = createImageBlock(element)
     }
+    element.style.cssText = blockData.style
     if (blockData.tag === "BUTTON") {
         element.type = "button"
         element.dataset.link = blockData.link ?? ""

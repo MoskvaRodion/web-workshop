@@ -1,4 +1,5 @@
 import { state } from "./state.js";
+import { getBlockImage } from "./image-block.js"
 import {
     editor, blockText, blockSize, blockColor, blockAlign,
     imageAlt, imageWidth, imageSource,
@@ -8,6 +9,7 @@ import {
     blockAlignLabel,
     buttonLinkSettings,
     buttonLink,
+    imageCaption,
 } from "./elements.js"
 
 
@@ -64,7 +66,8 @@ export function selectBlock(element) {
     const hexColor = "#" + redHex + greenHex + blueHex
     blockColor.value = hexColor
 
-    const isImage = state.selectedBlock.tagName === "IMG"
+    const image = getBlockImage(element)
+    const isImage = Boolean(image)
     blockAlignLabel.textContent = (element.tagName === "BUTTON") ? "Положение кнопки" : "Выравнивание текста"
     buttonLinkSettings.hidden = element.tagName !== "BUTTON"
     blockText.disabled = isImage
@@ -87,14 +90,15 @@ export function selectBlock(element) {
     buttonMoveDown.disabled = false
 
     if (isImage) {
-        imageAlt.value = state.selectedBlock.alt
+        imageAlt.value = image.alt
+        imageCaption.value = image.dataset.caption ?? ""
         imageAlign.value = getBlockPosition(element)
         imageWidth.value = parseFloat(currentStyle.width)
-        if (state.selectedBlock.getAttribute("src") === "images/placeholder.jpg") {
+        if (image.getAttribute("src") === "images/placeholder.jpg") {
             imageSource.value = ""
         }
         else {
-            imageSource.value = state.selectedBlock.getAttribute("src")
+            imageSource.value = image.getAttribute("src")
             if (imageSource.selectedIndex === -1) {
                 imageSource.value = ""
             }

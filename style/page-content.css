@@ -40,6 +40,22 @@
     display: block;
 }
 
+.page-content .image-block {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.page-content .image-block > img {
+    width: 100%;
+}
+
+.page-content .image-block > figcaption {
+    text-align: center;
+    margin-top: 6px;
+    contain: inline-size;
+}
+
 .page-content blockquote {
     margin: 16px 0;
     padding: 12px 16px;
