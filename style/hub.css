@@ -81,6 +81,7 @@ main {
 
 .workshop-variants {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: 8px;
     margin-top: auto;
 }
@@ -97,6 +98,7 @@ main {
     border: 1px solid var(--border-color);
     background-color: var(--page-bg);
     color: var(--brand-primary);
+    overflow-wrap: anywhere;
 }
 
 .workshop-variants .workshop-link::after {
