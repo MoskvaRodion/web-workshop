@@ -1,10 +1,11 @@
-import { canvas, pageBackground, projectStatus, siteTitle } from "./elements.js"
+import { canvas, pageBackground, pageTheme, projectStatus, siteTitle } from "./elements.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { state } from "./state.js"
 import { createImageBlock, getBlockImage } from "./image-block.js"
+import { applyPageTheme } from "./themes.js"
 
 
 export function saveProject() {
@@ -90,7 +91,12 @@ export function getProjectData() {
     blocks.forEach((element) => {
         projectData.push(getBlockData(element))
     })
-    return { blocks: projectData, backgroundColor: pageBackground.value, title: siteTitle.value }
+    return {
+        blocks: projectData,
+        backgroundColor: pageBackground.value,
+        theme: pageTheme.value,
+        title: siteTitle.value,
+    }
 }
 export function createBlockFromData(blockData, onChange) {
     let element
@@ -156,9 +162,8 @@ export function normalizeProjectData(projectData){
 }
 export function restoreProject(projectData, onChange) {
     const project = normalizeProjectData(projectData)
-    pageBackground.value = project.backgroundColor ?? "#ffffff"
+    applyPageTheme(project.theme, project.backgroundColor)
     siteTitle.value = project.title ?? ""
-    canvas.style.backgroundColor = pageBackground.value
 
     clearSelection()
     canvas.replaceChildren()

@@ -1,7 +1,9 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, buttonLink, siteTitle, imageCaption } from "./elements.js"
+import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, pageTheme, buttonLink, siteTitle, imageCaption } from "./elements.js"
 import { getHttpUrl } from "./links.js"
 import { getBlockImage } from "./image-block.js"
+import { selectBlock } from "./selection.js"
+import { applyPageTheme } from "./themes.js"
 
 
 export function setupSettings(onChange, onInput) {
@@ -166,6 +168,12 @@ export function setupSettings(onChange, onInput) {
             onChange();
         }
     })
+    pageTheme.addEventListener("change", () => {
+        applyPageTheme(pageTheme.value)
+        if (state.selectedBlock) selectBlock(state.selectedBlock)
+        onChange()
+    })
+
     pageBackground.addEventListener("input", () => {
         canvas.style.backgroundColor = pageBackground.value
     })

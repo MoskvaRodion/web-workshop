@@ -2,7 +2,7 @@
 
 .page-content {
     padding: 20px;
-    color: #1f2937;
+    color: var(--page-text-color, #1f2937);
     overflow-wrap: anywhere;
 }
 
@@ -12,7 +12,7 @@
 .page-content a.page-button,
 .page-content button {
     padding: 12px 20px;
-    background-color: rgb(15, 132, 210);
+    background-color: var(--page-button-background, rgb(15, 132, 210));
     color: white;
     border: none;
     border-radius: 8px;

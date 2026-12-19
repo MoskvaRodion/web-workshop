@@ -73,7 +73,7 @@
             <button type="button" id="add-image">Изображение</button>
             <button type="button" id="add-button">Кнопка</button>
 
-            <details class="block-group">
+            <details class="panel-group">
                 <summary>Ещё блоки</summary>
                 <div class="block-group-items">
                     <button type="button" id="add-subheading">Подзаголовок</button>
@@ -84,7 +84,7 @@
                 </div>
             </details>
 
-            <details class="block-group">
+            <details class="panel-group">
                 <summary>Готовые секции</summary>
                 <div class="block-group-items">
                     <button type="button" id="add-photo-text">Фото с текстом</button>
@@ -111,10 +111,22 @@
                 <label for="site-title">Название сайта</label>
                 <input type="text" id="site-title" placeholder="Моя страница">
             </div>
-            <div class="page-setting">
-                <label for="page-background">Фон страницы</label>
-                <input type="color" id="page-background" value="#ffffff">
-            </div>
+            <details class="panel-group appearance-settings">
+                <summary>Оформление</summary>
+                <div class="page-setting">
+                    <label for="page-theme">Тема</label>
+                    <select id="page-theme">
+                        <option value="">Без темы</option>
+                        <option value="classic">Классика</option>
+                        <option value="poster">Яркая афиша</option>
+                        <option value="postcard">Открытка</option>
+                    </select>
+                </div>
+                <div class="page-setting">
+                    <label for="page-background">Фон страницы</label>
+                    <input type="color" id="page-background" value="#ffffff">
+                </div>
+            </details>
             <p id="settings-hint">Выберите блок на странице, чтобы изменить его</p>
 
             <div class="text-settings">

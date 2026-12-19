@@ -268,7 +268,7 @@ header h1 {
 }
 
 .blocks-panel button,
-.block-group > summary {
+.panel-group > summary {
     box-sizing: border-box;
     min-height: 44px;
     padding: 10px 12px;
@@ -280,17 +280,17 @@ header h1 {
 }
 
 .blocks-panel button:hover,
-.block-group > summary:hover {
+.panel-group > summary:hover {
     background-color: var(--brand-accent-soft);
 }
 
 .blocks-panel button:focus-visible,
-.block-group > summary:focus-visible {
+.panel-group > summary:focus-visible {
     outline: 2px solid var(--brand-accent);
     outline-offset: 2px;
 }
 
-.block-group > summary {
+.panel-group > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -301,11 +301,11 @@ header h1 {
     list-style: none;
 }
 
-.block-group > summary::-webkit-details-marker {
+.panel-group > summary::-webkit-details-marker {
     display: none;
 }
 
-.block-group > summary::after {
+.panel-group > summary::after {
     content: "";
     flex-shrink: 0;
     width: 7px;
@@ -316,7 +316,7 @@ header h1 {
     transform: translateY(-2px) rotate(45deg);
 }
 
-.block-group[open] > summary::after {
+.panel-group[open] > summary::after {
     transform: translateY(2px) rotate(225deg);
 }
 
@@ -349,6 +349,14 @@ header h1 {
     flex-direction: column;
     gap: 8px;
     margin-bottom: 12px;
+}
+
+.appearance-settings {
+    margin-bottom: 12px;
+}
+
+.appearance-settings > .page-setting {
+    margin: 8px 0 0;
 }
 
 

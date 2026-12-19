@@ -16,7 +16,6 @@ export function setupExport() {
     buttonDownloadHtml.addEventListener("click", async () => {
         try {
             const exportCanvas = canvas.cloneNode(true)
-            const backgroundColor = exportCanvas.style.backgroundColor || "#ffffff"
             for (const element of exportCanvas.querySelectorAll("*")) {
                 element.classList.remove("selected")
                 element.classList.remove("dragging")
@@ -59,6 +58,11 @@ export function setupExport() {
             const title = enteredTitle || "Моя страница"
             const titleElement = document.createElement("title")
             titleElement.textContent = title
+            const page = document.createElement("main")
+            page.className = "page-content"
+            page.style.cssText = exportCanvas.style.cssText
+            if (!page.style.backgroundColor) page.style.backgroundColor = "#ffffff"
+            page.append(...exportCanvas.childNodes)
             const html = `<!doctype html>
         <html lang="ru">
         <head>
@@ -73,13 +77,12 @@ export function setupExport() {
                 main {
                     max-width: 960px;
                     margin: 24px auto;
-                    background-color: ${backgroundColor};
                 }
 ${pageStyles}
             </style>
         </head>
         <body>
-        <main class="page-content">${exportCanvas.innerHTML}</main>
+        ${page.outerHTML}
         </body>
         </html>`
             const blob = new Blob([html], { type: "text/html;charset=utf-8" })
