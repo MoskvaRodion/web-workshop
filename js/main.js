@@ -21,6 +21,13 @@ const workshopTitles = {
     "poster": "Создай афишу события",
     "postcard": "Твоя первая веб-открытка",
 }
+const workshopHints = {
+    "about": "Замени фото. Добавь свои интересы. Расскажи об одном проекте.",
+    "redesign": "Перенеси кнопку под описание кружка. Выдели время и место встречи. Подбери читаемые цвета.",
+    "redesign-cafe": "Подними название кафе наверх. Укажи часы работы и адрес. Поставь кнопку после меню.",
+    "poster": "Выбери обложку для афиши. Укажи дату, время и место. Обнови программу события.",
+    "postcard": "Выбери иллюстрацию. Напиши своё поздравление. Подпиши открытку своим именем.",
+}
 const title = workshopTitles[workshop]
 if (typeof title === "string") {
     state.projectStorageKey = `web-workshop-project:${workshop}`
@@ -48,14 +55,16 @@ setupPreview(editor, buttonHide, canvas)
 setupDropZone(handleProjectChange)
 clearSelection()
 
+const hint = workshopHints[workshop]
+if (typeof hint === "string") {
+    workshopHint.textContent = hint
+    workshopHint.hidden = false
+}
+
 const template = workshopTemplates[workshop]
 
 const loadResult = loadProject(handleProjectChange)
 if (loadResult === "missing" && Array.isArray(template)) {
     restoreProject(template, handleProjectChange)
-}
-if (workshop === "redesign" || workshop === "redesign-cafe") {
-    workshopHint.textContent = "Перетащи кнопку под описание, выровняй текст и подбери цвета. Когда закончишь, открой меню «⋯» и нажми «Скачать HTML»."
-    workshopHint.hidden = false
 }
 recordHistory()
