@@ -17,6 +17,7 @@ const workshop = params.get("workshop")
 const workshopTitles = {
     "about": "Сайт обо мне",
     "redesign": "Прокачай плохой сайт",
+    "redesign-cafe": "Редизайн кафе „Лимон“",
     "poster": "Создай афишу события",
     "postcard": "Твоя первая веб-открытка",
 }
@@ -53,7 +54,7 @@ const loadResult = loadProject(handleProjectChange)
 if (loadResult === "missing" && Array.isArray(template)) {
     restoreProject(template, handleProjectChange)
 }
-if (workshop === "redesign") {
+if (workshop === "redesign" || workshop === "redesign-cafe") {
     workshopHint.textContent = "Перетащи кнопку под описание, выровняй текст и подбери цвета. Когда закончишь, открой меню «⋯» и нажми «Скачать HTML»."
     workshopHint.hidden = false
 }

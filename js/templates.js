@@ -1,10 +1,18 @@
-export const aboutTemplate = [{
-    tag: "H2", text: "Привет, меня зовут…", style: ""},
-     { tag: "P", text: "Расскажи, чем ты увлекаешься", style: "" }
+export const aboutTemplate = [
+    { tag: "H2", text: "Привет, меня зовут…", style: "" },
+    { tag: "P", text: "Расскажи, чем ты увлекаешься", style: "" },
+    { tag: "IMG", text: "", style: "width: 180px;", src: "images/placeholder.jpg", alt: "Место для фотографии автора", caption: "Моё фото" },
+    { tag: "H3", text: "Мои интересы", style: "" },
+    { tag: "UL", text: "", style: "", items: ["Фотография", "Настольные игры"] },
+    { tag: "H3", text: "Мой мини-проект", style: "" },
+    { tag: "P", text: "Расскажи, что ты сделал и чему научился", style: "" },
 ]
 export const posterTemplate = [
-    {tag: "H2", text: "Кино под открытым небом", style: ""},
-    {tag: "P", text: "Суббота, 18:00 · Городской парк", style: ""},
+    { tag: "H2", text: "Кино под открытым небом", style: "" },
+    { tag: "IMG", text: "", style: "width: 240px;", src: "images/placeholder.jpg", alt: "Афиша события", caption: "Афиша события" },
+    { tag: "P", text: "Суббота, 18:00 · Городской парк", style: "" },
+    { tag: "H3", text: "Программа", style: "" },
+    { tag: "UL", text: "", style: "", items: ["Сбор гостей", "Показ фильма", "Обсуждение после сеанса"] },
 ]
 export const redesignTemplate = [
     { tag: "BUTTON", text: "Вступить в кружок", style: "" },
@@ -46,14 +54,23 @@ export const redesignTemplate = [
         style: "font-size: 12px;",
     },
 ]
+export const redesignCafeTemplate = [
+    { tag: "BUTTON", text: "Посмотреть меню", style: "" },
+    { tag: "H2", text: "Кафе „Лимон“", style: "" },
+    { tag: "P", text: "Часы работы, Адрес", style: "" },
+    { tag: "UL", text: "", style: "", items: ["Кофе", "Чай", "Пирожное"] },
+]
+
 export const postcardTemplate = [
-    {tag: "H2", text: "С днём рождения!", style: ""},
-    {tag: "P", text: "Пусть сегодня будет повод улыбнуться", style: ""},
-    { tag: "IMG", text: "", style: "width: 180px;", src: "images/flower.png", alt: "Розовый цветок" }
+    { tag: "H2", text: "С днём рождения!", style: "text-align: center" },
+    { tag: "IMG", text: "", style: "width: 180px; margin-left: auto; margin-right: auto;", src: "images/flower.png", alt: "Цветок", caption: "Цветок" },
+    { tag: "P", text: "Пусть сегодня будет повод улыбнуться", style: "text-align: center;" },
+    { tag: "P", text: "С теплом, Автор", style: "text-align: center" },
 ]
 export const workshopTemplates = {
     about: aboutTemplate,
     poster: posterTemplate,
     redesign: redesignTemplate,
+    "redesign-cafe": redesignCafeTemplate,
     postcard: postcardTemplate,
 }
