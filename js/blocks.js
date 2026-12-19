@@ -1,5 +1,5 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel, buttonAddPhotoText, buttonAddCover, buttonAddEventCard } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddSubheading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, buttonAddPhotoText, buttonAddCover, buttonAddEventCard } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
@@ -10,16 +10,14 @@ import { coverSection, eventCardSection, photoTextSection } from "./templates.js
 
 
 export function setupBlockButtons(onChange) {
-    buttonAddHeading.addEventListener("click", () => {
-        const newHead = document.createElement(headingLevel.value)
-        newHead.textContent = "Мой заголовок"
-        canvas.append(newHead)
-        setupBlockSelection(newHead)
-        makeDraggable(newHead)
-        makeEditable(newHead, onChange)
+    function addHeading(tag, text) {
+        const heading = createBlockFromData({ tag, text, style: "" }, onChange)
+        canvas.append(heading)
         onChange()
+    }
 
-    })
+    buttonAddHeading.addEventListener("click", () => addHeading("H2", "Мой заголовок"))
+    buttonAddSubheading.addEventListener("click", () => addHeading("H3", "Мой подзаголовок"))
     buttonAddText.addEventListener("click", () => {
         const newText = document.createElement("p")
         newText.textContent = "Здесь будет мой текст"

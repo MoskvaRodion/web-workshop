@@ -260,12 +260,18 @@ header h1 {
 .blocks-panel {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+}
+
+.blocks-panel h2 {
+    margin: 0 0 8px;
 }
 
 .blocks-panel button,
-.blocks-panel select {
-    padding: 12px;
+.block-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 12px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
     background-color: #f9fafb;
@@ -273,8 +279,51 @@ header h1 {
     cursor: pointer;
 }
 
-.blocks-panel button:hover {
+.blocks-panel button:hover,
+.block-group > summary:hover {
     background-color: var(--brand-accent-soft);
+}
+
+.blocks-panel button:focus-visible,
+.block-group > summary:focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+}
+
+.block-group > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--page-bg);
+    color: var(--brand-primary);
+    font-weight: 600;
+    list-style: none;
+}
+
+.block-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.block-group > summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    margin-inline-end: 2px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.block-group[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.block-group-items {
+    display: grid;
+    gap: 8px;
+    padding-top: 8px;
 }
 
 /* Настройки и действия с блоком */

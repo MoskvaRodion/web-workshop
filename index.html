@@ -67,24 +67,31 @@
     <main class="editor">
 
         <aside class="blocks-panel" id="blocks-panel">
-
             <h2>Блоки</h2>
-            <select id="heading-level" aria-label="Уровень заголовка">
-                <option value="h2">Заголовок</option>
-                <option value="h3">Подзаголовок</option>
-            </select>
-            <button type="button" id="add-heading">Заголовки</button>
-
+            <button type="button" id="add-heading">Заголовок</button>
             <button type="button" id="add-text">Текст</button>
-            <button type="button" id="add-list">Список</button>
-            <button type="button" id="add-quote">Цитата</button>
-            <button type="button" id="add-image">Изображения</button>
+            <button type="button" id="add-image">Изображение</button>
             <button type="button" id="add-button">Кнопка</button>
-            <button type="button" id="add-divider">Разделитель</button>
-            <button type="button" id="add-columns">Две колонки</button>
-            <button type="button" id="add-photo-text">Фото с текстом</button>
-            <button type="button" id="add-cover">Обложка</button>
-            <button type="button" id="add-event-card">Карточка события</button>
+
+            <details class="block-group">
+                <summary>Ещё блоки</summary>
+                <div class="block-group-items">
+                    <button type="button" id="add-subheading">Подзаголовок</button>
+                    <button type="button" id="add-list">Список</button>
+                    <button type="button" id="add-quote">Цитата</button>
+                    <button type="button" id="add-divider">Разделитель</button>
+                    <button type="button" id="add-columns">Две колонки</button>
+                </div>
+            </details>
+
+            <details class="block-group">
+                <summary>Готовые секции</summary>
+                <div class="block-group-items">
+                    <button type="button" id="add-photo-text">Фото с текстом</button>
+                    <button type="button" id="add-cover">Обложка</button>
+                    <button type="button" id="add-event-card">Карточка события</button>
+                </div>
+            </details>
         </aside>
 
         <section class="canvas-panel">

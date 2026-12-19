@@ -1,6 +1,7 @@
 export const buttonHide = document.getElementById("buttonHide");
 export const editor = document.querySelector(".editor")
 export const buttonAddHeading = document.getElementById("add-heading");
+export const buttonAddSubheading = document.getElementById("add-subheading")
 export const canvas = document.getElementById("canvas");
 export const buttonAddText = document.getElementById("add-text");
 export const blockText = document.getElementById("block-text")
@@ -36,7 +37,6 @@ export const siteTitle = document.getElementById("site-title")
 export const buttonAddDivider = document.getElementById("add-divider")
 export const buttonAddList = document.getElementById("add-list")
 export const buttonAddQuote = document.getElementById("add-quote")
-export const headingLevel = document.getElementById("heading-level")
 export const imageCaption = document.getElementById("image-caption")
 export const workshopResume = document.getElementById("workshop-resume")
 export const continueWorkshop = document.getElementById("continue-workshop")
