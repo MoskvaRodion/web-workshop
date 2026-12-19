@@ -82,7 +82,11 @@ export const photoTextSection =
         ],
     ],
 }
-
+export const coverSection = [
+    {tag: "H2", text: "Название моего сайта", style: ""},
+    {tag: "P", text: "Коротко расскажи о себе", style: ""},
+    {tag: "IMG", text:"", style: "width: 180px;", src: "images/placeholder.jpg", alt: "Место для фотографии автора", caption: "Моё фото" }
+]
 export const workshopTemplates = {
     about: aboutTemplate,
     poster: posterTemplate,
