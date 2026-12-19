@@ -41,6 +41,7 @@ export const imageCaption = document.getElementById("image-caption")
 export const workshopResume = document.getElementById("workshop-resume")
 export const continueWorkshop = document.getElementById("continue-workshop")
 export const restartWorkshop = document.getElementById("restart-workshop")
+export const buttonAddPhotoText = document.getElementById("add-photo-text")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

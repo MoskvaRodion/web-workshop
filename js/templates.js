@@ -67,6 +67,22 @@ export const postcardTemplate = [
     { tag: "P", text: "Пусть сегодня будет повод улыбнуться", style: "text-align: center;" },
     { tag: "P", text: "С теплом, Автор", style: "text-align: center" },
 ]
+export const photoTextSection =
+{
+    tag: "DIV",
+    text: "",
+    style: "",
+    columns: [
+        [
+            { tag: "IMG", text: "", style: "", src: "images/placeholder.jpg", alt: "выберите фото", caption: "пустое фото" }
+        ],
+        [
+            { tag: "H2", text: "Обо мне", style: "" },
+            { tag: "P", text: "Расскажи о себе в двух предложениях", style: "" },
+        ],
+    ],
+}
+
 export const workshopTemplates = {
     about: aboutTemplate,
     poster: posterTemplate,

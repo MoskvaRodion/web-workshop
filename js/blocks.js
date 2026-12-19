@@ -1,11 +1,12 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel, buttonAddPhotoText } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { getBlockData, createBlockFromData } from "./storage.js"
 import { createImageBlock } from "./image-block.js"
+import { photoTextSection } from "./templates.js"
 
 
 export function setupBlockButtons(onChange) {
@@ -84,6 +85,11 @@ export function setupBlockButtons(onChange) {
         canvas.append(newColumns)
         setupBlockSelection(newColumns)
         makeDraggable(newColumns)
+        onChange()
+    })
+    buttonAddPhotoText.addEventListener("click", ()=>{
+        const newElem = createBlockFromData(photoTextSection, onChange)
+        canvas.append(newElem)
         onChange()
     })
 }
