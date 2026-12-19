@@ -54,6 +54,7 @@ docker compose up -d
 | Файл или папка | Назначение |
 | --- | --- |
 | [hub.html](hub.html) | Выбор мастер-класса. |
+| [gallery.html](gallery.html) | Страница галереи с демонстрационной карточкой. |
 | [index.html](index.html) | Редактор страницы. |
 | [js/](js/) и [style/](style/) | Логика редактора и оформление. |
 | [compose.yaml](compose.yaml) | Конфигурация локального сервера. |
