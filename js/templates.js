@@ -1,7 +1,7 @@
 export const aboutTemplate = [
     { tag: "H2", text: "Привет, меня зовут…", style: "" },
     { tag: "P", text: "Расскажи, чем ты увлекаешься", style: "" },
-    { tag: "IMG", text: "", style: "width: 180px;", src: "images/placeholder.jpg", alt: "Место для фотографии автора", caption: "Моё фото" },
+    { tag: "IMG", text: "", style: "width: 180px;", src: "images/notebook.jpg", alt: "Блокнот и карандаш на столе", caption: "Блокнот и карандаш" },
     { tag: "H3", text: "Мои интересы", style: "" },
     { tag: "UL", text: "", style: "", items: ["Фотография", "Настольные игры"] },
     { tag: "H3", text: "Мой мини-проект", style: "" },
@@ -9,7 +9,7 @@ export const aboutTemplate = [
 ]
 export const posterTemplate = [
     { tag: "H2", text: "Кино под открытым небом", style: "" },
-    { tag: "IMG", text: "", style: "width: 240px;", src: "images/placeholder.jpg", alt: "Афиша события", caption: "Афиша события" },
+    { tag: "IMG", text: "", style: "width: 240px;", src: "images/lake.jpg", alt: "Озеро и деревья на берегу", caption: "Летний пейзаж" },
     { tag: "P", text: "Суббота, 18:00 · Городской парк", style: "" },
     { tag: "H3", text: "Программа", style: "" },
     { tag: "UL", text: "", style: "", items: ["Сбор гостей", "Показ фильма", "Обсуждение после сеанса"] },
@@ -30,8 +30,8 @@ export const redesignTemplate = [
         tag: "IMG",
         text: "",
         style: "width: 180px; margin-left: auto; margin-right: 0;",
-        src: "images/placeholder.jpg",
-        alt: "Заглушка для фотографии кружка",
+        src: "images/notebook.jpg",
+        alt: "Блокнот и карандаш на столе",
     },
     {
         tag: "DIV",
@@ -63,7 +63,7 @@ export const redesignCafeTemplate = [
 
 export const postcardTemplate = [
     { tag: "H2", text: "С днём рождения!", style: "text-align: center" },
-    { tag: "IMG", text: "", style: "width: 180px; margin-left: auto; margin-right: auto;", src: "images/flower.png", alt: "Цветок", caption: "Цветок" },
+    { tag: "IMG", text: "", style: "width: 180px; margin-left: auto; margin-right: auto;", src: "images/branch.jpg", alt: "Зелёная ветка в светлой вазе", caption: "Ветка в вазе" },
     { tag: "P", text: "Пусть сегодня будет повод улыбнуться", style: "text-align: center;" },
     { tag: "P", text: "С теплом, Автор", style: "text-align: center" },
 ]
@@ -74,7 +74,7 @@ export const photoTextSection =
     style: "",
     columns: [
         [
-            { tag: "IMG", text: "", style: "", src: "images/placeholder.jpg", alt: "выберите фото", caption: "пустое фото" }
+            { tag: "IMG", text: "", style: "", src: "images/notebook.jpg", alt: "Блокнот и карандаш на столе" }
         ],
         [
             { tag: "H2", text: "Обо мне", style: "" },
@@ -85,7 +85,7 @@ export const photoTextSection =
 export const coverSection = [
     {tag: "H2", text: "Название моего сайта", style: ""},
     {tag: "P", text: "Коротко расскажи о себе", style: ""},
-    {tag: "IMG", text:"", style: "width: 180px;", src: "images/placeholder.jpg", alt: "Место для фотографии автора", caption: "Моё фото" }
+    { tag: "IMG", text: "", style: "width: 180px;", src: "images/notebook.jpg", alt: "Блокнот и карандаш на столе" }
 ]
 export const eventCardSection = [
     {tag: "H2", text: "Вечер настольных игр", style: ""},
