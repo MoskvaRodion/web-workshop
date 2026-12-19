@@ -87,6 +87,13 @@ export const coverSection = [
     {tag: "P", text: "Коротко расскажи о себе", style: ""},
     {tag: "IMG", text:"", style: "width: 180px;", src: "images/placeholder.jpg", alt: "Место для фотографии автора", caption: "Моё фото" }
 ]
+export const eventCardSection = [
+    {tag: "H2", text: "Вечер настольных игр", style: ""},
+    {tag: "P", text: "Приглашаем всех на наш вечер игр", style: ""},
+    { tag: "UL", text: "", style: "", items: ["Дата", "Время", "Место"] },
+    { tag: "BUTTON", text: "Записаться", style: "" },
+
+]
 export const workshopTemplates = {
     about: aboutTemplate,
     poster: posterTemplate,

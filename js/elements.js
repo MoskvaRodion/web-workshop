@@ -43,6 +43,7 @@ export const continueWorkshop = document.getElementById("continue-workshop")
 export const restartWorkshop = document.getElementById("restart-workshop")
 export const buttonAddPhotoText = document.getElementById("add-photo-text")
 export const buttonAddCover = document.getElementById("add-cover")
+export const buttonAddEventCard = document.getElementById("add-event-card")
 
 export const textSettings = document.querySelector(".text-settings")
 export const imageSettings = document.querySelector(".image-settings")

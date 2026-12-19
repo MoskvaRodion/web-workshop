@@ -1,12 +1,12 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel, buttonAddPhotoText, buttonAddCover } from "./elements.js"
+import { canvas, buttonAddHeading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, editor, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, headingLevel, buttonAddPhotoText, buttonAddCover, buttonAddEventCard } from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { getBlockData, createBlockFromData } from "./storage.js"
 import { createImageBlock } from "./image-block.js"
-import { coverSection, photoTextSection } from "./templates.js"
+import { coverSection, eventCardSection, photoTextSection } from "./templates.js"
 
 
 export function setupBlockButtons(onChange) {
@@ -94,6 +94,13 @@ export function setupBlockButtons(onChange) {
     })
     buttonAddCover.addEventListener("click", ()=>{
         for (const element of coverSection) {
+             const newElem = createBlockFromData(element, onChange)
+             canvas.append(newElem)
+        }
+        onChange()
+    })
+    buttonAddEventCard.addEventListener("click", ()=>{
+        for (const element of eventCardSection) {
              const newElem = createBlockFromData(element, onChange)
              canvas.append(newElem)
         }
