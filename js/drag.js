@@ -24,38 +24,75 @@ function getMiddleY(element) {
     return top + height / 2
 }
 
+export function getDropPosition(event, draggedBlock) {
+    const column = event.target.closest(".column")
+    const container = column && !draggedBlock.classList.contains("columns-block") ? column : canvas
+    const nextBlock = Array.from(container.children).find((block) => {
+        return block !== draggedBlock && event.clientY < getMiddleY(block)
+    }) ?? null
+
+    if (container === draggedBlock.parentElement && nextBlock === draggedBlock.nextElementSibling) {
+        return null
+    }
+    return { container, nextBlock }
+}
+
+function showDropIndicator(indicator, { container, nextBlock }) {
+    const panelBounds = indicator.parentElement.getBoundingClientRect()
+    const containerBounds = container.getBoundingClientRect()
+    let lineY = containerBounds.top + 10
+
+    if (nextBlock) {
+        const nextTop = nextBlock.getBoundingClientRect().top
+        const previousBottom = nextBlock.previousElementSibling?.getBoundingClientRect().bottom ?? nextTop - 8
+        lineY = (previousBottom + nextTop) / 2
+    } else if (container.lastElementChild) {
+        lineY = container.lastElementChild.getBoundingClientRect().bottom + 4
+    }
+
+    indicator.style.top = `${lineY - panelBounds.top}px`
+    indicator.style.left = `${containerBounds.left - panelBounds.left + 8}px`
+    indicator.style.right = `${panelBounds.right - containerBounds.right + 8}px`
+    indicator.hidden = false
+}
+
 export function setupDropZone(onChange) {
+    const indicator = document.createElement("div")
+    indicator.className = "drop-indicator"
+    indicator.setAttribute("aria-hidden", "true")
+    indicator.hidden = true
+    canvas.after(indicator)
+
+    function hideDropIndicator() {
+        indicator.hidden = true
+    }
+
     canvas.addEventListener("dragover", (event) => {
-        if (state.draggedBlock) {
-            event.preventDefault()
-        }
-    })
-    canvas.addEventListener("drop", (event) => {
         const draggedBlock = state.draggedBlock
         if (!draggedBlock) return
 
         event.preventDefault()
-        const targetColumn = event.target.closest(".column")
-
-        if (targetColumn && !draggedBlock.classList.contains("columns-block")) {
-            if (targetColumn.children.length === 0) targetColumn.replaceChildren()
-
-            const nextBlock = Array.from(targetColumn.children).find((block) => {
-                return block !== draggedBlock && event.clientY < getMiddleY(block)
-            })
-            targetColumn.insertBefore(draggedBlock, nextBlock ?? null)
-            onChange()
-            return
+        const position = getDropPosition(event, draggedBlock)
+        if (position) {
+            showDropIndicator(indicator, position)
+        } else {
+            hideDropIndicator()
         }
+    })
+    canvas.addEventListener("dragleave", (event) => {
+        if (!canvas.contains(event.relatedTarget)) hideDropIndicator()
+    })
+    canvas.addEventListener("dragend", hideDropIndicator, true)
+    canvas.addEventListener("drop", (event) => {
+        hideDropIndicator()
+        const draggedBlock = state.draggedBlock
+        if (!draggedBlock) return
 
-        const targetBlock = event.target.closest("#canvas > *")
-        if (targetBlock === draggedBlock) return
+        event.preventDefault()
+        const position = getDropPosition(event, draggedBlock)
+        if (position === null) return
 
-        let nextBlock = null
-        if (targetBlock) {
-            nextBlock = event.clientY < getMiddleY(targetBlock) ? targetBlock : targetBlock.nextElementSibling
-        }
-        canvas.insertBefore(draggedBlock, nextBlock)
+        position.container.insertBefore(draggedBlock, position.nextBlock)
         onChange()
     })
 }
