@@ -1,0 +1,41 @@
+@foreach ($blocks as $block)
+    @php
+        $tag = $block['tag'];
+        $style = $block['style'];
+    @endphp
+
+    @if ($tag === 'img')
+        <figure class="image-block"@if ($style !== '') style="{{ $style }}"@endif>
+            <img src="{{ $block['src'] }}" alt="{{ $block['alt'] }}" loading="lazy">
+            @if ($block['caption'] !== '')
+                <figcaption>{{ $block['caption'] }}</figcaption>
+            @endif
+        </figure>
+    @elseif ($tag === 'div')
+        <div class="columns-block"@if ($style !== '') style="{{ $style }}"@endif>
+            @foreach ($block['columns'] as $column)
+                <div class="column">
+                    @include('components.work-preview-blocks', ['blocks' => $column])
+                </div>
+            @endforeach
+        </div>
+    @elseif ($tag === 'ul')
+        @if ($block['items'] !== [])
+            <ul @if ($style !== '') style="{{ $style }}"@endif>
+                @foreach ($block['items'] as $item)
+                    <li>{{ $item }}</li>
+                @endforeach
+            </ul>
+        @endif
+    @elseif ($tag === 'hr')
+        <hr @if ($style !== '') style="{{ $style }}"@endif>
+    @elseif ($tag === 'button')
+        @if ($block['link'] !== null)
+            <a class="page-button" href="{{ $block['link'] }}" target="_blank" rel="noopener noreferrer"@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</a>
+        @else
+            <button type="button" disabled @if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</button>
+        @endif
+    @else
+        <{{ $tag }}@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</{{ $tag }}>
+    @endif
+@endforeach

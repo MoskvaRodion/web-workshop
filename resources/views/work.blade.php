@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $work->title }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ asset('style/variables.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/hub.css') }}?v={{ filemtime(public_path('style/hub.css')) }}">
+    <link rel="stylesheet" href="{{ asset('style/page-content.css') }}?v={{ filemtime(public_path('style/page-content.css')) }}">
+    @unless ($moderating)
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <script src="{{ asset('js/likes.js') }}" type="module"></script>
+    @endunless
+</head>
+
+<body>
+    <header>
+        <div class="hub-header">
+            <img src="{{ asset('images/icon/workshop-logo.svg') }}" alt="" height="56" width="47">
+            <div>
+                <strong>Веб-мастерская ВТК</strong>
+                <p>ГАПОУ ВО «ВТК» · Мастерская «Веб-дизайн и разработка»</p>
+            </div>
+            <div class="teacher-work-header-controls">
+                <a href="{{ route($moderating ? 'works' : 'gallery') }}" class="hub-nav-link hub-nav-link--back">
+                    {{ $moderating ? 'К списку' : 'К галерее' }}
+                </a>
+                @if ($moderating && $work->status === 'pending')
+                    @include('teacher.work-actions', ['work' => $work])
+                @endif
+            </div>
+        </div>
+    </header>
+    <main class="work-view">
+        <div class="work-view-heading">
+            <h1>{{ $work->title }}</h1>
+            @unless ($moderating)
+                @include('work-like-button', [
+                    'likeUrl' => route('gallery.works.like', $work),
+                    'likesCount' => $work->likes_count,
+                    'liked' => $liked,
+                ])
+            @endunless
+        </div>
+        <x-work-preview :project-data="$work->project_data" />
+    </main>
+</body>
+
+</html>

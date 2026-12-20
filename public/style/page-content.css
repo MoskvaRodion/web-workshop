@@ -1,0 +1,124 @@
+/* Общие стили содержимого в редакторе и скачанной странице */
+
+.page-content {
+    padding: 20px;
+    background-color: var(--page-theme-background, #fff);
+    color: var(--page-text-color, #1f2937);
+    overflow-wrap: anywhere;
+}
+
+.page-content[data-page-theme="classic"] {
+    --page-theme-background: #ffffff;
+    --page-text-color: #1f2937;
+    --page-button-background: #135a9f;
+}
+
+.page-content[data-page-theme="poster"] {
+    --page-theme-background: #fff4df;
+    --page-text-color: #422116;
+    --page-button-background: #a43d12;
+}
+
+.page-content[data-page-theme="postcard"] {
+    --page-theme-background: #fff0f5;
+    --page-text-color: #59243f;
+    --page-button-background: #a92461;
+}
+
+.page-content p {
+    white-space: pre-wrap;
+}
+.page-content a.page-button,
+.page-content button {
+    padding: 12px 20px;
+    background-color: var(--page-button-background, rgb(15, 132, 210));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    display: block;
+    margin: 5px;
+}
+
+.page-content a.page-button {
+    width: fit-content;
+    text-decoration: none;
+}
+
+.page-content hr {
+    height: 2px;
+    border: 0;
+    background-color: #cdd8e1;
+    margin: 16px 0;
+}
+
+.page-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.page-content .image-block {
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.page-content .image-block > img {
+    width: 100%;
+}
+
+.page-content .image-block > figcaption {
+    text-align: center;
+    margin-top: 6px;
+    contain: inline-size;
+}
+
+.page-content blockquote {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 4px solid #269DB5;
+    background: #E7F5F8;
+    white-space: pre-wrap;
+}
+
+.page-content .columns-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page-content .columns-block>.column {
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid transparent;
+}
+
+.work-preview {
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--border-color, #dce4e9);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgb(52 52 92 / 5%);
+    line-height: 1.55;
+}
+
+.work-preview > :first-child,
+.work-preview .column > :first-child {
+    margin-top: 0;
+}
+
+.work-preview > :last-child,
+.work-preview .column > :last-child {
+    margin-bottom: 0;
+}
+
+.work-preview button:disabled {
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .work-preview .columns-block {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

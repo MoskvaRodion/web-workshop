@@ -1,0 +1,174 @@
+import { canvas, pageBackground, pageTheme, projectStatus, siteTitle } from "./elements.js"
+import { clearSelection, setupBlockSelection } from "./selection.js"
+import { makeDraggable } from "./drag.js"
+import { makeEditable, makeListEditable } from "./editable.js"
+import { createColumnsBlock } from "./columns.js"
+import { state } from "./state.js"
+import { createImageBlock, getBlockImage } from "./image-block.js"
+import { applyPageTheme } from "./themes.js"
+
+
+export function saveProject() {
+    try {
+        const projectData = getProjectData()
+        const projectJson = JSON.stringify(projectData)
+        localStorage.setItem(state.projectStorageKey, projectJson)
+        projectStatus.textContent = "Изменения сохранены";
+        projectStatus.dataset.state = "success"
+    }
+    catch (error) {
+        projectStatus.textContent = "Не удалось сохранить проект. Не закрывайте страницу."
+        projectStatus.dataset.state = "error"
+        console.error(error)
+    }
+}
+export function loadProject(onChange) {
+    try {
+        const projectJson = localStorage.getItem(state.projectStorageKey)
+        if (projectJson !== null) {
+            const project = normalizeProjectData(JSON.parse(projectJson))
+            const allowedTags = ["H2", "H3", "P", "IMG", "BUTTON", "DIV", "HR", "UL", "BLOCKQUOTE"]
+            project.blocks.forEach((blockData) => {
+                if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
+                    throw new Error("Некорректный блок проекта")
+                }
+                if (typeof blockData.text !== "string" || typeof blockData.style !== "string") {
+                    throw new Error("Некорректные данные блока")
+                }
+                if (blockData.tag === "IMG" && (typeof (blockData.alt) !== "string" || typeof (blockData.src) !== "string")) {
+                    throw new Error("Некорректные данные изображения")
+                }
+            })
+
+            restoreProject(project, onChange)
+            projectStatus.textContent = "Проект восстановлен"
+            projectStatus.dataset.state = "success"
+            return "loaded"
+        }
+        return "missing"
+    }
+    catch (error) {
+        projectStatus.textContent = "Не удалось загрузить сохранённый проект"
+        projectStatus.dataset.state = "error"
+        console.error(error)
+        return "error"
+    };
+
+}
+export function getBlockData(element) {
+    const image = getBlockImage(element)
+    const obj = {
+        tag: element.tagName,
+        text: element.textContent,
+        style: element.style.cssText,
+        src: element.getAttribute("src"),
+        alt: element.getAttribute("alt"),
+    }
+    if (element.tagName === "UL") {
+        obj.items = Array.from(element.children, item => item.textContent)
+    }
+    if (element.tagName === "BUTTON") {
+        obj.link = element.dataset.link ?? ""
+    }
+    if (image) {
+        obj.tag = "IMG"
+        obj.src = image.getAttribute("src")
+        obj.alt = image.getAttribute("alt")
+        obj.caption = image.dataset.caption ?? ""
+    }
+    if (element.classList.contains("columns-block")) {
+        obj.columns = []
+        for (const column of element.children) {
+            const blocks = Array.from(column.children).map(getBlockData)
+            obj.columns.push(blocks)
+        }
+    }
+    return obj
+}
+export function getProjectData() {
+    const blocks = Array.from(canvas.children)
+    const projectData = []
+    blocks.forEach((element) => {
+        projectData.push(getBlockData(element))
+    })
+    return {
+        blocks: projectData,
+        backgroundColor: pageBackground.value,
+        theme: pageTheme.value,
+        title: siteTitle.value,
+    }
+}
+export function createBlockFromData(blockData, onChange) {
+    let element
+    if (blockData.tag === "DIV") {
+        element = createColumnsBlock()
+        if (Array.isArray(blockData.columns)) {
+            Array.from(element.children).forEach((column, index) => {
+                const savedBlocks = blockData.columns[index]
+                if (!Array.isArray(savedBlocks) || savedBlocks.length === 0) return
+                column.replaceChildren()
+                savedBlocks.forEach((childData) => {
+                    const restoredBlock = createBlockFromData(childData, onChange)
+                    column.append(restoredBlock)
+                })
+            })
+        }
+    } else if (blockData.tag === "UL") {
+        element = document.createElement("ul")
+        const items = Array.isArray(blockData.items) && blockData.items.length > 0
+            ? blockData.items
+            : (blockData.text ?? "").split("\n").filter(Boolean)
+
+        for (const elem of items) {
+            const newLi = document.createElement("li")
+            newLi.textContent = elem
+            element.append(newLi)
+        }
+    } else {
+        element = document.createElement(blockData.tag)
+        element.textContent = blockData.text
+    }
+    if (blockData.tag === "IMG") {
+        element.src = blockData.src
+        element.alt = blockData.alt
+        element.dataset.caption = blockData.caption ?? ""
+        element = createImageBlock(element)
+    }
+    element.style.cssText = blockData.style
+    if (blockData.tag === "BUTTON") {
+        element.type = "button"
+        element.dataset.link = blockData.link ?? ""
+    }
+    setupBlockSelection(element)
+    makeDraggable(element)
+    if (blockData.tag === "UL") {
+        makeListEditable(element, onChange)
+    }
+    if (blockData.tag === "H2" || blockData.tag === "H3" || blockData.tag === "P" || blockData.tag === "BLOCKQUOTE") {
+        makeEditable(element, onChange)
+    }
+    return element
+}
+export function normalizeProjectData(projectData) {
+    if (Array.isArray(projectData)) {
+        return { blocks: projectData, backgroundColor: "#ffffff" }
+    }
+    if (projectData && Array.isArray(projectData.blocks)) {
+        return projectData
+    }
+    else {
+        throw new Error("Некорректный формат проекта")
+    }
+}
+export function restoreProject(projectData, onChange) {
+    const project = normalizeProjectData(projectData)
+    applyPageTheme(project.theme, project.backgroundColor)
+    siteTitle.value = project.title ?? ""
+
+    clearSelection()
+    canvas.replaceChildren()
+    project.blocks.forEach((blockData) => {
+        const element = createBlockFromData(blockData, onChange)
+        canvas.append(element)
+    })
+}

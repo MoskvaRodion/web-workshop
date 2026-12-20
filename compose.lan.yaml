@@ -1,0 +1,4 @@
+services:
+  web:
+    ports:
+      - "${WORKSHOP_LAN_IP:?Set WORKSHOP_LAN_IP to the Mac network address}:8081:80"

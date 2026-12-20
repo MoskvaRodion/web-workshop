@@ -1,0 +1,414 @@
+body {
+    background: var(--page-bg);
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: var(--brand-primary);
+    background-image: linear-gradient(110deg, var(--brand-primary-active), var(--brand-primary) 65%, #284c62);
+    border-bottom: 3px solid var(--brand-accent);
+    color: var(--panel-bg);
+}
+
+.hub-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.hub-header img {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    box-sizing: border-box;
+    object-fit: contain;
+    background-color: var(--panel-bg);
+    border-radius: 14px;
+}
+
+.hub-header strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.hub-header p {
+    margin: 4px 0 0;
+    color: #e0e8f4;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.hub-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid rgb(255 255 255 / 34%);
+    border-radius: 10px;
+    background-color: rgb(255 255 255 / 12%);
+    color: var(--panel-bg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hub-nav-link::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.hub-nav-link--back::after {
+    order: -1;
+    transform: rotate(225deg);
+}
+
+.hub-nav-link:hover {
+    border-color: rgb(255 255 255 / 60%);
+    background-color: rgb(255 255 255 / 22%);
+}
+
+.hub-nav-link:focus-visible {
+    outline: 2px solid var(--panel-bg);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .hub-header {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .hub-nav-link {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
+
+main {
+    max-width: 960px;
+    margin: 48px auto;
+    padding: 0 20px;
+}
+
+.teacher-works-table-wrap {
+    overflow-x: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.teacher-works-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.teacher-works-table th,
+.teacher-works-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.teacher-works-table thead {
+    background: var(--brand-accent-soft);
+}
+
+.teacher-works-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.teacher-works-table a {
+    color: var(--brand-primary);
+    overflow-wrap: anywhere;
+}
+
+.teacher-work-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.teacher-work-header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 720px) {
+    .teacher-work-header-controls {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+.teacher-work-actions button {
+    padding: 8px 12px;
+    border: 1px solid var(--brand-primary);
+    border-radius: 8px;
+    background: var(--brand-primary);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.teacher-work-actions button:hover {
+    background: var(--brand-primary-hover);
+}
+
+.teacher-work-actions .teacher-work-reject {
+    border-color: #e6afb4;
+    background: #fff0f1;
+    color: #991b1b;
+}
+
+.teacher-work-actions .teacher-work-reject:hover {
+    background: #ffe0e4;
+}
+
+.teacher-work-header-controls .teacher-work-actions button {
+    min-height: 44px;
+}
+
+.teacher-work-header-controls .teacher-work-actions button[value="approved"] {
+    border-color: var(--panel-bg);
+    background: var(--panel-bg);
+    color: var(--brand-primary);
+}
+
+.teacher-work-header-controls .teacher-work-actions button[value="approved"]:hover {
+    background: var(--brand-accent-soft);
+}
+
+.teacher-work-header-controls .teacher-work-actions button:focus-visible {
+    outline: 2px solid var(--panel-bg);
+    outline-offset: 3px;
+}
+
+.teacher-works-message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--brand-accent-soft);
+    color: var(--brand-primary);
+}
+
+.teacher-works-message--error {
+    background: #fff0f1;
+    color: #991b1b;
+}
+
+.workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.workshop-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-work-card {
+    gap: 20px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgb(52 52 92 / 5%);
+}
+
+.gallery-work-card:focus-within {
+    border-color: var(--brand-accent);
+}
+
+.gallery-work-link {
+    align-self: flex-start;
+    color: var(--brand-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.gallery-work-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.gallery-work-link h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.work-like {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.gallery-like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--brand-accent-soft);
+    color: var(--brand-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gallery-like-button::before {
+    content: "♡" / "";
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.gallery-like-button:not(:disabled):hover {
+    border-color: var(--brand-accent);
+    background: #d7eef3;
+}
+
+.gallery-like-button[data-liked="true"]::before {
+    content: "♥" / "";
+}
+
+.gallery-like-button:disabled {
+    cursor: wait;
+}
+
+.work-like-count {
+    min-width: 1.65em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--panel-bg);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.work-like-error {
+    margin: 8px 0 0;
+    color: #991b1b;
+    font-size: 0.875rem;
+}
+
+.gallery-work-link:focus-visible,
+.gallery-like-button:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 3px;
+}
+
+.work-view-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 20px;
+}
+
+.work-view-heading > h1 {
+    margin: 0;
+    color: var(--brand-primary);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.work-view-heading .work-like {
+    margin-top: 0;
+}
+
+.workshop-link {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--brand-primary);
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.workshop-link:hover {
+    background: var(--brand-primary-hover);
+}
+
+.workshop-variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 8px;
+    margin-top: auto;
+}
+
+.workshop-variants .workshop-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    background-color: var(--page-bg);
+    color: var(--brand-primary);
+    overflow-wrap: anywhere;
+}
+
+.workshop-variants .workshop-link::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.workshop-variants .workshop-link:hover {
+    background-color: var(--brand-accent-soft);
+    border-color: var(--brand-accent);
+}
+
+.workshop-variants .workshop-link:focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+}
+
+.workshop-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--brand-accent-soft);
+    color: var(--brand-primary);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex: none
+}
+
+.workshop-card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.workshop-card-title h2 {
+    margin: 0;
+}

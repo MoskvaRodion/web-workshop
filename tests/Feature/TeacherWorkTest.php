@@ -1,0 +1,240 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use App\Models\Work;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use PHPUnit\Framework\Attributes\TestWith;
+use Tests\TestCase;
+
+class TeacherWorkTest extends TestCase
+{
+    use LazilyRefreshDatabase;
+
+    public function test_preview_displays_built_in_images_and_moderation_buttons(): void
+    {
+        $work = $this->createWork([
+            'blocks' => [
+                ['tag' => 'H2', 'text' => 'Мой заголовок'],
+                ['tag' => 'IMG', 'src' => 'images/lake.jpg', 'alt' => 'Озеро & лес', 'caption' => 'Фото <озера>'],
+                ['tag' => 'UL', 'items' => ['Первый пункт', 'Второй пункт']],
+            ],
+        ]);
+
+        $response = $this->actingAs(User::factory()->create())->get(route('teacher.works.show', $work));
+
+        $response->assertOk()->assertSeeInOrder([
+            '<header>',
+            'К списку',
+            'action="'.route('teacher.works.status', $work).'"',
+            'Принять работу',
+            'Отклонить работу',
+            '</header>',
+            '<h2>Мой заголовок</h2>',
+            'src="'.url('/images/lake.jpg').'"',
+            'alt="Озеро &amp; лес"',
+            '<figcaption>Фото &lt;озера&gt;</figcaption>',
+            '<li>Первый пункт</li>',
+            '<li>Второй пункт</li>',
+        ], false);
+    }
+
+    public function test_preview_handles_invalid_blocks_and_older_lists(): void
+    {
+        $work = $this->createWork([
+            'blocks' => [
+                false,
+                ['tag' => 'P', 'text' => ['Повреждённый текст']],
+                ['tag' => 'UL', 'items' => [['Повреждённый пункт'], 'Допустимый пункт']],
+                ['tag' => 'UL', 'text' => "Старый первый пункт\nСтарый второй пункт"],
+                ['tag' => 'IMG', 'src' => 'https://example.test/other.jpg'],
+                ['tag' => 'IMG', 'src' => 'images/notebook.jpg', 'alt' => [], 'caption' => []],
+            ],
+        ]);
+
+        $response = $this->actingAs(User::factory()->create())->get(route('teacher.works.show', $work));
+
+        $response->assertOk()
+            ->assertSeeInOrder([
+                '<li>Допустимый пункт</li>',
+                '<li>Старый первый пункт</li>',
+                '<li>Старый второй пункт</li>',
+                'src="'.url('/images/notebook.jpg').'" alt=""',
+            ], false)
+            ->assertDontSee('Повреждённый текст')
+            ->assertDontSee('Повреждённый пункт')
+            ->assertDontSee('https://example.test/other.jpg', false)
+            ->assertDontSee('<figcaption>', false);
+    }
+
+    public function test_preview_accepts_an_invalid_blocks_array(): void
+    {
+        $work = $this->createWork(['blocks' => 'Повреждённый список блоков']);
+
+        $response = $this->actingAs(User::factory()->create())->get(route('teacher.works.show', $work));
+
+        $response->assertOk()
+            ->assertSee('Моя работа')
+            ->assertSee('В этой работе пока нет блоков для просмотра.')
+            ->assertDontSee('Повреждённый список блоков');
+    }
+
+    public function test_the_teacher_and_gallery_show_the_same_saved_content(): void
+    {
+        $image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=';
+        $projectData = [
+            'theme' => 'poster',
+            'backgroundColor' => '#f0f8ff',
+            'blocks' => [
+                [
+                    'tag' => 'DIV',
+                    'columns' => [
+                        [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
+                        [['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;']],
+                    ],
+                ],
+                ['tag' => 'HR'],
+                ['tag' => 'BUTTON', 'text' => 'Перейти к проекту', 'link' => 'https://example.test/details', 'style' => 'margin-left: auto; margin-right: auto'],
+            ],
+        ];
+
+        $submission = $this->postJson('/api/works', [
+            'title' => 'Сайт участника',
+            'workshop' => 'about',
+            'project_data' => $projectData,
+        ]);
+        $submission->assertCreated()->assertJsonPath('status', 'pending');
+        $work = Work::findOrFail($submission->json('id'));
+        $teacher = $this->actingAs(User::factory()->create())->get(route('teacher.works.show', $work));
+        $this->patch(route('teacher.works.status', $work), ['status' => 'approved'])->assertRedirectToRoute('works');
+        $public = $this->actingAsGuest()->get(route('gallery.works.show', $work));
+
+        $public->assertOk()->assertSeeInOrder([
+            'data-page-theme="poster" style="background-color: #f0f8ff"',
+            'class="columns-block"',
+            'class="column"',
+            'width: 240px',
+            'src="'.$image.'"',
+            '<figcaption>Загруженное фото</figcaption>',
+            'class="column"',
+            '<blockquote style="color: rgb(25, 30, 45); text-align: center">Цитата участника</blockquote>',
+            '<hr',
+            'href="https://example.test/details"',
+            'style="margin-left: auto; margin-right: auto"',
+            '>Перейти к проекту</a>',
+        ], false);
+        $public->assertDontSee('Принять работу')->assertDontSee('Отклонить работу');
+        $this->assertSame(1, preg_match('~<article class="page-content work-preview".*?</article>~s', $public->getContent(), $preview));
+        $teacher->assertOk()->assertSee($preview[0], false);
+    }
+
+    public function test_preview_keeps_supported_styles_and_ignores_invalid_images_and_links(): void
+    {
+        $work = $this->createWork([
+            ['tag' => 'H2', 'text' => 'Старый проект', 'style' => 'font-size: 24px; position: fixed;'],
+            ['tag' => 'IMG', 'src' => 'data:image/png;base64,'.base64_encode('not an image'), 'caption' => 'Неверное фото'],
+            ['tag' => 'BUTTON', 'text' => 'Записаться', 'link' => 'mailto:team@example.test'],
+        ], 'approved');
+
+        $response = $this->get(route('gallery.works.show', $work));
+
+        $response->assertOk()
+            ->assertSee('<h2 style="font-size: 24px">Старый проект</h2>', false)
+            ->assertSee('type="button" disabled', false)
+            ->assertSee('Записаться')
+            ->assertDontSee('Неверное фото')
+            ->assertDontSee('mailto:')
+            ->assertDontSee('position: fixed');
+    }
+
+    #[TestWith(['pending'])]
+    #[TestWith(['rejected'])]
+    public function test_unpublished_works_do_not_open_in_the_gallery(string $status): void
+    {
+        $work = $this->createWork([], $status);
+
+        $response = $this->get(route('gallery.works.show', $work));
+
+        $response->assertNotFound();
+    }
+
+    public function test_queue_displays_only_pending_works_with_links_and_actions(): void
+    {
+        $pending = $this->createWork([], 'pending', 'Работа на проверке');
+        $this->createWork([], 'approved', 'Уже принятая работа');
+        $this->createWork([], 'rejected', 'Уже отклонённая работа');
+
+        $response = $this->actingAs(User::factory()->create())->get(route('works'));
+
+        $response->assertOk()
+            ->assertSeeInOrder([
+                '<table',
+                'href="'.route('teacher.works.show', $pending).'"',
+                'Работа на проверке',
+                'action="'.route('teacher.works.status', $pending).'"',
+                'Принять работу',
+                'Отклонить работу',
+            ], false)
+            ->assertDontSee('Уже принятая работа')
+            ->assertDontSee('Уже отклонённая работа');
+    }
+
+    #[TestWith(['approved', 'Работа принята.'])]
+    #[TestWith(['rejected', 'Работа отклонена.'])]
+    public function test_a_moderation_decision_removes_the_work_from_the_queue(string $status, string $message): void
+    {
+        $work = $this->createWork();
+        $this->actingAs(User::factory()->create());
+
+        $response = $this->post(route('teacher.works.status', $work), ['_method' => 'PATCH', 'status' => $status]);
+
+        $response->assertRedirectToRoute('works')->assertSessionHas('moderation_status', $message);
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => $status]);
+        $this->get(route('works'))->assertOk()->assertSee('Пока нет работ на проверке');
+        $this->get(route('teacher.works.show', $work))->assertOk()->assertDontSee('Принять работу');
+        $this->getJson('/api/works')->assertOk()->assertJsonCount($status === 'approved' ? 1 : 0);
+    }
+
+    public function test_an_existing_decision_cannot_be_overwritten(): void
+    {
+        $work = $this->createWork([], 'approved');
+
+        $response = $this->actingAs(User::factory()->create())
+            ->patch(route('teacher.works.status', $work), ['status' => 'rejected']);
+
+        $response->assertRedirectToRoute('works')->assertSessionHas('moderation_error');
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'approved']);
+    }
+
+    public function test_a_guest_cannot_moderate_a_work(): void
+    {
+        $work = $this->createWork();
+
+        $response = $this->patch(route('teacher.works.status', $work), ['status' => 'approved']);
+
+        $response->assertRedirectToRoute('login');
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'pending']);
+    }
+
+    public function test_invalid_moderation_status_is_rejected(): void
+    {
+        $work = $this->createWork();
+
+        $response = $this->actingAs(User::factory()->create())->from(route('works'))
+            ->patch(route('teacher.works.status', $work), ['status' => 'pending']);
+
+        $response->assertRedirectToRoute('works')->assertSessionHasErrors('status');
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'pending']);
+    }
+
+    private function createWork(array $projectData = [], string $status = 'pending', string $title = 'Моя работа'): Work
+    {
+        return Work::forceCreate([
+            'title' => $title,
+            'workshop' => 'about',
+            'status' => $status,
+            'project_data' => $projectData,
+        ]);
+    }
+}
