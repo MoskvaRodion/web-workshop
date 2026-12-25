@@ -1,6 +1,6 @@
 import { state } from "./state.js"
 import {
-    blockText, blockColor, blockSize, blockWidth, blockWidthValue, blockAlign, buttonLink,
+    blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockAlign, buttonLink,
     imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
     canvas, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
@@ -49,6 +49,13 @@ export function setupSettings(onChange, onInput) {
         onInput()
     })
     blockSize.addEventListener("change", (event) => {
+        onChange()
+    })
+    blockFont.addEventListener("change", () => {
+        const block = state.selectedBlock
+        if (!block?.matches("p, h2, h3")) return
+
+        block.style.fontFamily = blockFont.value
         onChange()
     })
     blockWidth.addEventListener("input", () => {

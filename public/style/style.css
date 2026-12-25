@@ -370,7 +370,8 @@ header h1 {
     border-bottom: 1px solid var(--border-color);
 }
 
-#button-link-settings:not([hidden]) {
+#button-link-settings:not([hidden]),
+#block-font-settings:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 8px;

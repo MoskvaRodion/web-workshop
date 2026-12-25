@@ -2,6 +2,7 @@ import { state } from "./state.js";
 import { getBlockImage } from "./image-block.js"
 import {
     editor, blockText, blockSize, blockColor, blockAlign,
+    blockFont, blockFontSettings,
     blockWidth, blockWidthValue, blockWidthSettings,
     imageAlt, imageWidth, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
@@ -52,6 +53,12 @@ export function selectBlock(element) {
 
     blockSize.value = parseFloat(currentStyle.fontSize)
     const colorParts = currentStyle.color.match(/\d+/g)
+
+    blockFontSettings.hidden = !element.matches("p, h2, h3")
+    if (!blockFontSettings.hidden) {
+        blockFont.value = element.style.fontFamily.replace(/['"]/g, "")
+        if (blockFont.selectedIndex === -1) blockFont.value = ""
+    }
 
     blockWidthSettings.hidden = element.tagName !== "P"
     if (!blockWidthSettings.hidden) {
@@ -139,6 +146,7 @@ export function clearSelection() {
     buttonMoveUp.disabled = true
     buttonMoveDown.disabled = true
     textSettings.hidden = true
+    blockFontSettings.hidden = true
     blockWidthSettings.hidden = true
     imageSettings.hidden = true
     settingsHint.hidden = false

@@ -87,12 +87,13 @@ class TeacherWorkTest extends TestCase
             'theme' => 'poster',
             'backgroundColor' => '#f0f8ff',
             'blocks' => [
+                ['tag' => 'H2', 'text' => 'Заголовок с засечками', 'style' => 'font-family: Georgia, serif;'],
                 [
                     'tag' => 'DIV',
                     'columns' => [
                         [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
                         [
-                            ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%;'],
+                            ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%; font-family: "Courier New", monospace;'],
                             ['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;'],
                         ],
                     ],
@@ -115,13 +116,14 @@ class TeacherWorkTest extends TestCase
 
         $public->assertOk()->assertSeeInOrder([
             'data-page-theme="poster" style="background-color: #f0f8ff"',
+            '<h2 style="font-family: Georgia, serif">Заголовок с засечками</h2>',
             'class="columns-block"',
             'class="column"',
             'width: 240px',
             'src="'.$image.'"',
             '<figcaption>Загруженное фото</figcaption>',
             'class="column"',
-            '<p style="width: 50%">Текст в половину колонки</p>',
+            '<p style="width: 50%; font-family: &quot;Courier New&quot;, monospace">Текст в половину колонки</p>',
             '<blockquote style="color: rgb(25, 30, 45); text-align: center">Цитата участника</blockquote>',
             '<hr',
             'href="https://example.test/details"',
@@ -136,7 +138,7 @@ class TeacherWorkTest extends TestCase
     public function test_preview_keeps_supported_styles_and_ignores_invalid_images_and_links(): void
     {
         $work = $this->createWork([
-            ['tag' => 'H2', 'text' => 'Старый проект', 'style' => 'font-size: 24px; position: fixed;'],
+            ['tag' => 'H2', 'text' => 'Старый проект', 'style' => 'font-size: 24px; position: fixed; font-family: Fantasia;'],
             ['tag' => 'IMG', 'src' => 'data:image/png;base64,'.base64_encode('not an image'), 'caption' => 'Неверное фото'],
             ['tag' => 'BUTTON', 'text' => 'Записаться', 'link' => 'mailto:team@example.test'],
         ], 'approved');

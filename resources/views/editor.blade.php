@@ -141,6 +141,16 @@
                 <label for="block-size">Размер текста</label>
                 <input type="number" id="block-size" min="12" max="96" step="1">
 
+                <div id="block-font-settings" hidden>
+                    <label for="block-font">Шрифт</label>
+                    <select id="block-font">
+                        <option value="">По умолчанию</option>
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="Courier New, monospace">Courier New</option>
+                    </select>
+                </div>
+
                 <div id="block-width-settings" hidden>
                     <div class="block-width-label">
                         <label for="block-width">Ширина блока</label>

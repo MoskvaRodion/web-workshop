@@ -25,6 +25,7 @@ class WorkPreview extends Component
         'color' => self::COLOR_PATTERN,
         'background-color' => self::COLOR_PATTERN,
         'font-size' => '~\A\d{1,2}(?:\.\d{1,2})?px\z~i',
+        'font-family' => '~\A(?:Arial, sans-serif|Georgia, serif|(?:"Courier New"|Courier New), monospace)\z~i',
         'text-align' => '~\A(?:left|center|right|justify)\z~i',
         'width' => '~\A\d{1,4}(?:\.\d{1,2})?(?:px|%)\z~i',
         'margin-left' => '~\A(?:auto|0|\d{1,4}(?:\.\d{1,2})?px)\z~i',
