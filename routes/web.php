@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'hub')->name('hub');
 Route::view('/editor', 'editor')->name('editor');
 Route::get('/gallery', [GalleryWorkController::class, 'index'])->name('gallery');
+Route::get('/gallery/presentation/{work?}', [GalleryWorkController::class, 'presentation'])
+    ->whereNumber('work')->name('gallery.presentation');
 Route::get('/gallery/works/{work}', [GalleryWorkController::class, 'show'])->name('gallery.works.show');
 Route::match(['post', 'delete'], '/gallery/works/{work}/like', [GalleryWorkController::class, 'like'])
     ->name('gallery.works.like');

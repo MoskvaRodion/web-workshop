@@ -6,19 +6,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/works', function (Request $request) {
     $workshop = $request->query('workshop');
-    $query = Work::query()->where('status', 'approved');
+    $query = Work::query()->select(['id', 'title', 'workshop'])->galleryRanked();
 
     if (is_string($workshop) && $workshop !== '') {
         $query->where('workshop', $workshop);
     }
 
-    $works = $query->select(['id', 'title', 'workshop'])
-        ->withCount('likes')
-        ->orderByDesc('likes_count')
-        ->orderBy('id')
-        ->get();
-
-    return response()->json($works);
+    return response()->json($query->get());
 });
 
 Route::post('/works', function (Request $request) {

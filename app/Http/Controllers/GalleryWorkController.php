@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Work;
 use App\Models\WorkLike;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -36,6 +37,27 @@ class GalleryWorkController extends Controller
             : WorkLike::query()->where('visitor_id', $visitorId)->pluck('work_id')->all();
 
         return $this->withVisitorCookie(response()->view('gallery', ['likedWorkIds' => $likedWorkIds]), $visitorId);
+    }
+
+    public function presentation(?Work $work = null): View
+    {
+        $workIds = Work::query()->select('id')->galleryRanked()->get()->modelKeys();
+
+        if ($work === null && $workIds === []) {
+            return view('gallery-presentation', ['work' => null]);
+        }
+
+        $position = $work === null ? 0 : array_search($work->getKey(), $workIds, true);
+        abort_if($position === false, 404);
+        $work ??= Work::query()->where('status', 'approved')->findOrFail($workIds[0]);
+
+        return view('gallery-presentation', [
+            'work' => $work,
+            'position' => $position + 1,
+            'total' => count($workIds),
+            'previous' => $workIds[$position - 1] ?? null,
+            'next' => $workIds[$position + 1] ?? null,
+        ]);
     }
 
     public function like(Request $request, Work $work): JsonResponse
