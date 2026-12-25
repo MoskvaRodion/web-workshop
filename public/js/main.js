@@ -100,8 +100,11 @@ if (typeof hint === "string") {
 const template = workshopTemplates[workshop]
 
 const loadResult = loadProject(handleProjectChange)
-if (loadResult === "missing" && Array.isArray(template)) {
+if (loadResult !== "loaded" && Array.isArray(template)) {
     restoreProject(template, handleProjectChange)
+    if (loadResult === "error") {
+        projectStatus.textContent = "Не удалось восстановить черновик. Открыт стартовый шаблон."
+    }
 }
 else if (loadResult === "loaded" && Array.isArray(template)) {
     workshopResume.hidden = false
