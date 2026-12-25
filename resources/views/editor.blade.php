@@ -141,6 +141,14 @@
                 <label for="block-size">Размер текста</label>
                 <input type="number" id="block-size" min="12" max="96" step="1">
 
+                <div id="block-width-settings" hidden>
+                    <div class="block-width-label">
+                        <label for="block-width">Ширина блока</label>
+                        <output id="block-width-value" for="block-width">100 %</output>
+                    </div>
+                    <input type="range" id="block-width" min="40" max="100" step="5" value="100">
+                </div>
+
                 <label id="block-align-label" for="block-align">Выравнивание текста</label>
                 <select id="block-align">
                     <option value="left">Слева</option>

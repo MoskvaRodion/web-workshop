@@ -2,6 +2,7 @@ import { state } from "./state.js";
 import { getBlockImage } from "./image-block.js"
 import {
     editor, blockText, blockSize, blockColor, blockAlign,
+    blockWidth, blockWidthValue, blockWidthSettings,
     imageAlt, imageWidth, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
@@ -51,6 +52,12 @@ export function selectBlock(element) {
 
     blockSize.value = parseFloat(currentStyle.fontSize)
     const colorParts = currentStyle.color.match(/\d+/g)
+
+    blockWidthSettings.hidden = element.tagName !== "P"
+    if (!blockWidthSettings.hidden) {
+        blockWidth.value = element.style.width.endsWith("%") ? parseFloat(element.style.width) : 100
+        blockWidthValue.value = `${blockWidth.value} %`
+    }
 
     if (element.tagName === "BUTTON") {
         blockAlign.value = getBlockPosition(element)
@@ -132,6 +139,7 @@ export function clearSelection() {
     buttonMoveUp.disabled = true
     buttonMoveDown.disabled = true
     textSettings.hidden = true
+    blockWidthSettings.hidden = true
     imageSettings.hidden = true
     settingsHint.hidden = false
     blockActions.hidden = true

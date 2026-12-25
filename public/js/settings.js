@@ -1,5 +1,9 @@
 import { state } from "./state.js"
-import { blockText, blockColor, blockSize, blockAlign, imageSource, imageAlt, imageWidth, imageUpload, imageAlign, canvas, pageBackground, pageTheme, buttonLink, siteTitle, imageCaption } from "./elements.js"
+import {
+    blockText, blockColor, blockSize, blockWidth, blockWidthValue, blockAlign, buttonLink,
+    imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
+    canvas, pageBackground, pageTheme, siteTitle,
+} from "./elements.js"
 import { getHttpUrl } from "./links.js"
 import { getBlockImage } from "./image-block.js"
 import { selectBlock } from "./selection.js"
@@ -46,6 +50,17 @@ export function setupSettings(onChange, onInput) {
     })
     blockSize.addEventListener("change", (event) => {
         onChange()
+    })
+    blockWidth.addEventListener("input", () => {
+        const block = state.selectedBlock
+        if (block?.tagName !== "P") return
+
+        block.style.width = `${blockWidth.value}%`
+        blockWidthValue.value = `${blockWidth.value} %`
+        onInput()
+    })
+    blockWidth.addEventListener("change", () => {
+        if (state.selectedBlock?.tagName === "P") onChange()
     })
     blockAlign.addEventListener("change", () => {
         if (state.selectedBlock && state.selectedBlock.tagName === "BUTTON") {

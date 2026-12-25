@@ -91,7 +91,10 @@ class TeacherWorkTest extends TestCase
                     'tag' => 'DIV',
                     'columns' => [
                         [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
-                        [['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;']],
+                        [
+                            ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%;'],
+                            ['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;'],
+                        ],
                     ],
                 ],
                 ['tag' => 'HR'],
@@ -118,6 +121,7 @@ class TeacherWorkTest extends TestCase
             'src="'.$image.'"',
             '<figcaption>Загруженное фото</figcaption>',
             'class="column"',
+            '<p style="width: 50%">Текст в половину колонки</p>',
             '<blockquote style="color: rgb(25, 30, 45); text-align: center">Цитата участника</blockquote>',
             '<hr',
             'href="https://example.test/details"',

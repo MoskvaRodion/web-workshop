@@ -376,6 +376,30 @@ header h1 {
     gap: 8px;
 }
 
+#block-width-settings:not([hidden]) {
+    display: grid;
+    gap: 4px;
+}
+
+.block-width-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.block-width-label output {
+    color: var(--brand-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.settings-panel #block-width {
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    accent-color: var(--brand-accent);
+}
+
 .page-setting {
     display: flex;
     flex-direction: column;
