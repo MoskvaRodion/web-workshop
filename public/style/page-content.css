@@ -25,6 +25,11 @@
     --page-button-background: #a92461;
 }
 
+.page-content :is(p, h2, h3, ul, blockquote, hr, .columns-block) {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
 .page-content p {
     white-space: pre-wrap;
 }

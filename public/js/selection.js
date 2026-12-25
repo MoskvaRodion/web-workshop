@@ -3,7 +3,7 @@ import { getBlockImage } from "./image-block.js"
 import {
     editor, blockText, blockSize, blockColor, blockAlign,
     blockFont, blockFontSettings,
-    blockWidth, blockWidthValue, blockWidthSettings,
+    blockWidth, blockWidthValue, blockLayoutSettings, blockPosition,
     imageAlt, imageWidth, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
@@ -36,6 +36,10 @@ function getBlockPosition(element) {
     return "left"
 }
 
+export function supportsBlockLayout(element) {
+    return element?.matches("p, h2, h3, ul, blockquote, hr, .columns-block") ?? false
+}
+
 export function selectBlock(element) {
     if (editor.classList.contains("preview-mode")) return
     if (state.selectedBlock) {
@@ -60,10 +64,11 @@ export function selectBlock(element) {
         if (blockFont.selectedIndex === -1) blockFont.value = ""
     }
 
-    blockWidthSettings.hidden = element.tagName !== "P"
-    if (!blockWidthSettings.hidden) {
+    blockLayoutSettings.hidden = !supportsBlockLayout(element)
+    if (!blockLayoutSettings.hidden) {
         blockWidth.value = element.style.width.endsWith("%") ? parseFloat(element.style.width) : 100
         blockWidthValue.value = `${blockWidth.value} %`
+        blockPosition.value = getBlockPosition(element)
     }
 
     if (element.tagName === "BUTTON") {
@@ -147,7 +152,7 @@ export function clearSelection() {
     buttonMoveDown.disabled = true
     textSettings.hidden = true
     blockFontSettings.hidden = true
-    blockWidthSettings.hidden = true
+    blockLayoutSettings.hidden = true
     imageSettings.hidden = true
     settingsHint.hidden = false
     blockActions.hidden = true

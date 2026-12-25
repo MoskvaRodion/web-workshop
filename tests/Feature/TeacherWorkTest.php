@@ -90,10 +90,11 @@ class TeacherWorkTest extends TestCase
                 ['tag' => 'H2', 'text' => 'Заголовок с засечками', 'style' => 'font-family: Georgia, serif;'],
                 [
                     'tag' => 'DIV',
+                    'style' => 'width: 75%; margin-left: auto; margin-right: auto;',
                     'columns' => [
                         [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
                         [
-                            ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%; font-family: "Courier New", monospace;'],
+                            ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%; font-family: "Courier New", monospace; margin-left: auto; margin-right: 0px;'],
                             ['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;'],
                         ],
                     ],
@@ -117,13 +118,13 @@ class TeacherWorkTest extends TestCase
         $public->assertOk()->assertSeeInOrder([
             'data-page-theme="poster" style="background-color: #f0f8ff"',
             '<h2 style="font-family: Georgia, serif">Заголовок с засечками</h2>',
-            'class="columns-block"',
+            'class="columns-block" style="width: 75%; margin-left: auto; margin-right: auto"',
             'class="column"',
             'width: 240px',
             'src="'.$image.'"',
             '<figcaption>Загруженное фото</figcaption>',
             'class="column"',
-            '<p style="width: 50%; font-family: &quot;Courier New&quot;, monospace">Текст в половину колонки</p>',
+            '<p style="width: 50%; font-family: &quot;Courier New&quot;, monospace; margin-left: auto; margin-right: 0px">Текст в половину колонки</p>',
             '<blockquote style="color: rgb(25, 30, 45); text-align: center">Цитата участника</blockquote>',
             '<hr',
             'href="https://example.test/details"',

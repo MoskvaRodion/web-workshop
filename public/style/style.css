@@ -361,7 +361,8 @@ header h1 {
 /* Настройки и действия с блоком */
 
 .text-settings,
-.image-settings {
+.image-settings,
+#block-layout-settings:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -375,11 +376,6 @@ header h1 {
     display: flex;
     flex-direction: column;
     gap: 8px;
-}
-
-#block-width-settings:not([hidden]) {
-    display: grid;
-    gap: 4px;
 }
 
 .block-width-label {

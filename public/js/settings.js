@@ -1,14 +1,20 @@
 import { state } from "./state.js"
 import {
-    blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockAlign, buttonLink,
+    blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign, buttonLink,
     imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
     canvas, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
 import { getHttpUrl } from "./links.js"
 import { getBlockImage } from "./image-block.js"
-import { selectBlock } from "./selection.js"
+import { selectBlock, supportsBlockLayout } from "./selection.js"
 import { applyPageTheme } from "./themes.js"
 
+function setBlockPosition(block, position) {
+    if (!["left", "center", "right"].includes(position)) return
+
+    block.style.marginLeft = position === "left" ? "0" : "auto"
+    block.style.marginRight = position === "right" ? "0" : "auto"
+}
 
 export function setupSettings(onChange, onInput) {
     blockText.addEventListener("input", () => {
@@ -60,31 +66,25 @@ export function setupSettings(onChange, onInput) {
     })
     blockWidth.addEventListener("input", () => {
         const block = state.selectedBlock
-        if (block?.tagName !== "P") return
+        if (!supportsBlockLayout(block)) return
 
         block.style.width = `${blockWidth.value}%`
         blockWidthValue.value = `${blockWidth.value} %`
         onInput()
     })
     blockWidth.addEventListener("change", () => {
-        if (state.selectedBlock?.tagName === "P") onChange()
+        if (supportsBlockLayout(state.selectedBlock)) onChange()
+    })
+    blockPosition.addEventListener("change", () => {
+        const block = state.selectedBlock
+        if (!supportsBlockLayout(block)) return
+
+        setBlockPosition(block, blockPosition.value)
+        onChange()
     })
     blockAlign.addEventListener("change", () => {
         if (state.selectedBlock && state.selectedBlock.tagName === "BUTTON") {
-            switch (blockAlign.value) {
-                case "left":
-                    state.selectedBlock.style.marginLeft = 0
-                    state.selectedBlock.style.marginRight = "auto"
-                    break;
-                case "center":
-                    state.selectedBlock.style.marginLeft = "auto"
-                    state.selectedBlock.style.marginRight = "auto"
-                    break;
-                case "right":
-                    state.selectedBlock.style.marginLeft = "auto"
-                    state.selectedBlock.style.marginRight = 0
-                    break;
-            }
+            setBlockPosition(state.selectedBlock, blockAlign.value)
         } else if (state.selectedBlock) {
             state.selectedBlock.style.textAlign = blockAlign.value
         }
@@ -173,20 +173,7 @@ export function setupSettings(onChange, onInput) {
     })
     imageAlign.addEventListener("change", () => {
         if (getBlockImage(state.selectedBlock)) {
-            switch (imageAlign.value) {
-                case "left":
-                    state.selectedBlock.style.marginLeft = 0
-                    state.selectedBlock.style.marginRight = "auto"
-                    break;
-                case "center":
-                    state.selectedBlock.style.marginLeft = "auto"
-                    state.selectedBlock.style.marginRight = "auto"
-                    break;
-                case "right":
-                    state.selectedBlock.style.marginLeft = "auto"
-                    state.selectedBlock.style.marginRight = 0
-                    break;
-            }
+            setBlockPosition(state.selectedBlock, imageAlign.value)
             onChange();
         }
     })
