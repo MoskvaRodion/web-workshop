@@ -226,6 +226,20 @@ main {
     outline-offset: 3px;
 }
 
+#download-work-png {
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+#download-work-png::after {
+    display: none;
+}
+
+#download-work-png:disabled {
+    cursor: wait;
+}
+
 .teacher-works-message {
     padding: 10px 12px;
     border-radius: 8px;

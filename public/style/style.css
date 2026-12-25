@@ -178,18 +178,26 @@ header h1 {
     text-align: center;
 }
 
-#download-html {
+#download-html,
+#download-png {
     color: var(--brand-primary);
     background-color: var(--brand-accent-soft);
     border-color: #c5e5ec;
 }
 
-#download-html:hover {
+#download-html:hover,
+#download-png:hover {
     background-color: #d7eff4;
 }
 
-#download-html:active {
+#download-html:active,
+#download-png:active {
     background-color: #c6e8ee;
+}
+
+#download-html:disabled,
+#download-png:disabled {
+    cursor: wait;
 }
 
 #submit-work {

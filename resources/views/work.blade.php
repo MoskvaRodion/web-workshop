@@ -12,6 +12,9 @@
     @unless ($moderating)
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <script src="{{ asset('js/likes.js') }}" type="module"></script>
+        @if ($work->workshop === 'postcard')
+            <script src="{{ asset('js/work-download.js') }}" type="module"></script>
+        @endif
     @endunless
 </head>
 
@@ -29,6 +32,8 @@
                 </a>
                 @if ($moderating)
                     @include('teacher.work-actions', ['work' => $work])
+                @elseif ($work->workshop === 'postcard')
+                    <button type="button" id="download-work-png" class="hub-nav-link">Скачать PNG</button>
                 @endif
             </div>
         </div>

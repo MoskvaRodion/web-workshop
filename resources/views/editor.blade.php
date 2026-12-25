@@ -57,6 +57,9 @@
                         </svg>
                         Скачать HTML
                     </button>
+                    @if (request()->query('workshop') === 'postcard')
+                        <button type="button" id="download-png">Скачать PNG</button>
+                    @endif
                     <button type="button" id="submit-work">Отправить в галерею</button>
                     <button type="button" id="clear-canvas">Очистить страницу</button>
                 </div>
