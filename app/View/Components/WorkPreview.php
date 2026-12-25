@@ -72,6 +72,10 @@ class WorkPreview extends Component
             $content = match ($tag) {
                 'H2', 'H3', 'P', 'BLOCKQUOTE' => is_string($text) ? ['text' => $text] : null,
                 'BUTTON' => is_string($text) ? ['text' => $text, 'link' => $this->buttonLink($block['link'] ?? null)] : null,
+                'DETAILS' => is_string($block['message'] ?? null) ? [
+                    'text' => is_string($text) && trim($text) !== '' ? $text : 'Открыть поздравление',
+                    'message' => $block['message'],
+                ] : null,
                 'HR' => [],
                 'UL' => ['items' => $this->listItems($block['items'] ?? null, $text)],
                 'IMG' => $this->prepareImage($block),

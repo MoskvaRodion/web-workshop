@@ -156,6 +156,24 @@ class TeacherWorkTest extends TestCase
             ->assertDontSee('position: fixed');
     }
 
+    public function test_a_published_greeting_uses_a_closed_disclosure_and_escapes_its_content(): void
+    {
+        $work = $this->createWork([
+            [
+                'tag' => 'DETAILS',
+                'text' => 'Открыть <сюрприз>',
+                'message' => 'С праздником! <b>Текст</b>',
+            ],
+        ], 'approved');
+
+        $this->get(route('gallery.works.show', $work))->assertOk()->assertSeeInOrder([
+            '<details class="greeting-block">',
+            '<summary>Открыть &lt;сюрприз&gt;</summary>',
+            '<p class="greeting-message">С праздником! &lt;b&gt;Текст&lt;/b&gt;</p>',
+            '</details>',
+        ], false);
+    }
+
     #[TestWith(['pending'])]
     #[TestWith(['rejected'])]
     public function test_unpublished_works_do_not_open_in_the_gallery(string $status): void

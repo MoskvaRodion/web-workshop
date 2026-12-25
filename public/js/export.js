@@ -16,6 +16,7 @@ export function setupExport() {
     buttonDownloadHtml.addEventListener("click", async () => {
         try {
             const exportCanvas = canvas.cloneNode(true)
+            for (const greeting of exportCanvas.querySelectorAll(".greeting-block[open]")) greeting.open = false
             for (const element of exportCanvas.querySelectorAll("*")) {
                 element.classList.remove("selected")
                 element.classList.remove("dragging")

@@ -362,6 +362,7 @@ header h1 {
 
 .text-settings,
 .image-settings,
+.greeting-settings,
 #block-layout-settings:not([hidden]) {
     display: flex;
     flex-direction: column;

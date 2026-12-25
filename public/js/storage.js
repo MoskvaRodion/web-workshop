@@ -27,7 +27,7 @@ export function loadProject(onChange) {
         const projectJson = localStorage.getItem(state.projectStorageKey)
         if (projectJson !== null) {
             const project = normalizeProjectData(JSON.parse(projectJson))
-            const allowedTags = ["H2", "H3", "P", "IMG", "BUTTON", "DIV", "HR", "UL", "BLOCKQUOTE"]
+            const allowedTags = ["H2", "H3", "P", "IMG", "BUTTON", "DIV", "HR", "UL", "BLOCKQUOTE", "DETAILS"]
             project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
                     throw new Error("Некорректный блок проекта")
@@ -69,6 +69,10 @@ export function getBlockData(element) {
     }
     if (element.tagName === "BUTTON") {
         obj.link = element.dataset.link ?? ""
+    }
+    if (element.tagName === "DETAILS") {
+        obj.text = element.querySelector("summary").textContent
+        obj.message = element.querySelector(".greeting-message").textContent
     }
     if (image) {
         obj.tag = "IMG"
@@ -113,6 +117,15 @@ export function createBlockFromData(blockData, onChange) {
                 })
             })
         }
+    } else if (blockData.tag === "DETAILS") {
+        element = document.createElement("details")
+        element.className = "greeting-block"
+        const label = document.createElement("summary")
+        label.textContent = blockData.text || "Открыть поздравление"
+        const message = document.createElement("p")
+        message.className = "greeting-message"
+        message.textContent = typeof blockData.message === "string" ? blockData.message : ""
+        element.append(label, message)
     } else if (blockData.tag === "UL") {
         element = document.createElement("ul")
         const items = Array.isArray(blockData.items) && blockData.items.length > 0

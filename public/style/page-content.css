@@ -34,7 +34,8 @@
     white-space: pre-wrap;
 }
 .page-content a.page-button,
-.page-content button {
+.page-content button,
+.page-content .greeting-block > summary {
     padding: 12px 20px;
     background-color: var(--page-button-background, rgb(15, 132, 210));
     color: white;
@@ -49,6 +50,26 @@
 .page-content a.page-button {
     width: fit-content;
     text-decoration: none;
+}
+
+.page-content .greeting-block > summary {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px auto;
+    list-style: none;
+    text-align: center;
+}
+
+.page-content .greeting-block > summary::-webkit-details-marker {
+    display: none;
+}
+
+.page-content .greeting-message {
+    padding: 16px;
+    border-radius: 8px;
+    background: rgb(127 127 127 / 12%);
+    text-align: center;
 }
 
 .page-content hr {

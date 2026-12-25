@@ -2,6 +2,7 @@ import { state } from "./state.js"
 import {
     blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign, buttonLink,
     imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
+    greetingLabel, greetingMessage,
     canvas, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
 import { getHttpUrl } from "./links.js"
@@ -103,6 +104,27 @@ export function setupSettings(onChange, onInput) {
             onChange()
         }
     })
+    greetingLabel.addEventListener("input", () => {
+        const block = state.selectedBlock
+        if (block?.tagName !== "DETAILS") return
+
+        block.querySelector("summary").textContent = greetingLabel.value.trim() || "Открыть поздравление"
+        onInput()
+    })
+    greetingLabel.addEventListener("change", () => {
+        if (state.selectedBlock?.tagName !== "DETAILS") return
+
+        greetingLabel.value = state.selectedBlock.querySelector("summary").textContent
+        onChange()
+    })
+    greetingMessage.addEventListener("input", () => {
+        const block = state.selectedBlock
+        if (block?.tagName !== "DETAILS") return
+
+        block.querySelector(".greeting-message").textContent = greetingMessage.value
+        onInput()
+    })
+    greetingMessage.addEventListener("change", onChange)
     imageCaption.addEventListener("input", () => {
         const image = getBlockImage(state.selectedBlock)
         if (image) {

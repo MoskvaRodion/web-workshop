@@ -5,9 +5,13 @@ export function setupPreview(editor, buttonHide, canvas) {
     buttonHide.addEventListener("click", () => {
         const isPreview = editor.classList.toggle("preview-mode")
         buttonHide.textContent = isPreview ? "Редактор" : "Предпросмотр"
+        if (!isPreview) {
+            for (const greeting of canvas.querySelectorAll(".greeting-block[open]")) greeting.open = false
+        }
     })
     canvas.addEventListener("click", (event)=>{
         if(!editor.classList.contains("preview-mode")){
+            if (event.target.closest(".greeting-block > summary")) event.preventDefault()
             return
         }
         const button = event.target.closest("button[data-link]")

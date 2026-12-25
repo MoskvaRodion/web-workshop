@@ -73,6 +73,9 @@
             <button type="button" id="add-text">Текст</button>
             <button type="button" id="add-image">Изображение</button>
             <button type="button" id="add-button">Кнопка</button>
+            @if (request()->query('workshop') === 'postcard')
+                <button type="button" id="add-greeting">Поздравление</button>
+            @endif
 
             <details class="panel-group">
                 <summary>Ещё блоки</summary>
@@ -176,6 +179,14 @@
                     <option value="center">По центру</option>
                     <option value="right">Справа</option>
                 </select>
+            </div>
+
+            <div class="greeting-settings" hidden>
+                <label for="greeting-label">Текст кнопки</label>
+                <input type="text" id="greeting-label" placeholder="Открыть поздравление">
+
+                <label for="greeting-message">Поздравление</label>
+                <textarea id="greeting-message"></textarea>
             </div>
 
             <div class="image-settings">

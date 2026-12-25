@@ -12,6 +12,7 @@ import {
     buttonLinkSettings,
     buttonLink,
     imageCaption,
+    greetingSettings, greetingLabel, greetingMessage,
 } from "./elements.js"
 
 
@@ -87,6 +88,7 @@ export function selectBlock(element) {
 
     const image = getBlockImage(element)
     const isImage = Boolean(image)
+    const isGreeting = element.tagName === "DETAILS"
     blockAlignLabel.textContent = (element.tagName === "BUTTON") ? "Положение кнопки" : "Выравнивание текста"
     buttonLinkSettings.hidden = element.tagName !== "BUTTON"
     blockText.disabled = isImage
@@ -98,8 +100,13 @@ export function selectBlock(element) {
     imageWidth.disabled = !isImage
     imageSource.disabled = !isImage
 
-    textSettings.hidden = isImage || element.tagName === "DIV" || element.tagName === "HR"
+    textSettings.hidden = isImage || isGreeting || element.tagName === "DIV" || element.tagName === "HR"
     imageSettings.hidden = !isImage
+    greetingSettings.hidden = !isGreeting
+    if (isGreeting) {
+        greetingLabel.value = element.querySelector("summary").textContent
+        greetingMessage.value = element.querySelector(".greeting-message").textContent
+    }
     settingsHint.hidden = true
     blockActions.hidden = false
 
@@ -154,6 +161,7 @@ export function clearSelection() {
     blockFontSettings.hidden = true
     blockLayoutSettings.hidden = true
     imageSettings.hidden = true
+    greetingSettings.hidden = true
     settingsHint.hidden = false
     blockActions.hidden = true
     buttonLinkSettings.hidden = true

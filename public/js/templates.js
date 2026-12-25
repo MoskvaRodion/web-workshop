@@ -61,10 +61,17 @@ export const redesignCafeTemplate = [
     { tag: "UL", text: "", style: "", items: ["Кофе", "Чай", "Пирожное"] },
 ]
 
+export const greetingBlock = {
+    tag: "DETAILS",
+    text: "Открыть поздравление",
+    message: "Пусть сегодня будет повод улыбнуться!",
+    style: "",
+}
+
 export const postcardTemplate = [
     { tag: "H2", text: "С днём рождения!", style: "text-align: center" },
     { tag: "IMG", text: "", style: "width: 180px; margin-left: auto; margin-right: auto;", src: "images/branch.jpg", alt: "Зелёная ветка в светлой вазе", caption: "Ветка в вазе" },
-    { tag: "P", text: "Пусть сегодня будет повод улыбнуться", style: "text-align: center;" },
+    greetingBlock,
     { tag: "P", text: "С теплом, Автор", style: "text-align: center" },
 ]
 export const photoTextSection =

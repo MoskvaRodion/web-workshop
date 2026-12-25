@@ -29,6 +29,11 @@
         @endif
     @elseif ($tag === 'hr')
         <hr @if ($style !== '') style="{{ $style }}"@endif>
+    @elseif ($tag === 'details')
+        <details class="greeting-block"@if ($style !== '') style="{{ $style }}"@endif>
+            <summary>{{ $block['text'] }}</summary>
+            <p class="greeting-message">{{ $block['message'] }}</p>
+        </details>
     @elseif ($tag === 'button')
         @if ($block['link'] !== null)
             <a class="page-button" href="{{ $block['link'] }}" target="_blank" rel="noopener noreferrer"@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</a>

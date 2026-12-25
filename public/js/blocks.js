@@ -1,12 +1,16 @@
 import { makeDraggable } from "./drag.js"
-import { canvas, buttonAddHeading, buttonAddSubheading, buttonAddText, buttonAddImage, buttonAddButton, buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas, buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, buttonAddPhotoText, buttonAddCover, buttonAddEventCard } from "./elements.js"
+import {
+    canvas, buttonAddHeading, buttonAddSubheading, buttonAddText, buttonAddImage, buttonAddButton, buttonAddGreeting,
+    buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown, buttonClearCanvas,
+    buttonAddColumns, buttonAddDivider, buttonAddList, buttonAddQuote, buttonAddPhotoText, buttonAddCover, buttonAddEventCard,
+} from "./elements.js"
 import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
 import { getBlockData, createBlockFromData } from "./storage.js"
 import { createImageBlock } from "./image-block.js"
-import { coverSection, eventCardSection, photoTextSection } from "./templates.js"
+import { coverSection, eventCardSection, greetingBlock, photoTextSection } from "./templates.js"
 
 export function setupBlockButtons(onChange) {
     function addHeading(tag, text) {
@@ -58,6 +62,10 @@ export function setupBlockButtons(onChange) {
         canvas.append(newButton)
         setupBlockSelection(newButton)
         makeDraggable(newButton)
+        onChange()
+    })
+    buttonAddGreeting?.addEventListener("click", () => {
+        canvas.append(createBlockFromData(greetingBlock, onChange))
         onChange()
     })
     buttonAddDivider.addEventListener("click", () => {
