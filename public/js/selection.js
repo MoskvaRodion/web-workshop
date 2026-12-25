@@ -61,7 +61,7 @@ export function selectBlock(element) {
     blockFontSettings.hidden = !element.matches("p, h2, h3")
     if (!blockFontSettings.hidden) {
         blockFont.value = element.style.fontFamily.replace(/['"]/g, "")
-        if (blockFont.selectedIndex === -1) blockFont.value = ""
+        if (blockFont.selectedIndex === -1) blockFont.selectedIndex = 0
     }
 
     blockLayoutSettings.hidden = !supportsBlockLayout(element)

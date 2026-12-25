@@ -144,7 +144,6 @@
                 <div id="block-font-settings" hidden>
                     <label for="block-font">Шрифт</label>
                     <select id="block-font">
-                        <option value="">По умолчанию</option>
                         <option value="Arial, sans-serif">Arial</option>
                         <option value="Georgia, serif">Georgia</option>
                         <option value="Courier New, monospace">Courier New</option>
