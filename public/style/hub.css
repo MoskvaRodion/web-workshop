@@ -161,7 +161,8 @@ main {
     overflow-wrap: anywhere;
 }
 
-.teacher-work-actions {
+.teacher-work-actions,
+.teacher-work-action-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;

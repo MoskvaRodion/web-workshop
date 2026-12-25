@@ -311,6 +311,47 @@ class TeacherWorkTest extends TestCase
         $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'approved']);
     }
 
+    #[TestWith(['approved'])]
+    #[TestWith(['hidden'])]
+    public function test_a_teacher_can_delete_a_gallery_work_and_its_likes(string $status): void
+    {
+        $work = $this->createWork([], $status);
+        $work->likes()->create(['visitor_id' => (string) Str::uuid()]);
+        $deleteUrl = route('teacher.works.destroy', $work);
+
+        $this->actingAs(User::factory()->create())->get(route('works', ['status' => $status]))
+            ->assertOk()->assertSee($deleteUrl)->assertSee('Удалить работу');
+        $this->get(route('teacher.works.show', $work))
+            ->assertOk()->assertSee('Удалить работу');
+
+        $this->delete($deleteUrl)->assertRedirectToRoute('works', ['status' => $status])
+            ->assertSessionHas('moderation_status', 'Работа удалена.');
+
+        $this->assertModelMissing($work);
+        $this->assertDatabaseMissing('work_likes', ['work_id' => $work->id]);
+        $this->get(route('teacher.works.show', $work))->assertNotFound();
+        $this->actingAsGuest()->get(route('gallery.works.show', $work))->assertNotFound();
+    }
+
+    public function test_a_guest_cannot_delete_a_gallery_work(): void
+    {
+        $work = $this->createWork([], 'approved');
+
+        $this->delete(route('teacher.works.destroy', $work))->assertRedirectToRoute('login');
+
+        $this->assertModelExists($work);
+    }
+
+    public function test_a_work_pending_moderation_cannot_be_deleted_through_the_gallery(): void
+    {
+        $work = $this->createWork();
+
+        $this->actingAs(User::factory()->create())->delete(route('teacher.works.destroy', $work))
+            ->assertRedirectToRoute('works')->assertSessionHas('moderation_error');
+
+        $this->assertModelExists($work);
+    }
+
     private function createWork(array $projectData = [], string $status = 'pending', string $title = 'Моя работа'): Work
     {
         return Work::forceCreate([

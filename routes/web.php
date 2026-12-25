@@ -17,6 +17,7 @@ Route::middleware('auth')->prefix('teacher/works')->group(function (): void {
     Route::get('/{work}', [TeacherWorkController::class, 'show'])->name('teacher.works.show');
     Route::patch('/{work}/status', [TeacherWorkController::class, 'updateStatus'])->name('teacher.works.status');
     Route::patch('/{work}/visibility', [TeacherWorkController::class, 'updateVisibility'])->name('teacher.works.visibility');
+    Route::delete('/{work}', [TeacherWorkController::class, 'destroy'])->name('teacher.works.destroy');
 });
 
 Route::view('/teacher/login', 'teacher.login')->name('login');

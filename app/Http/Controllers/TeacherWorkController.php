@@ -75,6 +75,19 @@ class TeacherWorkController extends Controller
         return $list->with('moderation_status', $message);
     }
 
+    public function destroy(Work $work): RedirectResponse
+    {
+        $status = $work->status;
+        $isGalleryWork = in_array($status, ['approved', 'hidden'], true);
+        $list = to_route('works', $isGalleryWork ? ['status' => $status] : []);
+
+        if (! $isGalleryWork || Work::query()->whereKey($work->getKey())->where('status', $status)->delete() !== 1) {
+            return $list->with('moderation_error', 'Удаление доступно для опубликованных и скрытых работ. Проверьте статус работы.');
+        }
+
+        return $list->with('moderation_status', 'Работа удалена.');
+    }
+
     private function changeStatus(Work $work, string $previousStatus, string $status): bool
     {
         return Work::query()
