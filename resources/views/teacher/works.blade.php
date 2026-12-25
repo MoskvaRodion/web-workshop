@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Работы на проверке</title>
+    <title>{{ $lists[$status]['title'] }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon/favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('style/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('style/hub.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/hub.css') }}?v={{ filemtime(public_path('style/hub.css')) }}">
 </head>
 
 <body>
@@ -22,7 +22,14 @@
         </div>
     </header>
     <main>
-        <h1 id="teacher-works-title">Работы на проверке</h1>
+        <h1 id="teacher-works-title">{{ $lists[$status]['title'] }}</h1>
+        <nav class="teacher-works-nav" aria-label="Списки работ">
+            @foreach ($lists as $listStatus => $list)
+                <a href="{{ route('works', ['status' => $listStatus]) }}"@if ($status === $listStatus) aria-current="page"@endif>
+                    {{ $list['tab'] }}
+                </a>
+            @endforeach
+        </nav>
         @if (session('moderation_status'))
             <p class="teacher-works-message" role="status">{{ session('moderation_status') }}</p>
         @endif
@@ -34,7 +41,7 @@
         @enderror
 
         @if ($works->isEmpty())
-            <p>Пока нет работ на проверке</p>
+            <p>{{ $lists[$status]['empty'] }}</p>
         @else
             <div class="teacher-works-table-wrap">
                 <table class="teacher-works-table" aria-labelledby="teacher-works-title">

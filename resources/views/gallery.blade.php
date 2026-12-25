@@ -25,6 +25,7 @@
     </header>
     <main>
         <h1>Галерея работ</h1>
+        <p id="gallery-status" role="status" hidden></p>
         <div class="workshop-grid" id="gallery-works" data-work-url="{{ url('/gallery/works') }}" data-liked-work-ids="{{ json_encode($likedWorkIds) }}"></div>
         <template id="gallery-like-template">
             @include('work-like-button', ['likeUrl' => '', 'likesCount' => 0, 'liked' => false])

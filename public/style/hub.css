@@ -102,6 +102,33 @@ main {
     padding: 0 20px;
 }
 
+.teacher-works-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.teacher-works-nav a {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--panel-bg);
+    color: var(--brand-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.teacher-works-nav a:hover {
+    border-color: var(--brand-accent);
+}
+
+.teacher-works-nav [aria-current="page"] {
+    border-color: var(--brand-primary);
+    background: var(--brand-primary);
+    color: white;
+}
+
 .teacher-works-table-wrap {
     overflow-x: auto;
     background: var(--panel-bg);

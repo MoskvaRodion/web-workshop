@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Models\Work;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
@@ -233,6 +234,81 @@ class TeacherWorkTest extends TestCase
 
         $response->assertRedirectToRoute('works')->assertSessionHasErrors('status');
         $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'pending']);
+    }
+
+    public function test_a_teacher_can_hide_and_restore_a_published_work_with_its_likes(): void
+    {
+        $work = $this->createWork([], 'approved');
+        $teacher = User::factory()->create();
+        $visitor = (string) Str::uuid();
+        $work->likes()->create(['visitor_id' => $visitor]);
+        $visibilityUrl = route('teacher.works.visibility', $work);
+        $publicUrl = route('gallery.works.show', $work);
+
+        $this->actingAs($teacher)->get(route('works', ['status' => 'approved']))
+            ->assertOk()->assertSee($work->title)->assertSee('Скрыть из галереи');
+        $this->get(route('teacher.works.show', $work))
+            ->assertOk()->assertSee('Скрыть из галереи');
+
+        $this->patch($visibilityUrl, ['status' => 'hidden'])
+            ->assertRedirectToRoute('works', ['status' => 'approved'])
+            ->assertSessionHas('moderation_status', 'Работа скрыта из галереи.');
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'hidden']);
+
+        $this->actingAsGuest()->withCredentials()->withCookie('workshop_visitor', $visitor);
+        $this->getJson('/api/works')->assertOk()->assertExactJson([]);
+        $this->get($publicUrl)->assertNotFound();
+        $this->deleteJson(route('gallery.works.like', $work))->assertNotFound();
+
+        $this->actingAs($teacher)->get(route('works', ['status' => 'hidden']))
+            ->assertOk()->assertSee($work->title)->assertSee('Вернуть в галерею');
+        $this->get(route('teacher.works.show', $work))
+            ->assertOk()->assertSee('Вернуть в галерею');
+
+        $this->patch($visibilityUrl, ['status' => 'approved'])
+            ->assertRedirectToRoute('works', ['status' => 'hidden'])
+            ->assertSessionHas('moderation_status', 'Работа возвращена в галерею.');
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'approved']);
+        $this->assertDatabaseHas('work_likes', ['work_id' => $work->id, 'visitor_id' => $visitor]);
+
+        $this->actingAsGuest()->getJson('/api/works')->assertOk()
+            ->assertJsonPath('0.id', $work->id)->assertJsonPath('0.likes_count', 1);
+        $this->get($publicUrl)->assertOk()->assertSee('Снять лайк');
+    }
+
+    public function test_a_guest_cannot_hide_a_published_work(): void
+    {
+        $work = $this->createWork([], 'approved');
+
+        $this->patch(route('teacher.works.visibility', $work), ['status' => 'hidden'])
+            ->assertRedirectToRoute('login');
+
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'approved']);
+    }
+
+    #[TestWith(['pending', 'hidden'])]
+    #[TestWith(['rejected', 'approved'])]
+    #[TestWith(['hidden', 'hidden'])]
+    public function test_visibility_updates_require_the_expected_previous_status(string $current, string $next): void
+    {
+        $work = $this->createWork([], $current);
+
+        $this->actingAs(User::factory()->create())
+            ->patch(route('teacher.works.visibility', $work), ['status' => $next])
+            ->assertSessionHas('moderation_error');
+
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => $current]);
+    }
+
+    public function test_visibility_cannot_change_the_moderation_decision(): void
+    {
+        $work = $this->createWork([], 'approved');
+
+        $this->actingAs(User::factory()->create())
+            ->patch(route('teacher.works.visibility', $work), ['status' => 'rejected'])
+            ->assertSessionHasErrors('status');
+
+        $this->assertDatabaseHas('works', ['id' => $work->id, 'status' => 'approved']);
     }
 
     private function createWork(array $projectData = [], string $status = 'pending', string $title = 'Моя работа'): Work

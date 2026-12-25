@@ -24,10 +24,10 @@
                 <p>ГАПОУ ВО «ВТК» · Мастерская «Веб-дизайн и разработка»</p>
             </div>
             <div class="teacher-work-header-controls">
-                <a href="{{ route($moderating ? 'works' : 'gallery') }}" class="hub-nav-link hub-nav-link--back">
+                <a href="{{ $moderating ? $backToListUrl : route('gallery') }}" class="hub-nav-link hub-nav-link--back">
                     {{ $moderating ? 'К списку' : 'К галерее' }}
                 </a>
-                @if ($moderating && $work->status === 'pending')
+                @if ($moderating)
                     @include('teacher.work-actions', ['work' => $work])
                 @endif
             </div>
