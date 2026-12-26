@@ -7,7 +7,7 @@
     <title>Веб-мастерская ВТК</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon/favicon.svg')}}">
     <link rel="stylesheet" href="{{ asset('style/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('style/page-content.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/page-content.css') }}?v={{ filemtime(public_path('style/page-content.css')) }}">
     <link rel="stylesheet" href="{{ asset('style/style.css') }}?v={{ filemtime(public_path('style/style.css')) }}">
     <link rel="stylesheet" href="{{ asset('style/responsive.css') }}">
     <script src="{{ asset('js/main.js') }}" type="module"></script>

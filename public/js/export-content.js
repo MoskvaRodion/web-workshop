@@ -34,7 +34,7 @@ export async function preparePage(source) {
 }
 
 export async function readPageStyles() {
-    const response = await fetch(new URL("../style/page-content.css", import.meta.url))
+    const response = await fetch(new URL("../style/page-content.css", import.meta.url), { cache: "no-cache" })
     if (!response.ok) throw new Error("Не удалось загрузить стили страницы")
     return response.text()
 }
