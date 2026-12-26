@@ -128,9 +128,19 @@
 }
 
 .page-content .columns-block {
+    --left-column: 1fr;
+    --right-column: 1fr;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, var(--left-column)) minmax(0, var(--right-column));
     gap: 12px;
+}
+
+.page-content .columns-block[data-column-ratio="left-wide"] {
+    --left-column: 2fr;
+}
+
+.page-content .columns-block[data-column-ratio="right-wide"] {
+    --right-column: 2fr;
 }
 
 .page-content .columns-block>.column {

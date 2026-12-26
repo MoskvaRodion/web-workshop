@@ -12,7 +12,7 @@
             @endif
         </figure>
     @elseif ($tag === 'div')
-        <div class="columns-block"@if ($style !== '') style="{{ $style }}"@endif>
+        <div class="columns-block"@if ($style !== '') style="{{ $style }}"@endif @if ($block['columnRatio'] !== null) data-column-ratio="{{ $block['columnRatio'] }}"@endif>
             @foreach ($block['columns'] as $column)
                 <div class="column">
                     @include('components.work-preview-blocks', ['blocks' => $column])

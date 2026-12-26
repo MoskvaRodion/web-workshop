@@ -92,6 +92,7 @@ class TeacherWorkTest extends TestCase
                 [
                     'tag' => 'DIV',
                     'style' => 'width: 75%; margin-left: auto; margin-right: auto;',
+                    'columnRatio' => 'right-wide',
                     'columns' => [
                         [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
                         [
@@ -120,6 +121,7 @@ class TeacherWorkTest extends TestCase
             'data-page-theme="poster" style="background-color: #f0f8ff"',
             '<h2 style="font-family: Georgia, serif">Заголовок с засечками</h2>',
             'class="columns-block" style="width: 75%; margin-left: auto; margin-right: auto"',
+            'data-column-ratio="right-wide"',
             'class="column"',
             'width: 240px',
             'src="'.$image.'"',

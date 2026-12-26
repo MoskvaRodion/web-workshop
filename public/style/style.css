@@ -381,7 +381,8 @@ header h1 {
 }
 
 #button-link-settings:not([hidden]),
-#block-font-settings:not([hidden]) {
+#block-font-settings:not([hidden]),
+#column-ratio-settings:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: 8px;

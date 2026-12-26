@@ -79,7 +79,7 @@ class WorkPreview extends Component
                 'HR' => [],
                 'UL' => ['items' => $this->listItems($block['items'] ?? null, $text)],
                 'IMG' => $this->prepareImage($block),
-                'DIV' => $this->prepareColumns($block['columns'] ?? null),
+                'DIV' => $this->prepareColumns($block['columns'] ?? null, $block['columnRatio'] ?? null),
                 default => null,
             };
 
@@ -91,16 +91,19 @@ class WorkPreview extends Component
         return $prepared;
     }
 
-    private function prepareColumns(mixed $columns): ?array
+    private function prepareColumns(mixed $columns, mixed $ratio): ?array
     {
         if (! is_array($columns)) {
             return null;
         }
 
-        return ['columns' => [
-            $this->prepareBlocks($columns[0] ?? []),
-            $this->prepareBlocks($columns[1] ?? []),
-        ]];
+        return [
+            'columns' => [
+                $this->prepareBlocks($columns[0] ?? []),
+                $this->prepareBlocks($columns[1] ?? []),
+            ],
+            'columnRatio' => in_array($ratio, ['left-wide', 'right-wide'], true) ? $ratio : null,
+        ];
     }
 
     private function listItems(mixed $items, mixed $text): array

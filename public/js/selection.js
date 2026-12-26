@@ -4,6 +4,7 @@ import {
     editor, blockText, blockSize, blockColor, blockAlign,
     blockFont, blockFontSettings,
     blockWidth, blockWidthValue, blockLayoutSettings, blockPosition,
+    columnRatio, columnRatioSettings,
     imageAlt, imageWidth, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
@@ -66,6 +67,10 @@ export function selectBlock(element) {
     }
 
     blockLayoutSettings.hidden = !supportsBlockLayout(element)
+    columnRatioSettings.hidden = !element.classList.contains("columns-block")
+    if (!columnRatioSettings.hidden) {
+        columnRatio.value = element.dataset.columnRatio ?? "equal"
+    }
     if (!blockLayoutSettings.hidden) {
         blockWidth.value = element.style.width.endsWith("%") ? parseFloat(element.style.width) : 100
         blockWidthValue.value = `${blockWidth.value} %`

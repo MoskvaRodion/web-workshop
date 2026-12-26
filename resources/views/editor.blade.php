@@ -182,6 +182,15 @@
                     <option value="center">По центру</option>
                     <option value="right">Справа</option>
                 </select>
+
+                <div id="column-ratio-settings" hidden>
+                    <label for="column-ratio">Пропорции</label>
+                    <select id="column-ratio">
+                        <option value="equal">Поровну</option>
+                        <option value="left-wide">Левая шире</option>
+                        <option value="right-wide">Правая шире</option>
+                    </select>
+                </div>
             </div>
 
             <div class="greeting-settings" hidden>

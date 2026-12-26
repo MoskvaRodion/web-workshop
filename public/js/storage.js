@@ -2,7 +2,7 @@ import { canvas, pageBackground, pageTheme, projectStatus, siteTitle } from "./e
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeDraggable } from "./drag.js"
 import { makeEditable, makeListEditable } from "./editable.js"
-import { createColumnsBlock } from "./columns.js"
+import { createColumnsBlock, setColumnRatio } from "./columns.js"
 import { state } from "./state.js"
 import { createImageBlock, getBlockImage } from "./image-block.js"
 import { applyPageTheme } from "./themes.js"
@@ -81,6 +81,7 @@ export function getBlockData(element) {
         obj.caption = image.dataset.caption ?? ""
     }
     if (element.classList.contains("columns-block")) {
+        if (element.dataset.columnRatio) obj.columnRatio = element.dataset.columnRatio
         obj.columns = []
         for (const column of element.children) {
             const blocks = Array.from(column.children).map(getBlockData)
@@ -106,6 +107,7 @@ export function createBlockFromData(blockData, onChange) {
     let element
     if (blockData.tag === "DIV") {
         element = createColumnsBlock()
+        setColumnRatio(element, blockData.columnRatio)
         if (Array.isArray(blockData.columns)) {
             Array.from(element.children).forEach((column, index) => {
                 const savedBlocks = blockData.columns[index]

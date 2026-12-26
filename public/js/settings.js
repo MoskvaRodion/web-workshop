@@ -1,6 +1,7 @@
 import { state } from "./state.js"
 import {
     blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign, buttonLink,
+    columnRatio,
     imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
     greetingLabel, greetingMessage,
     canvas, pageBackground, pageTheme, siteTitle,
@@ -9,6 +10,7 @@ import { getHttpUrl } from "./links.js"
 import { getBlockImage } from "./image-block.js"
 import { selectBlock, supportsBlockLayout } from "./selection.js"
 import { applyPageTheme } from "./themes.js"
+import { setColumnRatio } from "./columns.js"
 
 function setBlockPosition(block, position) {
     if (!["left", "center", "right"].includes(position)) return
@@ -89,6 +91,13 @@ export function setupSettings(onChange, onInput) {
         } else if (state.selectedBlock) {
             state.selectedBlock.style.textAlign = blockAlign.value
         }
+        onChange()
+    })
+    columnRatio.addEventListener("change", () => {
+        const block = state.selectedBlock
+        if (!block?.classList.contains("columns-block")) return
+
+        setColumnRatio(block, columnRatio.value)
         onChange()
     })
     buttonLink.addEventListener("change", ()=>{
