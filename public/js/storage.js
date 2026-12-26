@@ -6,6 +6,7 @@ import { createColumnsBlock, setColumnRatio } from "./columns.js"
 import { state } from "./state.js"
 import { createImageBlock, getBlockImage } from "./image-block.js"
 import { applyPageTheme } from "./themes.js"
+import { isSectionId, makeSectionId } from "./links.js"
 
 
 export function saveProject() {
@@ -70,6 +71,9 @@ export function getBlockData(element) {
     if (element.tagName === "BUTTON") {
         obj.link = element.dataset.link ?? ""
     }
+    if (element.matches("h2, h3")) {
+        obj.sectionId = element.id
+    }
     if (element.tagName === "DETAILS") {
         obj.text = element.querySelector("summary").textContent
         obj.message = element.querySelector(".greeting-message").textContent
@@ -90,6 +94,33 @@ export function getBlockData(element) {
     }
     return obj
 }
+
+export function copyBlockData(element) {
+    const data = getBlockData(element)
+    const sectionIds = new Map()
+    const buttons = []
+
+    function collectLinks(block) {
+        if (block.sectionId) {
+            const newId = makeSectionId()
+            sectionIds.set(block.sectionId, newId)
+            block.sectionId = newId
+        }
+        if (block.tag === "BUTTON") buttons.push(block)
+        for (const column of block.columns ?? []) {
+            column.forEach(collectLinks)
+        }
+    }
+
+    collectLinks(data)
+    for (const button of buttons) {
+        if (!button.link.startsWith("#")) continue
+        const sectionId = sectionIds.get(button.link.slice(1))
+        if (sectionId) button.link = `#${sectionId}`
+    }
+    return data
+}
+
 export function getProjectData() {
     const blocks = Array.from(canvas.children)
     const projectData = []
@@ -153,6 +184,10 @@ export function createBlockFromData(blockData, onChange) {
     if (blockData.tag === "BUTTON") {
         element.type = "button"
         element.dataset.link = blockData.link ?? ""
+    }
+    if (element.matches("h2, h3")) {
+        element.id = isSectionId(blockData.sectionId) ? blockData.sectionId : makeSectionId()
+        element.tabIndex = -1
     }
     setupBlockSelection(element)
     makeDraggable(element)

@@ -158,6 +158,34 @@ class TeacherWorkTest extends TestCase
             ->assertDontSee('position: fixed');
     }
 
+    public function test_section_buttons_link_only_to_headings_in_the_same_work(): void
+    {
+        $sectionId = 'section-0000000000000001';
+        $nonHeadingId = 'section-0000000000000002';
+        $work = $this->createWork([
+            ['tag' => 'BUTTON', 'text' => 'Читать программу', 'link' => '#'.$sectionId],
+            ['tag' => 'BUTTON', 'text' => 'К абзацу', 'link' => '#'.$nonHeadingId],
+            ['tag' => 'BUTTON', 'text' => 'Ушедший раздел', 'link' => '#section-0000000000000003'],
+            [
+                'tag' => 'DIV',
+                'columns' => [
+                    [['tag' => 'H3', 'text' => 'Программа', 'sectionId' => $sectionId]],
+                    [['tag' => 'P', 'text' => 'Расписание', 'sectionId' => $nonHeadingId]],
+                ],
+            ],
+            ['tag' => 'H2', 'text' => 'Дубликат', 'sectionId' => $sectionId],
+        ], 'approved');
+
+        $response = $this->get(route('gallery.works.show', $work))->assertOk();
+        $html = $response->getContent();
+
+        $this->assertMatchesRegularExpression('~<a class="page-button" href="#'.$sectionId.'"\s*>Читать программу</a>~', $html);
+        $this->assertMatchesRegularExpression('~<h3 id="'.$sectionId.'" tabindex="-1"\s*>Программа</h3>~', $html);
+        $this->assertSame(1, substr_count($html, 'id="'.$sectionId.'"'));
+        $this->assertMatchesRegularExpression('~<button type="button" disabled\s*>К абзацу</button>~', $html);
+        $this->assertMatchesRegularExpression('~<button type="button" disabled\s*>Ушедший раздел</button>~', $html);
+    }
+
     public function test_a_published_greeting_uses_a_closed_disclosure_and_escapes_its_content(): void
     {
         $work = $this->createWork([

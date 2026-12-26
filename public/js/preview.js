@@ -1,4 +1,4 @@
-import { getHttpUrl } from "./links.js"
+import { findLinkedSection, getHttpUrl } from "./links.js"
 
 
 export function setupPreview(editor, buttonHide, canvas) {
@@ -16,6 +16,12 @@ export function setupPreview(editor, buttonHide, canvas) {
         }
         const button = event.target.closest("button[data-link]")
         if (button){
+            const section = findLinkedSection(button.dataset.link, canvas)
+            if (section) {
+                section.scrollIntoView()
+                section.focus({ preventScroll: true })
+                return
+            }
             const link = getHttpUrl(button.dataset.link)
             if (link){
                 window.open(link, "_blank", "noopener")

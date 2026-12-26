@@ -1,12 +1,13 @@
 import { state } from "./state.js"
 import {
-    blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign, buttonLink,
+    blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign,
+    buttonLink, buttonDestination, buttonUrlSettings,
     columnRatio,
     imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
     greetingLabel, greetingMessage,
     canvas, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
-import { getHttpUrl } from "./links.js"
+import { findLinkedSection, getHttpUrl } from "./links.js"
 import { getBlockImage } from "./image-block.js"
 import { selectBlock, supportsBlockLayout } from "./selection.js"
 import { applyPageTheme } from "./themes.js"
@@ -100,18 +101,34 @@ export function setupSettings(onChange, onInput) {
         setColumnRatio(block, columnRatio.value)
         onChange()
     })
-    buttonLink.addEventListener("change", ()=>{
-        if (state.selectedBlock && state.selectedBlock.tagName === "BUTTON") {
-            const address = buttonLink.value.trim()
-            const link = address === "" ? "" : getHttpUrl(address)
-            if (link === null) {
-                buttonLink.value = state.selectedBlock.dataset.link ?? ""
-                alert("Введите адрес сайта, например https://example.com")
-                return
-            }
-            state.selectedBlock.dataset.link = link
-            onChange()
+    buttonDestination.addEventListener("change", () => {
+        const button = state.selectedBlock
+        if (button?.tagName !== "BUTTON") return
+
+        const destination = buttonDestination.value
+        const external = destination === "external"
+        buttonUrlSettings.hidden = !external
+        if (external) {
+            buttonLink.value = getHttpUrl(button.dataset.link) ?? ""
+            button.dataset.link = buttonLink.value
+        } else {
+            button.dataset.link = findLinkedSection(destination, canvas) ? destination : ""
         }
+        onChange()
+    })
+    buttonLink.addEventListener("change", () => {
+        const button = state.selectedBlock
+        if (button?.tagName !== "BUTTON" || buttonDestination.value !== "external") return
+
+        const address = buttonLink.value.trim()
+        const link = address === "" ? "" : getHttpUrl(address)
+        if (link === null) {
+            buttonLink.value = getHttpUrl(button.dataset.link) ?? ""
+            alert("Введите адрес сайта, например https://example.com")
+            return
+        }
+        button.dataset.link = link
+        onChange()
     })
     greetingLabel.addEventListener("input", () => {
         const block = state.selectedBlock

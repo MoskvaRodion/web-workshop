@@ -381,6 +381,7 @@ header h1 {
 }
 
 #button-link-settings:not([hidden]),
+#button-url-settings:not([hidden]),
 #block-font-settings:not([hidden]),
 #column-ratio-settings:not([hidden]) {
     display: flex;

@@ -1,7 +1,8 @@
 import { state } from "./state.js";
 import { getBlockImage } from "./image-block.js"
+import { findLinkedSection, getHttpUrl } from "./links.js"
 import {
-    editor, blockText, blockSize, blockColor, blockAlign,
+    editor, canvas, blockText, blockSize, blockColor, blockAlign,
     blockFont, blockFontSettings,
     blockWidth, blockWidthValue, blockLayoutSettings, blockPosition,
     columnRatio, columnRatioSettings,
@@ -10,8 +11,7 @@ import {
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
     imageAlign,
     blockAlignLabel,
-    buttonLinkSettings,
-    buttonLink,
+    buttonLinkSettings, buttonLink, buttonDestination, buttonSections, buttonUrlSettings,
     imageCaption,
     greetingSettings, greetingLabel, greetingMessage,
 } from "./elements.js"
@@ -40,6 +40,25 @@ function getBlockPosition(element) {
 
 export function supportsBlockLayout(element) {
     return element?.matches("p, h2, h3, ul, blockquote, hr, .columns-block") ?? false
+}
+
+function showButtonDestination(button) {
+    const headings = canvas.querySelectorAll("h2[id], h3[id]")
+    const names = new Map()
+    const options = Array.from(headings, heading => {
+        const name = heading.textContent.trim() || "Заголовок без текста"
+        const count = (names.get(name) ?? 0) + 1
+        names.set(name, count)
+        return new Option(count === 1 ? name : `${name} (${count})`, `#${heading.id}`)
+    })
+    buttonSections.replaceChildren(...options)
+    buttonSections.hidden = options.length === 0
+
+    const link = button.dataset.link ?? ""
+    const external = getHttpUrl(link) !== null
+    buttonDestination.value = external ? "external" : (findLinkedSection(link, canvas) ? link : "")
+    buttonUrlSettings.hidden = !external
+    buttonLink.value = external ? link : ""
 }
 
 export function selectBlock(element) {
@@ -79,7 +98,7 @@ export function selectBlock(element) {
 
     if (element.tagName === "BUTTON") {
         blockAlign.value = getBlockPosition(element)
-        buttonLink.value = element.dataset.link ?? ""
+        showButtonDestination(element)
     }
     else {
         blockAlign.value = currentStyle.textAlign === "start" ? "left" : currentStyle.textAlign

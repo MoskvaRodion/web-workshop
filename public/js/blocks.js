@@ -8,7 +8,7 @@ import { state } from "./state.js"
 import { clearSelection, setupBlockSelection } from "./selection.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock } from "./columns.js"
-import { getBlockData, createBlockFromData } from "./storage.js"
+import { copyBlockData, createBlockFromData } from "./storage.js"
 import { createImageBlock } from "./image-block.js"
 import { coverSection, eventCardSection, greetingBlock, photoTextSection } from "./templates.js"
 
@@ -114,7 +114,7 @@ export function setupBlockButtons(onChange) {
 export function setupBlockActions(onChange) {
     buttonDuplicateBlock.addEventListener('click', () => {
         if (state.selectedBlock) {
-            const copy = createBlockFromData(getBlockData(state.selectedBlock), onChange)
+            const copy = createBlockFromData(copyBlockData(state.selectedBlock), onChange)
             state.selectedBlock.parentElement.append(copy)
         }
         onChange()

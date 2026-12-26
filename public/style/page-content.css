@@ -127,6 +127,10 @@
     white-space: pre-wrap;
 }
 
+.page-content :is(h2, h3)[id^="section-"] {
+    scroll-margin-top: 5rem;
+}
+
 .page-content .columns-block {
     --left-column: 1fr;
     --right-column: 1fr;

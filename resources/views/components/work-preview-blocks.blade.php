@@ -12,7 +12,7 @@
             @endif
         </figure>
     @elseif ($tag === 'div')
-        <div class="columns-block"@if ($style !== '') style="{{ $style }}"@endif @if ($block['columnRatio'] !== null) data-column-ratio="{{ $block['columnRatio'] }}"@endif>
+        <div class="columns-block"@if ($style !== '') style="{{ $style }}"@endif @if ($block['columnRatio'] !== null)data-column-ratio="{{ $block['columnRatio'] }}"@endif>
             @foreach ($block['columns'] as $column)
                 <div class="column">
                     @include('components.work-preview-blocks', ['blocks' => $column])
@@ -35,11 +35,17 @@
             <p class="greeting-message">{{ $block['message'] }}</p>
         </details>
     @elseif ($tag === 'button')
-        @if ($block['link'] !== null)
-            <a class="page-button" href="{{ $block['link'] }}" target="_blank" rel="noopener noreferrer"@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</a>
+        @php
+            $href = $block['link'];
+            $isSection = $href !== null && str_starts_with($href, '#');
+        @endphp
+        @if ($href !== null && (!$isSection || isset($sectionIds[substr($href, 1)])))
+            <a class="page-button" href="{{ $href }}"@unless ($isSection) target="_blank" rel="noopener noreferrer"@endunless @if ($style !== '')style="{{ $style }}"@endif>{{ $block['text'] }}</a>
         @else
             <button type="button" disabled @if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</button>
         @endif
+    @elseif (isset($block['sectionId']))
+        <{{ $tag }} id="{{ $block['sectionId'] }}" tabindex="-1"@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</{{ $tag }}>
     @else
         <{{ $tag }}@if ($style !== '') style="{{ $style }}"@endif>{{ $block['text'] }}</{{ $tag }}>
     @endif

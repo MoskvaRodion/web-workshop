@@ -10,7 +10,15 @@
     <link rel="stylesheet" href="{{ asset('style/page-content.css') }}?v={{ filemtime(public_path('style/page-content.css')) }}">
     <link rel="stylesheet" href="{{ asset('style/style.css') }}?v={{ filemtime(public_path('style/style.css')) }}">
     <link rel="stylesheet" href="{{ asset('style/responsive.css') }}">
-    <script src="{{ asset('js/main.js') }}" type="module"></script>
+    @php
+        $editorImports = [];
+        foreach (glob(public_path('js/*.js')) as $script) {
+            $url = asset('js/'.basename($script));
+            $editorImports[$url] = $url.'?v='.filemtime($script);
+        }
+    @endphp
+    <script type="importmap">{!! Illuminate\Support\Js::encode(['imports' => $editorImports]) !!}</script>
+    <script src="{{ $editorImports[asset('js/main.js')] }}" type="module"></script>
 </head>
 
 <body>
@@ -164,8 +172,16 @@
                 </select>
 
                 <div id="button-link-settings" hidden>
-                    <label for="button-link">Ссылка кнопки</label>
-                    <input type="url" id="button-link" placeholder="https://example.com">
+                    <label for="button-destination">Куда ведёт кнопка</label>
+                    <select id="button-destination">
+                        <option value="">Без действия</option>
+                        <option value="external">Внешняя ссылка</option>
+                        <optgroup id="button-sections" label="Разделы страницы" hidden></optgroup>
+                    </select>
+                    <div id="button-url-settings" hidden>
+                        <label for="button-link">Адрес сайта</label>
+                        <input type="url" id="button-link" placeholder="https://example.com">
+                    </div>
                 </div>
             </div>
 

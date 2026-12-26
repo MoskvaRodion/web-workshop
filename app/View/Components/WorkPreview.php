@@ -21,6 +21,8 @@ class WorkPreview extends Component
 
     private const COLOR_PATTERN = '~\A(?:\#[a-f0-9]{3,4}|\#[a-f0-9]{6}|\#[a-f0-9]{8}|[a-z]+|(?:rgb|hsl)a?\([\d.,% /+-]+\))\z~i';
 
+    private const SECTION_ID_PATTERN = '~\Asection-[a-f0-9]{16}\z~';
+
     private const STYLE_PATTERNS = [
         'color' => self::COLOR_PATTERN,
         'background-color' => self::COLOR_PATTERN,
@@ -33,6 +35,8 @@ class WorkPreview extends Component
     ];
 
     public array $blocks;
+
+    public array $sectionIds = [];
 
     public string $theme;
 
@@ -83,9 +87,18 @@ class WorkPreview extends Component
                 default => null,
             };
 
-            if ($content !== null) {
-                $prepared[] = ['tag' => strtolower($tag), 'style' => $this->blockStyle($block['style'] ?? null)] + $content;
+            if ($content === null) {
+                continue;
             }
+
+            $sectionId = $block['sectionId'] ?? null;
+            if (in_array($tag, ['H2', 'H3'], true) && is_string($sectionId)
+                && preg_match(self::SECTION_ID_PATTERN, $sectionId) && ! isset($this->sectionIds[$sectionId])) {
+                $this->sectionIds[$sectionId] = true;
+                $content['sectionId'] = $sectionId;
+            }
+
+            $prepared[] = ['tag' => strtolower($tag), 'style' => $this->blockStyle($block['style'] ?? null)] + $content;
         }
 
         return $prepared;
@@ -185,6 +198,9 @@ class WorkPreview extends Component
         }
 
         $link = trim($value);
+        if (str_starts_with($link, '#') && preg_match(self::SECTION_ID_PATTERN, substr($link, 1))) {
+            return $link;
+        }
 
         return preg_match('~\Ahttps?://~i', $link) && filter_var($link, FILTER_VALIDATE_URL) ? $link : null;
     }
