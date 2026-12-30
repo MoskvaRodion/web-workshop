@@ -3,9 +3,12 @@ import { setBlockKeyboardMode } from "./selection.js"
 
 
 export function setupPreview(editor, buttonHide, canvas) {
+    const sidePanels = editor.querySelectorAll(".blocks-panel, .settings-panel")
+
     buttonHide.addEventListener("click", () => {
         const isPreview = editor.classList.toggle("preview-mode")
         buttonHide.textContent = isPreview ? "Редактор" : "Предпросмотр"
+        for (const panel of sidePanels) panel.inert = isPreview
         for (const block of canvas.querySelectorAll(":scope > *, .column > *")) {
             setBlockKeyboardMode(block, !isPreview)
         }

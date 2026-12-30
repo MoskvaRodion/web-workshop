@@ -1,9 +1,7 @@
 @media (max-width: 1200px) {
-    .editor:not(.preview-mode) {
-        grid-template-columns: 180px minmax(0, 1fr) 230px;
-    }
-
     .editor {
+        --blocks-width: 180px;
+        --settings-width: 230px;
         gap: 12px;
         padding: 12px;
     }

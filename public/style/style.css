@@ -76,6 +76,7 @@ header h1 {
 }
 
 #buttonHide {
+    min-width: 10em;
     color: #fff;
     background-color: var(--brand-primary);
     box-shadow: 0 3px 8px rgb(52 52 92 / 18%);
@@ -273,10 +274,13 @@ header h1 {
 /* Сетка и общие стили панелей */
 
 .editor {
+    --blocks-width: 220px;
+    --settings-width: 260px;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    grid-template-columns: var(--blocks-width) minmax(0, 1fr) var(--settings-width);
     gap: 16px;
     padding: 16px;
+    overflow-x: clip;
     flex: 1;
 }
 
@@ -287,6 +291,21 @@ header h1 {
     background-color: var(--panel-bg);
     border-radius: 12px;
     min-width: 0;
+}
+
+.blocks-panel,
+.settings-panel {
+    box-sizing: border-box;
+}
+
+.canvas-panel {
+    grid-column: 2;
+}
+
+.settings-panel {
+    grid-column: 3;
+    width: var(--settings-width);
+    justify-self: start;
 }
 
 .blocks-panel h2,
@@ -308,6 +327,9 @@ header h1 {
 /* Библиотека блоков */
 
 .blocks-panel {
+    grid-column: 1;
+    width: var(--blocks-width);
+    justify-self: end;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -671,7 +693,8 @@ header h1 {
 /* Предпросмотр */
 
 .editor.preview-mode {
-    grid-template-columns: 1fr;
+    grid-template-columns: 0px minmax(0, 1fr) 0px;
+    column-gap: 0;
 }
 
 .preview-mode .blocks-panel,
@@ -698,6 +721,21 @@ header h1 {
     border-color: transparent
 }
 
+@supports (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        .editor {
+            transition: grid-template-columns 240ms ease-in-out, column-gap 240ms ease-in-out;
+        }
+
+        .editor :is(.blocks-panel, .settings-panel) {
+            transition: opacity 240ms ease-in-out, display 240ms allow-discrete;
+        }
+
+        .preview-mode :is(.blocks-panel, .settings-panel) {
+            opacity: 0;
+        }
+    }
+}
 
 /* Подвал */
 
