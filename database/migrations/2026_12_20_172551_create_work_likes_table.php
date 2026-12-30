@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('work_likes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("work_id")->constrained('works')->cascadeOnDelete();
+            $table->foreignId('work_id')->constrained('works')->cascadeOnDelete();
             $table->uuid('visitor_id');
             $table->unique(['work_id', 'visitor_id']);
             $table->timestamps();
