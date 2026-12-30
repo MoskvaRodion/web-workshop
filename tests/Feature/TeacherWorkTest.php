@@ -13,6 +13,20 @@ class TeacherWorkTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
+    public function test_a_failed_sign_in_restores_only_the_email(): void
+    {
+        $email = User::factory()->create()->email;
+
+        $this->from(route('login'))->post(route('login'), [
+            'email' => $email,
+            'password' => 'incorrect-password',
+        ])->assertRedirectToRoute('login')
+            ->assertSessionHasErrors(['email' => 'Неверная почта или пароль'])
+            ->assertSessionHasInput('email', $email)
+            ->assertSessionMissing('_old_input.password');
+        $this->assertGuest();
+    }
+
     public function test_preview_displays_built_in_images_and_moderation_buttons(): void
     {
         $work = $this->createWork([

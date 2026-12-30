@@ -27,6 +27,11 @@ Route::post('/teacher/login', function (Request $request) {
     $validate = $request->validate([
         'email' => ['required', 'email'],
         'password' => ['required', 'string'],
+    ], [
+        'email.required' => 'Введите электронную почту.',
+        'email.email' => 'Укажите корректный адрес электронной почты.',
+        'password.required' => 'Введите пароль.',
+        'password.string' => 'Введите пароль.',
     ]);
     if (Auth::attempt($validate)) {
         $request->session()->regenerate();
@@ -34,5 +39,7 @@ Route::post('/teacher/login', function (Request $request) {
         return redirect()->route('works');
     }
 
-    return back()->withErrors(['email' => 'Неверная почта или пароль']);
+    return back()
+        ->withErrors(['email' => 'Неверная почта или пароль'])
+        ->withInput($request->only('email'));
 });
