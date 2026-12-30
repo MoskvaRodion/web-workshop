@@ -12,6 +12,9 @@
     @unless ($moderating)
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <script src="{{ asset('js/likes.js') }}" type="module"></script>
+        @if ($total > 1)
+            <script src="{{ asset('js/work-navigation.js') }}" type="module"></script>
+        @endif
         @if ($work->workshop === 'postcard')
             <script src="{{ asset('js/work-download.js') }}" type="module"></script>
         @endif
@@ -42,11 +45,28 @@
         <div class="work-view-heading">
             <h1>{{ $work->title }}</h1>
             @unless ($moderating)
-                @include('work-like-button', [
-                    'likeUrl' => route('gallery.works.like', $work),
-                    'likesCount' => $work->likes_count,
-                    'liked' => $liked,
-                ])
+                <div class="work-view-actions">
+                    @if ($total > 1)
+                        <nav class="work-navigation" aria-label="Работы галереи">
+                            @if ($previous !== null)
+                                <a class="work-navigation-arrow" href="{{ route('gallery.works.show', $previous) }}" rel="prev" aria-label="Предыдущая работа">←</a>
+                            @else
+                                <span class="work-navigation-arrow" aria-hidden="true">←</span>
+                            @endif
+                            <span class="work-navigation-counter">{{ $position }} из {{ $total }}</span>
+                            @if ($next !== null)
+                                <a class="work-navigation-arrow" href="{{ route('gallery.works.show', $next) }}" rel="next" aria-label="Следующая работа">→</a>
+                            @else
+                                <span class="work-navigation-arrow" aria-hidden="true">→</span>
+                            @endif
+                        </nav>
+                    @endif
+                    @include('work-like-button', [
+                        'likeUrl' => route('gallery.works.like', $work),
+                        'likesCount' => $work->likes_count,
+                        'liked' => $liked,
+                    ])
+                </div>
             @endunless
         </div>
         <x-work-preview :project-data="$work->project_data" />

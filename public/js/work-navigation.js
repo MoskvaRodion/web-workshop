@@ -1,7 +1,6 @@
 const navigation = {
-    ArrowLeft: document.querySelector(".presentation-navigation a[rel='prev']"),
-    ArrowRight: document.querySelector(".presentation-navigation a[rel='next']"),
-    Escape: document.getElementById("exit-presentation"),
+    ArrowLeft: document.querySelector(".work-navigation a[rel='prev']"),
+    ArrowRight: document.querySelector(".work-navigation a[rel='next']"),
 }
 
 document.addEventListener("keydown", event => {

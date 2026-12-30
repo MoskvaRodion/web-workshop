@@ -8,24 +8,29 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
-class GalleryPresentationTest extends TestCase
+class GalleryNavigationTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    public function test_presentation_follows_the_gallery_rating_and_shows_one_work_at_a_time(): void
+    public function test_work_navigation_follows_the_gallery_rating_and_skips_unpublished_works(): void
     {
         $older = $this->createWork('Первая по дате');
         $favorite = $this->createWork('Первая по рейтингу');
         $favorite->likes()->create(['visitor_id' => (string) Str::uuid()]);
-        $this->createWork('Скрытая работа', 'hidden');
+        $hidden = $this->createWork('Скрытая работа', 'hidden');
 
-        $this->get(route('gallery.presentation'))
+        $this->get(route('gallery.works.show', $favorite))
             ->assertOk()->assertSee($favorite->title)->assertSee('1 из 2')
-            ->assertSee(route('gallery.presentation', $older))->assertDontSee($older->title);
+            ->assertSee('href="'.route('gallery.works.show', $older).'" rel="next"', false)
+            ->assertDontSee('rel="prev"', false)
+            ->assertDontSee(route('gallery.works.show', $hidden))
+            ->assertDontSee($older->title);
 
-        $this->get(route('gallery.presentation', $older))
+        $this->get(route('gallery.works.show', $older))
             ->assertOk()->assertSee($older->title)->assertSee('2 из 2')
-            ->assertSee(route('gallery.presentation', $favorite))->assertDontSee($favorite->title);
+            ->assertSee('href="'.route('gallery.works.show', $favorite).'" rel="prev"', false)
+            ->assertDontSee('rel="next"', false)
+            ->assertDontSee($favorite->title);
     }
 
     #[TestWith(['hidden'])]
@@ -36,11 +41,12 @@ class GalleryPresentationTest extends TestCase
         $this->get(route('gallery.presentation', $work))->assertNotFound();
     }
 
-    public function test_presentation_shows_a_link_to_the_gallery_when_no_works_are_published(): void
+    public function test_old_presentation_links_redirect_to_the_gallery_or_work(): void
     {
-        $this->get(route('gallery.presentation'))->assertOk()
-            ->assertSee('Пока нет опубликованных работ.')
-            ->assertSee(route('gallery'));
+        $work = $this->createWork('Опубликованная работа');
+
+        $this->get(route('gallery.presentation'))->assertRedirectToRoute('gallery');
+        $this->get(route('gallery.presentation', $work))->assertRedirectToRoute('gallery.works.show', $work);
     }
 
     private function createWork(string $title, string $status = 'approved'): Work

@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Work;
 use App\Models\WorkLike;
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -18,6 +18,10 @@ class GalleryWorkController extends Controller
     {
         abort_unless($work->status === 'approved', 404);
 
+        $workIds = Work::query()->select('id')->galleryRanked()->pluck('id')->all();
+        $position = array_search($work->getKey(), $workIds, true);
+        abort_if($position === false, 404);
+
         $visitorId = $this->visitorId($request);
         $work->loadCount('likes');
         $liked = $visitorId !== null && $work->likes()->where('visitor_id', $visitorId)->exists();
@@ -26,6 +30,10 @@ class GalleryWorkController extends Controller
             'work' => $work,
             'moderating' => false,
             'liked' => $liked,
+            'position' => $position + 1,
+            'total' => count($workIds),
+            'previous' => $workIds[$position - 1] ?? null,
+            'next' => $workIds[$position + 1] ?? null,
         ]), $visitorId);
     }
 
@@ -39,25 +47,15 @@ class GalleryWorkController extends Controller
         return $this->withVisitorCookie(response()->view('gallery', ['likedWorkIds' => $likedWorkIds]), $visitorId);
     }
 
-    public function presentation(?Work $work = null): View
+    public function redirectPresentation(?Work $work = null): RedirectResponse
     {
-        $workIds = Work::query()->select('id')->galleryRanked()->get()->modelKeys();
-
-        if ($work === null && $workIds === []) {
-            return view('gallery-presentation', ['work' => null]);
+        if ($work === null) {
+            return to_route('gallery');
         }
 
-        $position = $work === null ? 0 : array_search($work->getKey(), $workIds, true);
-        abort_if($position === false, 404);
-        $work ??= Work::query()->where('status', 'approved')->findOrFail($workIds[0]);
+        abort_unless($work->status === 'approved', 404);
 
-        return view('gallery-presentation', [
-            'work' => $work,
-            'position' => $position + 1,
-            'total' => count($workIds),
-            'previous' => $workIds[$position - 1] ?? null,
-            'next' => $workIds[$position + 1] ?? null,
-        ]);
+        return to_route('gallery.works.show', $work);
     }
 
     public function like(Request $request, Work $work): JsonResponse

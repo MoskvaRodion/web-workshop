@@ -26,7 +26,6 @@
     <main>
         <div class="work-view-heading">
             <h1>Галерея работ</h1>
-            <a href="{{ route('gallery.presentation') }}" class="presentation-link">Режим показа</a>
         </div>
         <p id="gallery-status" role="status" hidden></p>
         <div class="workshop-grid" id="gallery-works" data-work-url="{{ url('/gallery/works') }}" data-liked-work-ids="{{ json_encode($likedWorkIds) }}"></div>
