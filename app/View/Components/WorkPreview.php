@@ -16,6 +16,9 @@ class WorkPreview extends Component
         'images/lake.jpg',
         'images/notebook.jpg',
         'images/placeholder.jpg',
+        'images/examples/board-games.webp',
+        'images/examples/lemonade.webp',
+        'images/examples/thank-you.webp',
     ];
 
     private const MAX_IMAGE_BYTES = 500 * 1024;

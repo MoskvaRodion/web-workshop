@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Work;
+use App\Models\WorkshopExample;
+use Database\Seeders\WorkshopExamplesSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -12,6 +14,43 @@ use Tests\TestCase;
 class WorkshopExampleTest extends TestCase
 {
     use LazilyRefreshDatabase;
+
+    public function test_the_built_in_examples_render_for_all_assignments_and_can_be_loaded_again(): void
+    {
+        $this->seed(WorkshopExamplesSeeder::class);
+        $examples = WorkshopExample::query()->with('work')->get()->keyBy('workshop');
+        $this->assertEqualsCanonicalizing(array_keys(config('workshops')), $examples->keys()->all());
+        WorkshopExample::query()->whereKey('redesign-cafe')->delete();
+
+        $this->seed(WorkshopExamplesSeeder::class);
+
+        $this->assertDatabaseCount('works', 5);
+        $this->assertSame(
+            $examples->get('redesign-cafe')->work_id,
+            WorkshopExample::query()->findOrFail('redesign-cafe')->work_id,
+        );
+
+        $hub = $this->get(route('hub'))->assertOk();
+        foreach ($examples as $example) {
+            $hub->assertSee($this->exampleUrl($example->work));
+            $this->get($this->exampleUrl($example->work))->assertOk()
+                ->assertSee('class="image-block"', false)
+                ->assertSee(route('editor', ['workshop' => $example->workshop]));
+        }
+    }
+
+    public function test_loading_built_in_examples_keeps_the_teachers_choice(): void
+    {
+        $custom = $this->createWork('poster', 'Афиша преподавателя');
+        $this->actingAs(User::factory()->create());
+        $this->setExample('poster', $custom)->assertRedirectToRoute('teacher.examples.index');
+
+        $this->seed(WorkshopExamplesSeeder::class);
+
+        $this->assertDatabaseHas('workshop_examples', ['workshop' => 'poster', 'work_id' => $custom->id]);
+        $this->assertDatabaseCount('workshop_examples', 5);
+        $this->assertDatabaseCount('works', 5);
+    }
 
     public function test_the_teacher_chooses_and_replaces_one_example_for_each_redesign(): void
     {
