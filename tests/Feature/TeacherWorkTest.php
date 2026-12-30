@@ -173,6 +173,22 @@ class TeacherWorkTest extends TestCase
             ->assertDontSee('position: fixed');
     }
 
+    public function test_a_saved_svg_is_sanitized_and_visible_in_the_gallery(): void
+    {
+        $validSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="#269db5"/><image href="https://example.test/illustration.png"/></svg>';
+        $work = $this->createWork([
+            ['tag' => 'IMG', 'alt' => 'Векторный рисунок', 'src' => 'data:image/svg+xml;base64,'.base64_encode($validSvg)],
+            ['tag' => 'IMG', 'alt' => 'Повреждённый рисунок', 'src' => 'data:image/svg+xml;base64,'.base64_encode('<svg')],
+        ], 'approved');
+
+        $response = $this->get(route('gallery.works.show', $work))->assertOk();
+        $response->assertSee('alt="Векторный рисунок"', false)->assertDontSee('Повреждённый рисунок');
+        $this->assertSame(1, preg_match('~src="data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)"~', $response->getContent(), $image));
+        $svg = base64_decode($image[1], true);
+        $this->assertStringContainsString('<rect ', $svg);
+        $this->assertStringNotContainsString('example.test', $svg);
+    }
+
     public function test_section_buttons_link_only_to_headings_in_the_same_work(): void
     {
         $sectionId = 'section-0000000000000001';

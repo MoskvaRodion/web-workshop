@@ -2,6 +2,7 @@
 
 namespace App\View\Components;
 
+use enshrined\svgSanitize\Sanitizer;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
@@ -170,6 +171,15 @@ class WorkPreview extends Component
             return null;
         }
 
+        $declaredMime = strtolower($header[1]);
+        if ($declaredMime === 'image/svg+xml') {
+            $sanitizer = new Sanitizer;
+            $sanitizer->removeRemoteReferences(true);
+            $svg = $sanitizer->sanitize($bytes);
+
+            return is_string($svg) && $svg !== '' ? 'data:image/svg+xml;base64,'.base64_encode($svg) : null;
+        }
+
         $mime = match ((@getimagesizefromstring($bytes))[2] ?? null) {
             IMAGETYPE_JPEG => 'image/jpeg',
             IMAGETYPE_PNG => 'image/png',
@@ -180,12 +190,12 @@ class WorkPreview extends Component
             IMAGETYPE_ICO => 'image/x-icon',
             default => null,
         };
-        $declaredMime = match (strtolower($header[1])) {
+        $declaredMime = match ($declaredMime) {
             'image/pjpeg', 'image/jpg' => 'image/jpeg',
             'image/apng', 'image/x-png' => 'image/png',
             'image/x-ms-bmp' => 'image/bmp',
             'image/vnd.microsoft.icon' => 'image/x-icon',
-            default => strtolower($header[1]),
+            default => $declaredMime,
         };
 
         return $mime !== null && $mime === $declaredMime
