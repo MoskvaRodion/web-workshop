@@ -5,7 +5,7 @@ import {
     columnRatio,
     imageSource, imageAlt, imageWidth, imageRadius, imageRadiusValue, imageUpload, imageAlign, imageCaption,
     greetingLabel, greetingMessage,
-    canvas, pageBackground, pageTheme, siteTitle,
+    canvas, editor, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
 import { findLinkedSection, getHttpUrl } from "./links.js"
 import { getBlockImage, setImageRadius } from "./image-block.js"
@@ -18,6 +18,77 @@ function setBlockPosition(block, position) {
 
     block.style.marginLeft = position === "left" ? "0" : "auto"
     block.style.marginRight = position === "right" ? "0" : "auto"
+}
+
+function setupImageSources(onChange) {
+    const pendingReads = new WeakMap()
+
+    function replaceImage(file, image) {
+        if (!file.type.startsWith("image/")) {
+            alert("Выберите файл изображения")
+            return
+        }
+        if (file.size > 500 * 1024) {
+            alert("Выберите изображение размером до 500 КБ")
+            return
+        }
+
+        const reader = new FileReader()
+        pendingReads.set(image, reader)
+        reader.addEventListener("loadend", () => {
+            if (pendingReads.get(image) !== reader) return
+            pendingReads.delete(image)
+            if (!canvas.contains(image)) return
+
+            if (typeof reader.result !== "string") {
+                alert("Не удалось прочитать изображение")
+                return
+            }
+
+            image.src = reader.result
+            image.alt = ""
+            if (getBlockImage(state.selectedBlock) === image) {
+                imageAlt.value = ""
+                imageSource.value = ""
+            }
+            onChange()
+        })
+        reader.readAsDataURL(file)
+    }
+
+    imageSource.addEventListener("change", () => {
+        const image = getBlockImage(state.selectedBlock)
+        if (!image) return
+
+        pendingReads.delete(image)
+        image.src = imageSource.value
+        image.alt = imageSource.selectedOptions[0].textContent
+        imageAlt.value = image.alt
+        onChange()
+    })
+
+    imageUpload.addEventListener("change", () => {
+        const file = imageUpload.files[0]
+        const image = getBlockImage(state.selectedBlock)
+        imageUpload.value = ""
+        if (file && image) replaceImage(file, image)
+    })
+
+    document.addEventListener("paste", event => {
+        if (event.defaultPrevented || editor.classList.contains("preview-mode")) return
+
+        const target = event.target
+        if (target instanceof Element && (target.closest("input, textarea, select") || target.isContentEditable)) return
+
+        const image = getBlockImage(state.selectedBlock)
+        if (!image || !event.clipboardData) return
+
+        const file = Array.from(event.clipboardData.files).find(file => file.type.startsWith("image/"))
+        if (!file) return
+
+        event.preventDefault()
+        replaceImage(file, image)
+    })
 }
 
 export function setupSettings(onChange, onInput) {
@@ -189,44 +260,7 @@ export function setupSettings(onChange, onInput) {
         imageRadiusValue.value = `${imageRadius.value} %`
     })
     imageRadius.addEventListener("change", onChange)
-    imageSource.addEventListener("change", () => {
-        const image = getBlockImage(state.selectedBlock)
-        if (image) {
-            image.src = imageSource.value
-            image.alt = imageSource.selectedOptions[0].textContent
-            imageAlt.value = image.alt
-        }
-        onChange()
-    })
-    imageUpload.addEventListener("change", () => {
-        const targetBlock = state.selectedBlock
-        const targetImage = getBlockImage(targetBlock)
-        if (!targetImage){
-            return
-        }
-        const file = imageUpload.files[0]
-        if (!file) return
-        imageUpload.value = ""
-        if (!file.type.startsWith("image/")) {
-            alert("Выберите файл изображения")
-            return
-        }
-        if (file.size > 500 * 1024) {
-            alert("Выберите изображение размером до 500 КБ")
-            return
-        }
-        const reader = new FileReader()
-        reader.addEventListener("load", () => {
-            targetImage.src = reader.result
-            targetImage.alt = ""
-            if (state.selectedBlock === targetBlock) {
-                imageAlt.value = ""
-                imageSource.value = ""
-            }
-            onChange()
-        })
-        reader.readAsDataURL(file)
-    })
+    setupImageSources(onChange)
     imageAlign.addEventListener("change", () => {
         if (getBlockImage(state.selectedBlock)) {
             setBlockPosition(state.selectedBlock, imageAlign.value)

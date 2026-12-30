@@ -251,6 +251,7 @@
 
                 <label for="image-upload">Загрузить своё фото</label>
                 <input type="file" id="image-upload" accept="image/*">
+                <p class="image-upload-hint">Можно вставить фото через <kbd>Ctrl+V</kbd> или <kbd>⌘V</kbd>. До 500 КБ.</p>
             </div>
 
             <div class="block-actions">
