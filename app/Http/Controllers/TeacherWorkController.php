@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Work;
+use App\Models\WorkshopExample;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TeacherWorkController extends Controller
 {
@@ -37,8 +40,67 @@ class TeacherWorkController extends Controller
         return view('work', [
             'work' => $work,
             'moderating' => true,
+            'isExample' => false,
             'backToListUrl' => route('works', $list),
         ]);
+    }
+
+    public function examples(): View
+    {
+        $workshops = config('workshops');
+        $candidates = Work::query()
+            ->whereIn('workshop', array_keys($workshops))
+            ->where('status', 'approved')
+            ->orderByDesc('id')
+            ->get(['id', 'workshop', 'title'])
+            ->groupBy('workshop');
+        $examples = WorkshopExample::query()->with('work:id,title,status')->get()->keyBy('workshop');
+
+        return view('teacher.examples', [
+            'lists' => self::WORK_LISTS,
+            'workshops' => $workshops,
+            'candidates' => $candidates,
+            'examples' => $examples,
+        ]);
+    }
+
+    public function updateExample(Request $request, string $workshop): RedirectResponse
+    {
+        $workshops = config('workshops');
+        abort_unless(isset($workshops[$workshop]), 404);
+        $validated = $request->validate([
+            'work_id' => ['present', 'nullable', 'integer'],
+        ], [
+            'work_id.present' => 'Выберите работу или пункт «Без примера».',
+            'work_id.integer' => 'Выберите работу из списка.',
+        ]);
+
+        if ($validated['work_id'] === null) {
+            WorkshopExample::query()->whereKey($workshop)->delete();
+
+            return to_route('teacher.examples.index')->with('example_status', 'Пример убран.');
+        }
+
+        DB::transaction(function () use ($validated, $workshop): void {
+            $work = Work::query()
+                ->whereKey($validated['work_id'])
+                ->where('workshop', $workshop)
+                ->where('status', 'approved')
+                ->lockForUpdate()
+                ->first(['id']);
+
+            if ($work === null) {
+                throw ValidationException::withMessages([
+                    'work_id' => 'Выберите опубликованную работу для этого задания.',
+                ]);
+            }
+
+            WorkshopExample::query()->upsert([
+                ['workshop' => $workshop, 'work_id' => $work->id],
+            ], ['workshop'], ['work_id']);
+        });
+
+        return to_route('teacher.examples.index')->with('example_status', 'Пример сохранён.');
     }
 
     public function updateStatus(Request $request, Work $work): RedirectResponse

@@ -30,13 +30,19 @@
                 <p>ГАПОУ ВО «ВТК» · Мастерская «Веб-дизайн и разработка»</p>
             </div>
             <div class="teacher-work-header-controls">
-                <a href="{{ $moderating ? $backToListUrl : route('gallery') }}" class="hub-nav-link hub-nav-link--back">
-                    {{ $moderating ? 'К списку' : 'К галерее' }}
-                </a>
                 @if ($moderating)
+                    <a href="{{ $backToListUrl }}" class="hub-nav-link hub-nav-link--back">К списку</a>
                     @include('teacher.work-actions', ['work' => $work])
-                @elseif ($work->workshop === 'postcard')
-                    <button type="button" id="download-work-png" class="hub-nav-link">Скачать PNG</button>
+                @else
+                    <a href="{{ route($isExample ? 'hub' : 'gallery') }}" class="hub-nav-link hub-nav-link--back">
+                        {{ $isExample ? 'К мастер-классам' : 'К галерее' }}
+                    </a>
+                    @if ($isExample)
+                        <a href="{{ route('editor', ['workshop' => $work->workshop]) }}" class="hub-nav-link">Начать задание</a>
+                    @endif
+                    @if ($work->workshop === 'postcard')
+                        <button type="button" id="download-work-png" class="hub-nav-link">Скачать PNG</button>
+                    @endif
                 @endif
             </div>
         </div>

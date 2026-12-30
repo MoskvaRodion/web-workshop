@@ -7,7 +7,7 @@
     <title>Мастер-классы</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/icon/favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('style/variables.css') }}">
-    <link rel="stylesheet" href="{{ asset('style/hub.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/hub.css') }}?v={{ filemtime(public_path('style/hub.css')) }}">
 </head>
 
 <body>
@@ -38,7 +38,10 @@
                 </div>
 
                 <p>Собери страницу о себе из готовых блоков</p>
-                <a href="{{ route('editor', ['workshop' => 'about']) }}" class="workshop-link">Начать</a>
+                <div class="workshop-card-actions">
+                    <a href="{{ route('editor', ['workshop' => 'about']) }}" class="workshop-link">Начать</a>
+                    @include('workshop-example-link', ['workshop' => 'about'])
+                </div>
             </article>
             <article class="workshop-card">
                 <div class="workshop-card-title">
@@ -52,8 +55,14 @@
                 </div>
                 <p>Переставь блоки и подбери цвета, чтобы страницу было легче читать.</p>
                 <div class="workshop-variants">
-                    <a href="{{ route('editor', ['workshop' => 'redesign']) }}" class="workshop-link">Настольные игры</a>
-                    <a href="{{ route('editor', ['workshop' => 'redesign-cafe']) }}" class="workshop-link">Кафе „Лимон“</a>
+                    <div class="workshop-variant">
+                        <a href="{{ route('editor', ['workshop' => 'redesign']) }}" class="workshop-link">Настольные игры</a>
+                        @include('workshop-example-link', ['workshop' => 'redesign'])
+                    </div>
+                    <div class="workshop-variant">
+                        <a href="{{ route('editor', ['workshop' => 'redesign-cafe']) }}" class="workshop-link">Кафе „Лимон“</a>
+                        @include('workshop-example-link', ['workshop' => 'redesign-cafe'])
+                    </div>
                 </div>
             </article>
             <article class="workshop-card">
@@ -69,7 +78,10 @@
                 </div>
 
                 <p>Придумай событие и сделай афишу, на которую захочется обратить внимание.</p>
-                <a href="{{ route('editor', ['workshop' => 'poster']) }}" class="workshop-link">Начать</a>
+                <div class="workshop-card-actions">
+                    <a href="{{ route('editor', ['workshop' => 'poster']) }}" class="workshop-link">Начать</a>
+                    @include('workshop-example-link', ['workshop' => 'poster'])
+                </div>
             </article>
             <article class="workshop-card">
                 <div class="workshop-card-title">
@@ -84,7 +96,10 @@
                 </div>
 
                 <p>Собери открытку с поздравлением и картинкой.</p>
-                <a href="{{ route('editor', ['workshop' => 'postcard']) }}" class="workshop-link">Начать</a>
+                <div class="workshop-card-actions">
+                    <a href="{{ route('editor', ['workshop' => 'postcard']) }}" class="workshop-link">Начать</a>
+                    @include('workshop-example-link', ['workshop' => 'postcard'])
+                </div>
             </article>
 
         </div>

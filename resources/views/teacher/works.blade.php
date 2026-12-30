@@ -23,13 +23,7 @@
     </header>
     <main>
         <h1 id="teacher-works-title">{{ $lists[$status]['title'] }}</h1>
-        <nav class="teacher-works-nav" aria-label="Списки работ">
-            @foreach ($lists as $listStatus => $list)
-                <a href="{{ route('works', ['status' => $listStatus]) }}"@if ($status === $listStatus) aria-current="page"@endif>
-                    {{ $list['tab'] }}
-                </a>
-            @endforeach
-        </nav>
+        @include('teacher.work-nav')
         @if (session('moderation_status'))
             <p class="teacher-works-message" role="status">{{ session('moderation_status') }}</p>
         @endif

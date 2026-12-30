@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Work;
 use App\Models\WorkLike;
+use App\Models\WorkshopExample;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,11 +26,16 @@ class GalleryWorkController extends Controller
         $visitorId = $this->visitorId($request);
         $work->loadCount('likes');
         $liked = $visitorId !== null && $work->likes()->where('visitor_id', $visitorId)->exists();
+        $isExample = $request->boolean('example') && WorkshopExample::query()
+            ->whereKey($work->workshop)
+            ->where('work_id', $work->id)
+            ->exists();
 
         return $this->withVisitorCookie(response()->view('work', [
             'work' => $work,
             'moderating' => false,
             'liked' => $liked,
+            'isExample' => $isExample,
             'position' => $position + 1,
             'total' => count($workIds),
             'previous' => $workIds[$position - 1] ?? null,

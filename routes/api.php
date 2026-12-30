@@ -3,6 +3,7 @@
 use App\Models\Work;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
 
 Route::get('/works', function (Request $request) {
     $workshop = $request->query('workshop');
@@ -18,7 +19,7 @@ Route::get('/works', function (Request $request) {
 Route::post('/works', function (Request $request) {
     $validated = $request->validate([
         'title' => ['required', 'string', 'max:255'],
-        'workshop' => ['required', 'string', 'in:about,redesign,redesign-cafe,poster,postcard'],
+        'workshop' => ['required', 'string', Rule::in(array_keys(config('workshops')))],
         'project_data' => ['required', 'array'],
     ]);
     $work = new Work;
