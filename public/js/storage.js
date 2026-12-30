@@ -4,7 +4,7 @@ import { makeDraggable } from "./drag.js"
 import { makeEditable, makeListEditable } from "./editable.js"
 import { createColumnsBlock, setColumnRatio } from "./columns.js"
 import { state } from "./state.js"
-import { createImageBlock, getBlockImage } from "./image-block.js"
+import { createImageBlock, getBlockImage, getImageRadius, setImageRadius } from "./image-block.js"
 import { applyPageTheme } from "./themes.js"
 import { isSectionId, makeSectionId } from "./links.js"
 
@@ -83,6 +83,8 @@ export function getBlockData(element) {
         obj.src = image.getAttribute("src")
         obj.alt = image.getAttribute("alt")
         obj.caption = image.dataset.caption ?? ""
+        const radius = getImageRadius(image)
+        if (radius > 0) obj.radius = radius
     }
     if (element.classList.contains("columns-block")) {
         if (element.dataset.columnRatio) obj.columnRatio = element.dataset.columnRatio
@@ -178,6 +180,7 @@ export function createBlockFromData(blockData, onChange) {
         element.src = blockData.src
         element.alt = blockData.alt
         element.dataset.caption = blockData.caption ?? ""
+        setImageRadius(element, blockData.radius)
         element = createImageBlock(element)
     }
     element.style.cssText = blockData.style

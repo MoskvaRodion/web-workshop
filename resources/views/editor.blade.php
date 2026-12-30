@@ -186,7 +186,7 @@
             </div>
 
             <div id="block-layout-settings" hidden>
-                <div class="block-width-label">
+                <div class="range-setting-label">
                     <label for="block-width">Ширина блока</label>
                     <output id="block-width-value" for="block-width">100 %</output>
                 </div>
@@ -227,6 +227,12 @@
 
                 <label for="image-width">Ширина изображения, px</label>
                 <input type="number" id="image-width" min="20" step="1">
+
+                <div class="range-setting-label">
+                    <label for="image-radius">Закругление углов</label>
+                    <output id="image-radius-value" for="image-radius">0 %</output>
+                </div>
+                <input type="range" id="image-radius" min="0" max="50" value="0">
 
                 <label for="image-align">Выравнивание изображения</label>
                 <select id="image-align">

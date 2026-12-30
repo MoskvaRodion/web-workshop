@@ -6,7 +6,7 @@
 
     @if ($tag === 'img')
         <figure class="image-block"@if ($style !== '') style="{{ $style }}"@endif>
-            <img src="{{ $block['src'] }}" alt="{{ $block['alt'] }}" loading="lazy">
+            <img src="{{ $block['src'] }}" alt="{{ $block['alt'] }}" loading="lazy"@if ($block['radius'] !== null) style="border-radius: {{ $block['radius'] }}%"@endif>
             @if ($block['caption'] !== '')
                 <figcaption>{{ $block['caption'] }}</figcaption>
             @endif

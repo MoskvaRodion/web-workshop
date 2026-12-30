@@ -1,12 +1,12 @@
 import { state } from "./state.js";
-import { getBlockImage } from "./image-block.js"
+import { getBlockImage, getImageRadius } from "./image-block.js"
 import { findLinkedSection, getHttpUrl } from "./links.js"
 import {
     editor, canvas, blockText, blockSize, blockColor, blockAlign,
     blockFont, blockFontSettings,
     blockWidth, blockWidthValue, blockLayoutSettings, blockPosition,
     columnRatio, columnRatioSettings,
-    imageAlt, imageWidth, imageSource,
+    imageAlt, imageWidth, imageRadius, imageRadiusValue, imageSource,
     textSettings, imageSettings, settingsHint, blockActions,
     buttonDeleteBlock, buttonDuplicateBlock, buttonMoveUp, buttonMoveDown,
     imageAlign,
@@ -144,6 +144,8 @@ export function selectBlock(element) {
         imageCaption.value = image.dataset.caption ?? ""
         imageAlign.value = getBlockPosition(element)
         imageWidth.value = parseFloat(currentStyle.width)
+        imageRadius.value = getImageRadius(image)
+        imageRadiusValue.value = `${imageRadius.value} %`
         if (image.getAttribute("src") === "images/placeholder.jpg") {
             imageSource.value = ""
         }

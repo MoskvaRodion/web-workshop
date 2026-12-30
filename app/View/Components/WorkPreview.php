@@ -144,11 +144,13 @@ class WorkPreview extends Component
 
         $alt = $block['alt'] ?? null;
         $caption = $block['caption'] ?? null;
+        $radius = $block['radius'] ?? null;
 
         return [
             'src' => $source,
             'alt' => is_string($alt) ? $alt : '',
             'caption' => is_string($caption) ? trim($caption) : '',
+            'radius' => is_int($radius) && $radius >= 1 && $radius <= 50 ? $radius : null,
         ];
     }
 

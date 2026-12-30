@@ -389,19 +389,19 @@ header h1 {
     gap: 8px;
 }
 
-.block-width-label {
+.range-setting-label {
     display: flex;
     justify-content: space-between;
     gap: 8px;
 }
 
-.block-width-label output {
+.range-setting-label output {
     color: var(--brand-primary);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-.settings-panel #block-width {
+.settings-panel input[type="range"] {
     margin: 0;
     padding: 6px 0;
     border: 0;

@@ -3,12 +3,12 @@ import {
     blockText, blockColor, blockSize, blockFont, blockWidth, blockWidthValue, blockPosition, blockAlign,
     buttonLink, buttonDestination, buttonUrlSettings,
     columnRatio,
-    imageSource, imageAlt, imageWidth, imageUpload, imageAlign, imageCaption,
+    imageSource, imageAlt, imageWidth, imageRadius, imageRadiusValue, imageUpload, imageAlign, imageCaption,
     greetingLabel, greetingMessage,
     canvas, pageBackground, pageTheme, siteTitle,
 } from "./elements.js"
 import { findLinkedSection, getHttpUrl } from "./links.js"
-import { getBlockImage } from "./image-block.js"
+import { getBlockImage, setImageRadius } from "./image-block.js"
 import { selectBlock, supportsBlockLayout } from "./selection.js"
 import { applyPageTheme } from "./themes.js"
 import { setColumnRatio } from "./columns.js"
@@ -181,6 +181,14 @@ export function setupSettings(onChange, onInput) {
     imageWidth.addEventListener("change", () => {
         onChange()
     })
+    imageRadius.addEventListener("input", () => {
+        const image = getBlockImage(state.selectedBlock)
+        if (!image) return
+
+        setImageRadius(image, imageRadius.valueAsNumber)
+        imageRadiusValue.value = `${imageRadius.value} %`
+    })
+    imageRadius.addEventListener("change", onChange)
     imageSource.addEventListener("change", () => {
         const image = getBlockImage(state.selectedBlock)
         if (image) {

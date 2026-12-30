@@ -16,3 +16,11 @@ export function getBlockImage(block) {
     if (block?.matches("figure.image-block")) return block.querySelector("img")
     return null
 }
+
+export function getImageRadius(image) {
+    return parseInt(image.style.borderRadius, 10) || 0
+}
+
+export function setImageRadius(image, radius) {
+    image.style.borderRadius = Number.isInteger(radius) && radius > 0 && radius <= 50 ? `${radius}%` : ""
+}

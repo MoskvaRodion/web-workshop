@@ -18,7 +18,7 @@ class TeacherWorkTest extends TestCase
         $work = $this->createWork([
             'blocks' => [
                 ['tag' => 'H2', 'text' => 'Мой заголовок'],
-                ['tag' => 'IMG', 'src' => 'images/lake.jpg', 'alt' => 'Озеро & лес', 'caption' => 'Фото <озера>'],
+                ['tag' => 'IMG', 'src' => 'images/lake.jpg', 'alt' => 'Озеро & лес', 'caption' => 'Фото <озера>', 'radius' => 51],
                 ['tag' => 'UL', 'items' => ['Первый пункт', 'Второй пункт']],
             ],
         ]);
@@ -38,7 +38,7 @@ class TeacherWorkTest extends TestCase
             '<figcaption>Фото &lt;озера&gt;</figcaption>',
             '<li>Первый пункт</li>',
             '<li>Второй пункт</li>',
-        ], false);
+        ], false)->assertDontSee('border-radius:', false);
     }
 
     public function test_preview_handles_invalid_blocks_and_older_lists(): void
@@ -94,7 +94,7 @@ class TeacherWorkTest extends TestCase
                     'style' => 'width: 75%; margin-left: auto; margin-right: auto;',
                     'columnRatio' => 'right-wide',
                     'columns' => [
-                        [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;']],
+                        [['tag' => 'IMG', 'src' => $image, 'caption' => 'Загруженное фото', 'style' => 'width: 240px;', 'radius' => 24]],
                         [
                             ['tag' => 'P', 'text' => 'Текст в половину колонки', 'style' => 'width: 50%; font-family: "Courier New", monospace; margin-left: auto; margin-right: 0px;'],
                             ['tag' => 'BLOCKQUOTE', 'text' => 'Цитата участника', 'style' => 'color: rgb(25, 30, 45); text-align: center;'],
@@ -125,6 +125,7 @@ class TeacherWorkTest extends TestCase
             'class="column"',
             'width: 240px',
             'src="'.$image.'"',
+            'style="border-radius: 24%"',
             '<figcaption>Загруженное фото</figcaption>',
             'class="column"',
             '<p style="width: 50%; font-family: &quot;Courier New&quot;, monospace; margin-left: auto; margin-right: 0px">Текст в половину колонки</p>',
