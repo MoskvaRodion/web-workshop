@@ -80,6 +80,17 @@ header {
     background-color: rgb(255 255 255 / 22%);
 }
 
+.hub-nav-link--primary {
+    border-color: var(--panel-bg);
+    background-color: var(--panel-bg);
+    color: var(--brand-primary);
+}
+
+.hub-nav-link--primary:hover {
+    border-color: var(--brand-accent-soft);
+    background-color: var(--brand-accent-soft);
+}
+
 .hub-nav-link:focus-visible {
     outline: 2px solid var(--panel-bg);
     outline-offset: 3px;
@@ -90,8 +101,8 @@ header {
         grid-template-columns: auto minmax(0, 1fr);
     }
 
-    .hub-nav-link {
-        grid-column: 2;
+    .hub-header > .hub-nav-link {
+        grid-column: 1 / -1;
         justify-self: start;
     }
 }
@@ -424,12 +435,17 @@ main {
     margin-bottom: 20px;
 }
 
+main > h1,
 .work-view-heading > h1 {
     margin: 0;
     color: var(--brand-primary);
     font-size: clamp(1.7rem, 3vw, 2.2rem);
     line-height: 1.2;
     overflow-wrap: anywhere;
+}
+
+main > h1 {
+    margin-bottom: 20px;
 }
 
 .work-view-heading .work-like {
@@ -590,4 +606,30 @@ a.work-navigation-arrow:focus-visible {
 
 .workshop-card-title h2 {
     margin: 0;
+}
+
+.workshop-card-title + p {
+    margin: 12px 0 16px;
+    color: #394457;
+    line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+    .hub-header {
+        padding-inline: 16px;
+    }
+
+    main {
+        margin-block: 28px;
+        padding-inline: 16px;
+    }
+
+    .workshop-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .workshop-card {
+        padding: 20px;
+    }
 }

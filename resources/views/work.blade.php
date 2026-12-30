@@ -38,7 +38,7 @@
                         {{ $isExample ? 'К мастер-классам' : 'К галерее' }}
                     </a>
                     @if ($isExample)
-                        <a href="{{ route('editor', ['workshop' => $work->workshop]) }}" class="hub-nav-link">Начать задание</a>
+                        <a href="{{ route('editor', ['workshop' => $work->workshop]) }}" class="hub-nav-link hub-nav-link--primary">Начать задание</a>
                     @endif
                     @if ($work->workshop === 'postcard')
                         <button type="button" id="download-work-png" class="hub-nav-link">Скачать PNG</button>

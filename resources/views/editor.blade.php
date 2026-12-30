@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ asset('style/variables.css') }}">
     <link rel="stylesheet" href="{{ asset('style/page-content.css') }}?v={{ filemtime(public_path('style/page-content.css')) }}">
     <link rel="stylesheet" href="{{ asset('style/style.css') }}?v={{ filemtime(public_path('style/style.css')) }}">
-    <link rel="stylesheet" href="{{ asset('style/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('style/responsive.css') }}?v={{ filemtime(public_path('style/responsive.css')) }}">
     @php
         $editorImports = [];
         foreach (glob(public_path('js/*.js')) as $script) {
@@ -249,9 +249,9 @@
                     <option value="images/branch.jpg">Ветка в вазе</option>
                 </select>
 
-                <label for="image-upload">Загрузить своё фото</label>
-                <input type="file" id="image-upload" accept="image/*">
-                <p class="image-upload-hint">Можно вставить фото через <kbd>Ctrl+V</kbd> или <kbd>⌘V</kbd>. До 500 КБ.</p>
+                <input type="file" class="image-upload-input" id="image-upload" accept="image/*" aria-describedby="image-upload-hint">
+                <label class="image-upload-label" for="image-upload">Загрузить своё фото</label>
+                <p class="image-upload-hint" id="image-upload-hint">Можно вставить фото через <kbd>Ctrl+V</kbd> или <kbd>⌘V</kbd>. До 500 КБ.</p>
             </div>
 
             <div class="block-actions">
