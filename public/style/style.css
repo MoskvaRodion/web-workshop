@@ -724,11 +724,14 @@ header h1 {
 @supports (transition-behavior: allow-discrete) {
     @media (prefers-reduced-motion: no-preference) {
         .editor {
-            transition: grid-template-columns 240ms ease-in-out, column-gap 240ms ease-in-out;
+            --panel-transition-duration: 320ms;
+            transition: grid-template-columns var(--panel-transition-duration) ease-in-out,
+                column-gap var(--panel-transition-duration) ease-in-out;
         }
 
         .editor :is(.blocks-panel, .settings-panel) {
-            transition: opacity 240ms ease-in-out, display 240ms allow-discrete;
+            transition: opacity var(--panel-transition-duration) ease-in-out,
+                display var(--panel-transition-duration) allow-discrete;
         }
 
         .preview-mode :is(.blocks-panel, .settings-panel) {
