@@ -99,7 +99,8 @@ if (typeof hint === "string") {
 
 const template = workshopTemplates[workshop]
 
-const loadResult = loadProject(handleProjectChange)
+editor.inert = true
+const loadResult = await loadProject(handleProjectChange)
 if (loadResult !== "loaded" && Array.isArray(template)) {
     restoreProject(template, handleProjectChange)
     if (loadResult === "error") {
@@ -117,4 +118,5 @@ else if (loadResult === "loaded" && Array.isArray(template)) {
         workshopResume.hidden = true
     })
 }
+editor.inert = false
 recordHistory()

@@ -3,6 +3,7 @@ import { state } from "./state.js";
 import { getProjectData, restoreProject, saveProject } from "./storage.js";
 
 const MAX_HISTORY = 50
+const MAX_HISTORY_CHARS = 16 * 1024 * 1024
 
 export function recordHistory() {
     const snapshot = JSON.stringify(getProjectData())
@@ -11,7 +12,10 @@ export function recordHistory() {
     }
     state.history = state.history.slice(0, state.historyIndex + 1)
     state.history.push(snapshot)
-    if (state.history.length > MAX_HISTORY) state.history.shift()
+    let totalLength = state.history.reduce((size, entry) => size + entry.length, 0)
+    while (state.history.length > 2 && (state.history.length > MAX_HISTORY || totalLength > MAX_HISTORY_CHARS)) {
+        totalLength -= state.history.shift().length
+    }
     state.historyIndex = state.history.length - 1
     updateHistoryControls()
 }

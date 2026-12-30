@@ -7,27 +7,90 @@ import { state } from "./state.js"
 import { createImageBlock, getBlockImage, getImageRadius, setImageRadius } from "./image-block.js"
 import { applyPageTheme } from "./themes.js"
 import { isSectionId, makeSectionId } from "./links.js"
+import { readDraft, writeDraft } from "./draft-db.js"
 
+const SAVING = "Сохраняем черновик…"
+let pendingDraft
+let saving = false
+let legacyDraftKey
 
-export function saveProject() {
-    try {
-        const projectData = getProjectData()
-        const projectJson = JSON.stringify(projectData)
-        localStorage.setItem(state.projectStorageKey, projectJson)
-        projectStatus.textContent = "Изменения сохранены";
+function warnBeforeLeaving(event) {
+    event.preventDefault()
+    event.returnValue = true
+}
+
+async function flushDrafts() {
+    saving = true
+    window.addEventListener("beforeunload", warnBeforeLeaving)
+    projectStatus.textContent = SAVING
+    projectStatus.dataset.state = "idle"
+    let failed = false
+
+    while (pendingDraft) {
+        const { key, project } = pendingDraft
+        pendingDraft = undefined
+        try {
+            await writeDraft(key, project)
+            failed = false
+            if (legacyDraftKey === key) {
+                try {
+                    localStorage.removeItem(key)
+                    legacyDraftKey = undefined
+                } catch (error) {
+                    console.warn(error)
+                }
+            }
+        } catch (error) {
+            failed = true
+            console.error(error)
+        }
+    }
+    saving = false
+
+    if (failed) {
+        projectStatus.textContent = "Ошибка сохранения черновика. Скачай HTML перед закрытием."
+        projectStatus.dataset.state = "error"
+        return
+    }
+
+    window.removeEventListener("beforeunload", warnBeforeLeaving)
+    if (projectStatus.textContent === SAVING) {
+        projectStatus.textContent = "Изменения сохранены"
         projectStatus.dataset.state = "success"
     }
-    catch (error) {
-        projectStatus.textContent = "Не удалось сохранить проект. Не закрывайте страницу."
-        projectStatus.dataset.state = "error"
-        console.error(error)
-    }
 }
-export function loadProject(onChange) {
+
+export function saveProject() {
+    pendingDraft = { key: state.projectStorageKey, project: getProjectData() }
+    if (!saving) void flushDrafts()
+}
+
+async function readSavedProject(key) {
+    let stored
+    let databaseError
     try {
-        const projectJson = localStorage.getItem(state.projectStorageKey)
-        if (projectJson !== null) {
-            const project = normalizeProjectData(JSON.parse(projectJson))
+        stored = await readDraft(key)
+    } catch (error) {
+        databaseError = error
+    }
+
+    if (stored !== undefined) return stored
+
+    const legacy = localStorage.getItem(key)
+    if (legacy !== null) {
+        const project = JSON.parse(legacy)
+        legacyDraftKey = key
+        return project
+    }
+    if (databaseError) throw databaseError
+    return undefined
+}
+
+export async function loadProject(onChange) {
+    try {
+        const draft = await readSavedProject(state.projectStorageKey)
+        if (draft !== undefined) {
+            const project = normalizeProjectData(draft)
             const allowedTags = ["H2", "H3", "P", "IMG", "BUTTON", "DIV", "HR", "UL", "BLOCKQUOTE", "DETAILS"]
             project.blocks.forEach((blockData) => {
                 if (!blockData || typeof (blockData) !== "object" || !allowedTags.includes(blockData.tag)) {
