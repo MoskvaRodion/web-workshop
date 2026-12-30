@@ -16,12 +16,42 @@ import {
     greetingSettings, greetingLabel, greetingMessage,
 } from "./elements.js"
 
+export function setBlockKeyboardMode(element, editing) {
+    if (element.matches("button, details")) return
+
+    if (editing) {
+        element.tabIndex = 0
+    } else if (element.matches("h2[id], h3[id]")) {
+        element.tabIndex = -1
+    } else {
+        element.removeAttribute("tabindex")
+    }
+}
 
 export function setupBlockSelection(element) {
+    setBlockKeyboardMode(element, !editor.classList.contains("preview-mode"))
+    const focusTarget = element.querySelector(":scope > summary") ?? element
+
+    function activate() {
+        if (state.selectedBlock !== element) selectBlock(element)
+    }
+
+    focusTarget.addEventListener("focus", activate)
+    focusTarget.addEventListener("keydown", event => {
+        if (event.key !== "Enter" || event.target.isContentEditable || editor.classList.contains("preview-mode")) return
+
+        event.preventDefault()
+        activate()
+        if (!imageSettings.hidden) imageAlt.focus()
+        else if (!greetingSettings.hidden) greetingLabel.focus()
+        else if (!textSettings.hidden) blockText.focus()
+        else blockWidth.focus()
+    })
+
     element.addEventListener("click", (event) => {
         const target = event.target instanceof Element ? event.target : event.target.parentElement
         if (target?.closest("#canvas > *, .column > *") === element) {
-            selectBlock(element)
+            activate()
         }
     })
 }

@@ -142,7 +142,7 @@
                     <input type="color" id="page-background" value="#ffffff">
                 </div>
             </details>
-            <p id="settings-hint">Выберите блок на странице, чтобы изменить его</p>
+            <p id="settings-hint">Выбери блок мышью или клавишей Tab. Нажми Enter, чтобы перейти к его настройкам.</p>
 
             <div class="text-settings">
                 <h3>Текст</h3>

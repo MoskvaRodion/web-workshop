@@ -578,6 +578,12 @@ header h1 {
     background-clip: content-box;
 }
 
+.editor:not(.preview-mode) #canvas [tabindex]:focus-visible,
+.editor:not(.preview-mode) #canvas :is(button, summary):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 4px;
+}
+
 .selected {
     outline-style: solid;
     outline-color: var(--brand-accent);

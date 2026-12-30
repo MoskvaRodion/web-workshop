@@ -15,6 +15,10 @@ export async function preparePage(source) {
         element.removeAttribute("draggable")
         element.removeAttribute("contenteditable")
         element.removeAttribute("data-placeholder")
+        if (element.getAttribute("tabindex") === "0") {
+            if (element.matches("h2[id], h3[id]")) element.tabIndex = -1
+            else element.removeAttribute("tabindex")
+        }
     }
 
     for (const image of clone.querySelectorAll("img")) {

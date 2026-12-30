@@ -1,10 +1,14 @@
 import { findLinkedSection, getHttpUrl } from "./links.js"
+import { setBlockKeyboardMode } from "./selection.js"
 
 
 export function setupPreview(editor, buttonHide, canvas) {
     buttonHide.addEventListener("click", () => {
         const isPreview = editor.classList.toggle("preview-mode")
         buttonHide.textContent = isPreview ? "Редактор" : "Предпросмотр"
+        for (const block of canvas.querySelectorAll(":scope > *, .column > *")) {
+            setBlockKeyboardMode(block, !isPreview)
+        }
         if (!isPreview) {
             for (const greeting of canvas.querySelectorAll(".greeting-block[open]")) greeting.open = false
         }

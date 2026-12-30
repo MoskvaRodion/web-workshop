@@ -253,7 +253,6 @@ export function createBlockFromData(blockData, onChange) {
     }
     if (element.matches("h2, h3")) {
         element.id = isSectionId(blockData.sectionId) ? blockData.sectionId : makeSectionId()
-        element.tabIndex = -1
     }
     setupBlockSelection(element)
     makeDraggable(element)
